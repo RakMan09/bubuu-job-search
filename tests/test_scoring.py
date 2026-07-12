@@ -29,8 +29,34 @@ def test_title_match_scores_high_and_is_kept():
     score_job(job, search)
     assert "clinical" in job.matched_clusters
     assert job.location_ok
-    assert job.score >= 20
+    assert 30 <= job.score <= 100
     assert keep(job, search)
+
+
+def test_score_is_always_within_0_100():
+    search = make_search()
+    # A title packed with keywords from multiple clusters must still clamp to 100.
+    job = Job(
+        source="t",
+        title="Counselling Psychologist Psychotherapist EAP Counsellor Sexual Health",
+        company="c",
+        url="u",
+        location="Bengaluru, India",
+        description="employee wellbeing psychosexual therapist counsellor",
+    )
+    score_job(job, search)
+    assert 0 <= job.score <= 100
+    assert job.score == 100
+
+
+def test_multi_cluster_scores_higher_than_single_keyword():
+    search = make_search()
+    eap = Job(source="t", title="EAP Counsellor", company="c", url="u", location="Bengaluru")
+    single = Job(source="t", title="Counsellor", company="c", url="u", location="Bengaluru")
+    score_job(eap, search)
+    score_job(single, search)
+    assert eap.score > single.score
+    assert 0 <= single.score <= 100 and 0 <= eap.score <= 100
 
 
 def test_sexual_health_cluster_detected_in_description():

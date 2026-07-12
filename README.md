@@ -27,27 +27,32 @@ location filter, and clear the `min_score` threshold are kept.
 
 ## How the score works
 
-The score is a **relevance ranking, not a percentage** — it is additive and has
-**no fixed maximum**. Points are accumulated per posting:
+Each posting gets a **normalized 0–100 relevance score**, and results are sorted
+**highest first** everywhere (console, HTML, CSV, JSON, and the DB). Points are
+accumulated then clamped to 100:
 
 | Signal | Points |
 |---|---|
-| Each target keyword found in the **title** | **+12** |
-| All words of a multi-word keyword present in the title (partial) | +4 |
-| Each keyword found in the **description / tags** | +2 |
-| Location matches a wanted location (Bangalore/Karnataka/India) | +8 |
-| Role is remote and remote is allowed | +6 |
-| A "negative hint" in the title (e.g. `software engineer`) | −20 |
+| Each target keyword found in the **title** | +22 (title total capped at 55) |
+| All words of a multi-word keyword present in the title (partial) | +8 |
+| Each extra keyword-**cluster** matched (breadth of fit) | +10 (capped at 20) |
+| Each keyword found only in the **description / tags** | +4 (capped at 12) |
+| Location matches a wanted location (Bangalore/Karnataka/India) | +30 |
+| Generic remote role (allowed, not a wanted match) | +18 |
+| A "negative hint" in the title (e.g. `software engineer`) | −40 each |
 | A title on the `exclude_keywords` list | **dropped** |
 
-So a role whose title contains one of your keywords in a valid location scores
-`12 + 8 = 20` (the default `min_score`). Rough reading:
+Rough reading of the 0–100 score:
 
-- **30+** — strong match (title hits several of your keywords / clusters)
-- **20–29** — worth a look (one keyword + location)
-- **< 20** — filtered out
+- **80–100** — excellent, highly on-target (multiple keyword/cluster hits + right location)
+- **50–79** — strong match
+- **30–49** — worth a look (one keyword + location, or a description-only match)
+- **< 30** — filtered out (default `min_score`)
 
-Tune `search.min_score` to trade recall for precision.
+For example, "Counselling Psychologist" in Bengaluru scores `22 + 30 ≈ 52`; an
+"EAP Counsellor" (matching both the clinical and corporate clusters) in
+Bengaluru scores `~44 title/breadth + 30 ≈ 74`. Tune `search.min_score` to trade
+recall for precision.
 
 ### Remote roles from foreign markets
 

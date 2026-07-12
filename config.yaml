@@ -76,7 +76,7 @@ search:
     - "India"
     - "KA"          # Karnataka abbreviation returned by Indeed India ("KA, IN")
   remote_ok: true
-  min_score: 20
+  min_score: 30          # 0-100 scale; 30 keeps all on-target roles, raise for stricter
   max_age_days: 45
 
   # Titles that are almost always edtech-sales / admissions / banking roles
