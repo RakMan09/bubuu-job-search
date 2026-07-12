@@ -89,8 +89,18 @@ search:
     - "academic counselor"
     - "education counsellor"
     - "education counselor"
+    - "educational counsel"
     - "career counsellor"
     - "career counselor"
+    - "student counsellor"
+    - "student counselor"
+    - "financial counsel"
+    - "lactation"
+    - "study abroad"
+    - "overseas education"
+    - "immigration"
+    - "visa consultant"
+    - "ielts"
     - "pre sales"
     - "presales"
     - "inside sales"
@@ -101,6 +111,10 @@ search:
     - "relationship manager"
     - "loan"
     - "voice process"
+
+  # Remote roles locked to these foreign markets are dropped (a big built-in
+  # US-state/country list is applied automatically; this just extends it).
+  remote_exclude_markers: []
 
 output:
   dir: "output"
@@ -131,7 +145,7 @@ sources:
     app_key: "${ADZUNA_APP_KEY}"
     country: "in"
     where: "Bangalore"
-    max_pages: 2
+    max_pages: 3
     queries:
       - "counsellor"
       - "psychologist"
@@ -141,6 +155,44 @@ sources:
       - "EAP"
       - "sexual health"
       - "mental health trainer"
+
+  # JSearch (RapidAPI) — aggregates Google for Jobs (LinkedIn, Indeed,
+  # Glassdoor, ZipRecruiter, company boards). The single most comprehensive
+  # source. Free tier: https://rapidapi.com/letscrape-6bRBa3QguO5/api/jsearch
+  jsearch:
+    enabled: true
+    api_key: "${RAPIDAPI_KEY}"
+    country: "in"
+    location: "Bangalore, India"
+    num_pages: 1
+    queries:
+      - "counselling psychologist"
+      - "counsellor"
+      - "psychotherapist"
+      - "EAP counsellor"
+      - "employee wellbeing"
+      - "corporate wellness"
+      - "mental health consultant"
+      - "sexual health counsellor"
+      - "relationship counsellor"
+      - "SEL facilitator"
+
+  # Jooble — global aggregator with good India coverage. Instant free key:
+  # https://jooble.org/api/about
+  jooble:
+    enabled: true
+    api_key: "${JOOBLE_API_KEY}"
+    location: "Bangalore, India"
+    queries:
+      - "counselling psychologist"
+      - "counsellor"
+      - "psychotherapist"
+      - "EAP counsellor"
+      - "employee wellbeing"
+      - "corporate wellness"
+      - "mental health consultant"
+      - "sexual health counsellor"
+      - "relationship counsellor"
 
   # Per-company ATS boards, VERIFIED to resolve and to carry India/remote
   # roles (probed with scripts/probe_ats.py). Add more after verifying.
@@ -161,6 +213,12 @@ sources:
   ashby:
     enabled: true
     orgs: []             # add slugs after verifying jobs.ashbyhq.com/<org>
+  smartrecruiters:       # slug from jobs.smartrecruiters.com/<company>
+    enabled: true
+    companies: []
+  recruitee:             # subdomain from <company>.recruitee.com
+    enabled: true
+    companies: []
 
   # Big-portal coverage. Requires: pip install python-jobspy (ToS caveat in README).
   # Naukri is intentionally omitted: JobSpy's Naukri endpoint returns HTTP 406
