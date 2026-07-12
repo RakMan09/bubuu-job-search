@@ -1,0 +1,80 @@
+from jobsearch.config import SearchConfig
+from jobsearch.models import Job
+from jobsearch.scoring import keep, location_match, score_job
+
+
+def make_search():
+    return SearchConfig(
+        keyword_clusters={
+            "clinical": ["counselling psychologist", "psychotherapist", "counsellor"],
+            "corporate_wellness": ["employee wellbeing", "EAP counsellor"],
+            "sexual_health": ["sexual health", "psychosexual therapist"],
+        },
+        locations=["Bangalore", "Bengaluru", "India"],
+        remote_ok=True,
+        min_score=20,
+    )
+
+
+def test_title_match_scores_high_and_is_kept():
+    search = make_search()
+    job = Job(
+        source="t",
+        title="Counselling Psychologist",
+        company="Amaha",
+        url="http://x",
+        location="Bangalore, India",
+    )
+    score_job(job, search)
+    assert "clinical" in job.matched_clusters
+    assert job.location_ok
+    assert job.score >= 20
+    assert keep(job, search)
+
+
+def test_sexual_health_cluster_detected_in_description():
+    search = make_search()
+    job = Job(
+        source="t",
+        title="Therapist",
+        company="Allo",
+        url="http://x",
+        location="Remote",
+        description="Support clients with sexual health concerns and relationships.",
+    )
+    score_job(job, search)
+    assert "sexual_health" in job.matched_clusters
+
+
+def test_unrelated_job_is_dropped():
+    search = make_search()
+    job = Job(
+        source="t",
+        title="Senior Software Engineer",
+        company="TechCo",
+        url="http://x",
+        location="Bangalore",
+        description="Build backend services in Go.",
+    )
+    score_job(job, search)
+    assert not keep(job, search)
+
+
+def test_remote_kept_when_remote_ok():
+    search = make_search()
+    job = Job(source="t", title="Counsellor", company="c", url="u", location="Anywhere", remote=True)
+    assert location_match(job, search)
+
+
+def test_location_excludes_other_city_when_not_remote():
+    search = make_search()
+    job = Job(source="t", title="Counsellor", company="c", url="u", location="Berlin, Germany")
+    assert not location_match(job, search)
+
+
+def test_word_boundary_avoids_false_positive():
+    search = make_search()
+    # "eap" appears inside "cheaper" but should not match "EAP counsellor" token.
+    job = Job(source="t", title="Cheaper widgets seller", company="c", url="u", location="India")
+    score_job(job, search)
+    assert "corporate_wellness" not in job.matched_clusters
