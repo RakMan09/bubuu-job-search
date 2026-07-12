@@ -1,0 +1,88 @@
+"""Configuration loading and typed access."""
+
+from __future__ import annotations
+
+import os
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+_ENV_PATTERN = re.compile(r"\$\{([A-Z0-9_]+)\}")
+
+
+def _expand_env(value: Any) -> Any:
+    """Recursively expand ``${VAR}`` references using environment variables."""
+    if isinstance(value, str):
+        def repl(match: re.Match[str]) -> str:
+            return os.environ.get(match.group(1), "")
+
+        return _ENV_PATTERN.sub(repl, value)
+    if isinstance(value, list):
+        return [_expand_env(v) for v in value]
+    if isinstance(value, dict):
+        return {k: _expand_env(v) for k, v in value.items()}
+    return value
+
+
+@dataclass
+class SearchConfig:
+    keyword_clusters: dict[str, list[str]] = field(default_factory=dict)
+    locations: list[str] = field(default_factory=list)
+    remote_ok: bool = True
+    min_score: int = 20
+    max_age_days: int = 45
+
+    @property
+    def all_keywords(self) -> list[str]:
+        seen: list[str] = []
+        for kws in self.keyword_clusters.values():
+            for kw in kws:
+                if kw not in seen:
+                    seen.append(kw)
+        return seen
+
+
+@dataclass
+class Config:
+    profile: dict[str, Any]
+    search: SearchConfig
+    sources: dict[str, dict[str, Any]]
+    output: dict[str, Any]
+    notify: dict[str, Any]
+    raw: dict[str, Any]
+
+    def source_enabled(self, name: str) -> bool:
+        cfg = self.sources.get(name, {})
+        return bool(cfg.get("enabled", False))
+
+    def source_config(self, name: str) -> dict[str, Any]:
+        return self.sources.get(name, {})
+
+
+def load_config(path: str | os.PathLike[str]) -> Config:
+    p = Path(path)
+    if not p.exists():
+        raise FileNotFoundError(f"Config file not found: {p}")
+    data = yaml.safe_load(p.read_text()) or {}
+    data = _expand_env(data)
+
+    search_raw = data.get("search", {})
+    search = SearchConfig(
+        keyword_clusters=search_raw.get("keyword_clusters", {}),
+        locations=search_raw.get("locations", []),
+        remote_ok=search_raw.get("remote_ok", True),
+        min_score=search_raw.get("min_score", 20),
+        max_age_days=search_raw.get("max_age_days", 45),
+    )
+
+    return Config(
+        profile=data.get("profile", {}),
+        search=search,
+        sources=data.get("sources", {}),
+        output=data.get("output", {"dir": "output", "formats": ["csv", "json", "html"]}),
+        notify=data.get("notify", {}),
+        raw=data,
+    )

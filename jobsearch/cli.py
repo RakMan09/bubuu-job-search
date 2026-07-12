@@ -1,0 +1,171 @@
+"""Command-line entry point for the automated job search."""
+
+from __future__ import annotations
+
+import argparse
+import logging
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from . import report
+from .config import Config, load_config
+from .models import Job
+from .scoring import keep, score_job
+from .sources import REGISTRY
+from .storage import Store
+
+log = logging.getLogger("jobsearch")
+
+
+def _setup_logging(verbose: bool) -> None:
+    logging.basicConfig(
+        level=logging.DEBUG if verbose else logging.INFO,
+        format="%(asctime)s %(levelname)-7s %(name)s: %(message)s",
+        datefmt="%H:%M:%S",
+    )
+
+
+def _fetch_all(config: Config) -> list[Job]:
+    collected: list[Job] = []
+    for name, fetch_fn in REGISTRY.items():
+        if not config.source_enabled(name):
+            continue
+        log.info("Fetching from %s ...", name)
+        try:
+            jobs = fetch_fn(config.search, config.source_config(name))
+        except Exception as exc:
+            log.warning("Source %s crashed: %s", name, exc)
+            continue
+        log.info("  %s returned %d raw postings", name, len(jobs))
+        collected.extend(jobs)
+    return collected
+
+
+def _too_old(job: Job, max_age_days: int) -> bool:
+    if max_age_days <= 0 or job.posted_at is None:
+        return False
+    cutoff = datetime.now(timezone.utc) - timedelta(days=max_age_days)
+    posted = job.posted_at
+    if posted.tzinfo is None:
+        posted = posted.replace(tzinfo=timezone.utc)
+    return posted < cutoff
+
+
+def _dedupe(jobs: list[Job]) -> list[Job]:
+    best: dict[str, Job] = {}
+    for job in jobs:
+        fp = job.fingerprint
+        if fp not in best or job.score > best[fp].score:
+            best[fp] = job
+    return list(best.values())
+
+
+def cmd_run(config: Config, args: argparse.Namespace) -> int:
+    raw = _fetch_all(config)
+    log.info("Collected %d raw postings from all sources.", len(raw))
+
+    scored: list[Job] = []
+    for job in raw:
+        if _too_old(job, config.search.max_age_days):
+            continue
+        score_job(job, config.search)
+        if keep(job, config.search):
+            scored.append(job)
+
+    ranked = _dedupe(scored)
+    ranked.sort(key=lambda j: (j.score, j.posted_at or datetime.min.replace(tzinfo=timezone.utc)), reverse=True)
+    log.info("%d postings matched and passed the score threshold.", len(ranked))
+
+    out_dir = Path(config.output.get("dir", "output"))
+    db_path = Path(config.output.get("db", out_dir / "jobs.db"))
+    with Store(db_path) as store:
+        new_count, seen_count = store.upsert(ranked)
+    log.info("Stored: %d new, %d already seen.", new_count, seen_count)
+
+    formats = config.output.get("formats", ["csv", "json", "html"])
+    if "csv" in formats:
+        report.write_csv(ranked, out_dir / "jobs.csv")
+    if "json" in formats:
+        report.write_json(ranked, out_dir / "jobs.json")
+    if "html" in formats:
+        report.write_html(ranked, out_dir / "jobs.html", config.profile)
+    log.info("Reports written to %s/", out_dir)
+
+    if not args.no_notify:
+        from . import notify
+
+        notify.dispatch(ranked, config.notify)
+
+    print(f"\nDone. {len(ranked)} matches ({new_count} new). See {out_dir}/jobs.html")
+    _print_top(ranked, limit=args.top)
+    return 0
+
+
+def cmd_list_sources(config: Config, args: argparse.Namespace) -> int:
+    print("Available sources (enabled ✓ / disabled ✗):")
+    for name in REGISTRY:
+        mark = "✓" if config.source_enabled(name) else "✗"
+        print(f"  {mark} {name}")
+    return 0
+
+
+def cmd_report(config: Config, args: argparse.Namespace) -> int:
+    out_dir = Path(config.output.get("dir", "output"))
+    db_path = Path(config.output.get("db", out_dir / "jobs.db"))
+    with Store(db_path) as store:
+        rows = store.query(min_score=args.min_score, only_new=args.only_new, limit=args.top)
+    for r in rows:
+        print(f"[{r['score']}] {r['title']} — {r['company']} ({r['location'] or 'n/a'})")
+        print(f"        {r['url']}")
+    print(f"\n{len(rows)} stored jobs shown.")
+    return 0
+
+
+def _print_top(jobs: list[Job], limit: int = 15) -> None:
+    if not jobs:
+        return
+    print(f"\nTop {min(limit, len(jobs))} matches:")
+    for job in jobs[:limit]:
+        loc = job.location or ("Remote" if job.remote else "n/a")
+        print(f"  [{job.score:>3}] {job.title} — {job.company} ({loc}) [{job.source}]")
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="jobsearch", description="Automated multi-source job search.")
+    parser.add_argument("-c", "--config", default="config.yaml", help="Path to config YAML.")
+    parser.add_argument("-v", "--verbose", action="store_true", help="Verbose logging.")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_run = sub.add_parser("run", help="Fetch, score, store, and report jobs.")
+    p_run.add_argument("--no-notify", action="store_true", help="Skip notifications.")
+    p_run.add_argument("--top", type=int, default=15, help="How many top matches to print.")
+    p_run.set_defaults(func=cmd_run)
+
+    p_src = sub.add_parser("list-sources", help="List sources and their enabled state.")
+    p_src.set_defaults(func=cmd_list_sources)
+
+    p_rep = sub.add_parser("report", help="Print stored jobs from the database.")
+    p_rep.add_argument("--min-score", type=int, default=0)
+    p_rep.add_argument("--only-new", action="store_true")
+    p_rep.add_argument("--top", type=int, default=50)
+    p_rep.set_defaults(func=cmd_report)
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    _setup_logging(args.verbose)
+    try:
+        config = load_config(args.config)
+    except FileNotFoundError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        print("Copy config.example.yaml to config.yaml and edit it.", file=sys.stderr)
+        return 2
+    return args.func(config, args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
