@@ -43,6 +43,9 @@ def parse_date(value: Any) -> Optional[datetime]:
     if not value:
         return None
     if isinstance(value, (int, float)):
+        # Some APIs (e.g. Lever) return epoch milliseconds, not seconds.
+        if value > 1e11:
+            value = value / 1000
         try:
             return datetime.fromtimestamp(value, tz=timezone.utc)
         except (OverflowError, OSError, ValueError):
