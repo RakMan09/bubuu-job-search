@@ -6,11 +6,12 @@ from jobsearch.scoring import keep, location_match, score_job
 def make_search():
     return SearchConfig(
         keyword_clusters={
-            "clinical": ["counselling psychologist", "psychotherapist", "counsellor"],
+            "clinical": ["counselling psychologist", "psychotherapist", "counsellor", "counselor"],
             "corporate_wellness": ["employee wellbeing", "EAP counsellor"],
             "sexual_health": ["sexual health", "psychosexual therapist"],
         },
         locations=["Bangalore", "Bengaluru", "India"],
+        exclude_keywords=["admission", "academic counsellor", "business development"],
         remote_ok=True,
         min_score=20,
     )
@@ -69,6 +70,35 @@ def test_remote_kept_when_remote_ok():
 def test_location_excludes_other_city_when_not_remote():
     search = make_search()
     job = Job(source="t", title="Counsellor", company="c", url="u", location="Berlin, Germany")
+    assert not location_match(job, search)
+
+
+def test_excluded_title_is_dropped_even_if_it_matches():
+    search = make_search()
+    job = Job(
+        source="t",
+        title="Admission Counsellor",
+        company="EdTech Co",
+        url="u",
+        location="Bangalore",
+    )
+    score_job(job, search)
+    # It matches the clinical cluster and location, but the exclude list wins.
+    assert job.excluded
+    assert not keep(job, search)
+
+
+def test_legit_counsellor_not_excluded():
+    search = make_search()
+    job = Job(source="t", title="Wellbeing Counsellor", company="School", url="u", location="Bangalore")
+    score_job(job, search)
+    assert not job.excluded
+    assert keep(job, search)
+
+
+def test_indiana_does_not_match_india_location():
+    search = make_search()
+    job = Job(source="t", title="Counsellor", company="c", url="u", location="Dale, Indiana")
     assert not location_match(job, search)
 
 

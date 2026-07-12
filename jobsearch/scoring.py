@@ -90,6 +90,9 @@ def score_job(job: Job, search: SearchConfig) -> Job:
         if hint in title:
             score -= 20
 
+    # Hard exclusions from config (e.g. edtech "admission counsellor" sales roles).
+    job.excluded = any(_keyword_in(kw, title) for kw in search.exclude_keywords)
+
     loc_ok = location_match(job, search)
     if loc_ok:
         if job.remote:
@@ -107,6 +110,8 @@ def score_job(job: Job, search: SearchConfig) -> Job:
 
 def keep(job: Job, search: SearchConfig) -> bool:
     """Whether a scored job should be kept in results."""
+    if job.excluded:
+        return False
     if not job.matched_clusters:
         return False
     if not job.location_ok:

@@ -37,6 +37,7 @@ class Job:
     matched_keywords: list[str] = field(default_factory=list)
     matched_clusters: list[str] = field(default_factory=list)
     location_ok: bool = False
+    excluded: bool = False
 
     @property
     def fingerprint(self) -> str:
