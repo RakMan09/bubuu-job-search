@@ -26,6 +26,25 @@ NEGATIVE_HINTS = (
     "account executive",
 )
 
+# A "remote" role restricted to one of these markets is not actionable from
+# India, so it is filtered out even when remote roles are allowed. Extend via
+# search.remote_exclude_markers in config.
+FOREIGN_REMOTE = {
+    "united states", "usa", "u.s", "us nationwide", "nationwide", "canada",
+    "united kingdom", "great britain", "europe", "germany", "france",
+    "netherlands", "spain", "ireland", "portugal", "poland", "brazil",
+    "mexico", "costa rica", "argentina", "colombia",
+    # US states (Indeed/Greenhouse frequently label remote roles by state).
+    "alabama", "alaska", "arizona", "arkansas", "california", "colorado",
+    "connecticut", "delaware", "florida", "georgia", "hawaii", "idaho",
+    "illinois", "indiana", "iowa", "kansas", "kentucky", "louisiana", "maine",
+    "maryland", "massachusetts", "michigan", "minnesota", "mississippi",
+    "missouri", "montana", "nebraska", "nevada", "hampshire", "jersey",
+    "mexico", "york", "carolina", "dakota", "ohio", "oklahoma", "oregon",
+    "pennsylvania", "rhode island", "tennessee", "texas", "utah", "vermont",
+    "virginia", "washington", "wisconsin", "wyoming",
+}
+
 
 def _tokenize(text: str) -> str:
     return re.sub(r"[^a-z0-9 ]+", " ", text.lower())
@@ -40,17 +59,25 @@ def _keyword_in(keyword: str, haystack: str) -> bool:
 
 
 def location_match(job: Job, search: SearchConfig) -> bool:
-    if job.remote and search.remote_ok:
-        return True
     loc = _tokenize(job.location)
-    if not loc:
-        # Unknown location: don't hard-exclude, let scoring decide.
-        return search.remote_ok
+
+    # An explicit wanted location always wins (e.g. "Remote, India").
     for wanted in search.locations:
         if _keyword_in(wanted, loc):
             return True
-    if search.remote_ok and ("remote" in loc or "anywhere" in loc or "work from home" in loc):
+
+    is_remote = bool(job.remote) or any(
+        tok in loc for tok in ("remote", "anywhere", "work from home", "worldwide", "global")
+    )
+    if is_remote and search.remote_ok:
+        markers = FOREIGN_REMOTE | {m.lower() for m in search.remote_exclude_markers}
+        if any(_keyword_in(m, loc) for m in markers):
+            return False  # remote but locked to a foreign market
         return True
+
+    if not loc:
+        # Unknown location: don't hard-exclude, let scoring decide.
+        return search.remote_ok
     return False
 
 

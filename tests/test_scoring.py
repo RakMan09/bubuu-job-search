@@ -73,6 +73,26 @@ def test_location_excludes_other_city_when_not_remote():
     assert not location_match(job, search)
 
 
+def test_us_remote_role_is_filtered_out():
+    search = make_search()
+    for loc in ("Remote, United States", "Remote - Illinois", "Remote US Nationwide"):
+        job = Job(source="t", title="Counsellor", company="c", url="u", location=loc, remote=True)
+        assert not location_match(job, search), loc
+
+
+def test_india_remote_and_generic_remote_are_kept():
+    search = make_search()
+    assert location_match(Job(source="t", title="C", company="c", url="u", location="Remote, India", remote=True), search)
+    assert location_match(Job(source="t", title="C", company="c", url="u", location="Remote", remote=True), search)
+
+
+def test_config_remote_exclude_marker_extends_builtin():
+    search = make_search()
+    search.remote_exclude_markers = ["singapore"]
+    job = Job(source="t", title="Counsellor", company="c", url="u", location="Remote - Singapore", remote=True)
+    assert not location_match(job, search)
+
+
 def test_excluded_title_is_dropped_even_if_it_matches():
     search = make_search()
     job = Job(
