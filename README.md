@@ -16,14 +16,46 @@ The tool pulls from three tiers of sources:
 | Tier | Sources | Needs | Notes |
 |------|---------|-------|-------|
 | **Keyless APIs** | RemoteOK, Remotive, Arbeitnow, Jobicy | nothing | Global remote roles; work out of the box |
-| **Free-key API** | Adzuna (India) | free API key | Best for Bangalore/India listings |
-| **Company ATS boards** | Greenhouse, Lever, Ashby | company tokens | Target specific employers directly |
-| **Big-portal aggregator** | LinkedIn, Indeed, Naukri, Google, Glassdoor via [JobSpy](https://github.com/speedyapply/JobSpy) | `pip install python-jobspy` | Highest coverage for India; see ToS note below |
+| **Free-key aggregators** | **Adzuna** (India), **JSearch** (Google-for-Jobs on RapidAPI), **Jooble** | free API keys | Broadest India coverage; JSearch aggregates LinkedIn/Indeed/Glassdoor/ZipRecruiter/company boards |
+| **Company ATS boards** | Greenhouse, Lever, Ashby, SmartRecruiters, Recruitee | company tokens | Target specific employers directly |
+| **Big-portal aggregator** | LinkedIn, Indeed, Google via [JobSpy](https://github.com/speedyapply/JobSpy) | `pip install python-jobspy` | High India coverage; see ToS note below |
 
 Every posting is scored by keyword **clusters** (clinical / corporate wellness /
 sexual health / training), with title matches weighted higher than description
 matches, plus a location/remote filter. Only jobs that match a cluster, pass the
 location filter, and clear the `min_score` threshold are kept.
+
+## How the score works
+
+The score is a **relevance ranking, not a percentage** — it is additive and has
+**no fixed maximum**. Points are accumulated per posting:
+
+| Signal | Points |
+|---|---|
+| Each target keyword found in the **title** | **+12** |
+| All words of a multi-word keyword present in the title (partial) | +4 |
+| Each keyword found in the **description / tags** | +2 |
+| Location matches a wanted location (Bangalore/Karnataka/India) | +8 |
+| Role is remote and remote is allowed | +6 |
+| A "negative hint" in the title (e.g. `software engineer`) | −20 |
+| A title on the `exclude_keywords` list | **dropped** |
+
+So a role whose title contains one of your keywords in a valid location scores
+`12 + 8 = 20` (the default `min_score`). Rough reading:
+
+- **30+** — strong match (title hits several of your keywords / clusters)
+- **20–29** — worth a look (one keyword + location)
+- **< 20** — filtered out
+
+Tune `search.min_score` to trade recall for precision.
+
+### Remote roles from foreign markets
+
+With `remote_ok: true`, genuinely global remote roles are kept, but "remote"
+roles locked to a foreign market (e.g. *"Remote, United States"*, *"Remote -
+Illinois"*) are **automatically dropped** — a built-in list of US states and
+Western countries handles this, and you can extend it via
+`search.remote_exclude_markers`.
 
 ## Quick start
 
@@ -73,6 +105,8 @@ Values written as `${VAR}` are read from the environment:
 ```bash
 export ADZUNA_APP_ID=xxxx          # free at https://developer.adzuna.com
 export ADZUNA_APP_KEY=xxxx
+export RAPIDAPI_KEY=xxxx            # free tier: rapidapi.com/.../api/jsearch
+export JOOBLE_API_KEY=xxxx          # instant free key: jooble.org/api/about
 # optional notifications:
 export SMTP_HOST=... SMTP_USER=... SMTP_PASSWORD=... NOTIFY_EMAIL=you@example.com
 export SLACK_WEBHOOK_URL=https://hooks.slack.com/...
@@ -97,10 +131,11 @@ To discover and verify more boards, run the included probe:
 python scripts/probe_ats.py
 ```
 
-It tries a list of candidate company slugs against all three ATSs and prints
-which resolve and how many relevant roles they carry. Add any verified token
-under `sources.greenhouse.boards` / `sources.lever.companies` /
-`sources.ashby.orgs`. Unknown/incorrect tokens are skipped silently.
+It tries a list of candidate company slugs against all five ATSs (Greenhouse,
+Lever, Ashby, SmartRecruiters, Recruitee) and prints which resolve, how many
+relevant roles they carry, and how many look India/remote-relevant. Add any
+verified token under the matching `sources.<ats>.companies`/`boards`/`orgs`.
+Unknown/incorrect tokens are skipped silently.
 
 ## Automating it (fully hands-off)
 

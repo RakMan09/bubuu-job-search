@@ -1,112 +1,99 @@
-"""One-off probe: which ATS tokens actually resolve and carry roles.
+"""Discover verified ATS boards for wellness / EAP / therapy / sexual-health
+employers across Greenhouse, Lever, Ashby, SmartRecruiters, and Recruitee.
 
-Not part of the package; used to discover verified Greenhouse/Lever/Ashby
-tokens for wellness / EAP / therapy / sexual-health employers.
+Tries a list of candidate company slugs against each ATS and prints which
+resolve, how many roles they carry, and how many look India/remote-relevant.
+Add any verified token to config.yaml.
+
+Usage:  python scripts/probe_ats.py
 """
 import concurrent.futures as cf
 import requests
 
-UA = {"User-Agent": "jobsearch-probe/0.1", "Accept": "application/json"}
-KEYWORDS = (
-    "counsel", "psycholog", "therap", "wellbeing", "well-being", "wellness",
-    "mental health", "eap", "behavioral health", "behavioural health",
-    "clinical", "sexual", "coach", "psychiatr",
-)
+UA = {"User-Agent": "jobsearch-probe/0.2", "Accept": "application/json"}
+REL = ("counsel", "psycholog", "therap", "wellbeing", "well-being", "wellness",
+       "mental health", "eap", "behavioral health", "behavioural health",
+       "clinical", "sexual", "coach", "psychiatr", "people", "employee experience")
+GEO = ("india", "bangalore", "bengaluru", "karnataka", "remote", "anywhere", "apac", "global")
 
-# Candidate slugs to try per ATS (best-guess from company names).
-GREENHOUSE = [
-    "springhealth", "modernhealth", "headspace", "ginger", "calm", "lyrahealth",
-    "lyra", "talkspace", "cerebral", "spring health", "meruhealth", "wellhub",
-    "gympass", "twochairs", "sondermind", "rula", "growtherapy", "alma",
-    "pathmentalhealth", "brightside", "brightsidehealth", "hims", "hers",
-    "forhims", "included", "includedhealth", "teladoc", "lifestance",
-    "octavehealth", "octave", "unmind", "koahealth", "intellect", "oliva",
-    "amahahealth", "wysa", "plumbenefits", "wellable", "spring",
-]
-LEVER = [
-    "springhealth", "modernhealth", "headspace", "calm", "wysa", "intellect",
-    "amaha", "yourdost", "lissun", "manah", "oliva", "koahealth", "unmind",
-    "meruhealth", "growtherapy", "alma", "octavehealth", "spring", "rula",
-    "openup", "mindpeers", "kahamind", "allohealth", "proactiveforher",
-    "plum", "loophealth", "sondermind", "coachhub", "betterup", "wellthy",
-]
-ASHBY = [
-    "springhealth", "modernhealth", "wysa", "intellect", "amaha", "grow",
-    "growtherapy", "rula", "twochairs", "alma", "spring", "brightside",
-    "koa", "koahealth", "headway", "handspring", "bighealth", "sonar",
-    "path", "octave", "slingshothealth", "charliehealth", "littleotter",
-    "brightline", "cartwheel", "fort", "manatee", "daybreakhealth",
+# Candidate slugs: global EAP/therapy + Indian mental-health/wellness startups.
+CANDIDATES = [
+    "lyra", "lyrahealth", "springhealth", "spring-health", "modernhealth",
+    "headspace", "headspacehealth", "ginger", "calm", "talkspace", "cerebral",
+    "meruhealth", "wellhub", "gympass", "twochairs", "sondermind", "rula",
+    "growtherapy", "alma", "pathmentalhealth", "brightside", "brightsidehealth",
+    "unmind", "koahealth", "intellect", "intellecthq", "oliva", "olivahealth",
+    "wellthy", "wellthytherapeutics", "betterup", "coachhub", "openup",
+    "wysa", "touchkin", "amaha", "amahahealth", "innerhour", "yourdost",
+    "lissun", "manah", "manahwellness", "mindpeers", "kahamind", "rockethealth",
+    "allohealth", "proactiveforher", "bewell", "plum", "plumhq", "plumbenefits",
+    "loophealth", "loop", "fitterfly", "mfine", "practo", "cadabams",
+    "mindtribe", "themoodspace", "juniperhealth", "wellnessorbit", "onsurity",
+    "silveroakhealth", "1to1help", "truworth", "roundglass", "healthifyme",
+    "cure", "curefit", "cultfit", "emoneeds", "trijog", "seraphic", "evolve",
+    "mindhouse", "innernova", "nappnyc", "spring", "included", "includedhealth",
+    "handspring", "headway", "octave", "octavehealth", "charliehealth",
+    "littleotter", "brightline", "cartwheel", "daybreakhealth",
 ]
 
+ATS_URLS = {
+    "greenhouse": "https://boards-api.greenhouse.io/v1/boards/{s}/jobs?content=true",
+    "lever": "https://api.lever.co/v0/postings/{s}?mode=json",
+    "ashby": "https://api.ashbyhq.com/posting-api/job-board/{s}",
+    "smartrecruiters": "https://api.smartrecruiters.com/v1/companies/{s}/postings?limit=100",
+    "recruitee": "https://{s}.recruitee.com/api/offers/",
+}
 
-def relevant(text: str) -> bool:
-    t = text.lower()
-    return any(k in t for k in KEYWORDS)
+
+def extract(ats, data):
+    if ats == "greenhouse":
+        return [(j.get("title", ""), (j.get("location") or {}).get("name", "")) for j in data.get("jobs", [])]
+    if ats == "lever":
+        return [(j.get("text", ""), (j.get("categories") or {}).get("location", "")) for j in data] if isinstance(data, list) else []
+    if ats == "ashby":
+        return [(j.get("title", ""), j.get("location", "")) for j in data.get("jobs", [])]
+    if ats == "smartrecruiters":
+        out = []
+        for j in data.get("content", []):
+            loc = j.get("location", {}) or {}
+            out.append((j.get("name", ""), " ".join(str(loc.get(k, "")) for k in ("city", "country"))))
+        return out
+    if ats == "recruitee":
+        return [(j.get("title", ""), j.get("location", "") or "") for j in data.get("offers", [])]
+    return []
 
 
-def probe_greenhouse(token):
-    url = f"https://boards-api.greenhouse.io/v1/boards/{token}/jobs?content=true"
+def probe(ats, slug):
+    url = ATS_URLS[ats].format(s=slug)
     try:
         r = requests.get(url, headers=UA, timeout=15)
         if r.status_code != 200:
             return None
-        jobs = r.json().get("jobs", [])
-        rel = [j for j in jobs if relevant(j.get("title", "") + " " + str(j.get("content", "")))]
-        return ("greenhouse", token, len(jobs), len(rel), _samples(rel, "title"))
+        rows = extract(ats, r.json())
+        if not rows:
+            return None
+        rel = [(t, l) for (t, l) in rows if any(k in (t or "").lower() for k in REL)]
+        geo = [(t, l) for (t, l) in rel if any(k in (l or "").lower() for k in GEO)]
+        return (ats, slug, len(rows), len(rel), geo[:5])
     except Exception:
         return None
-
-
-def probe_lever(company):
-    url = f"https://api.lever.co/v0/postings/{company}?mode=json"
-    try:
-        r = requests.get(url, headers=UA, timeout=15)
-        if r.status_code != 200:
-            return None
-        jobs = r.json()
-        if not isinstance(jobs, list):
-            return None
-        rel = [j for j in jobs if relevant(j.get("text", "") + " " + str(j.get("descriptionPlain", "")))]
-        return ("lever", company, len(jobs), len(rel), _samples(rel, "text"))
-    except Exception:
-        return None
-
-
-def probe_ashby(org):
-    url = f"https://api.ashbyhq.com/posting-api/job-board/{org}"
-    try:
-        r = requests.get(url, headers=UA, timeout=15)
-        if r.status_code != 200:
-            return None
-        jobs = r.json().get("jobs", [])
-        rel = [j for j in jobs if relevant(j.get("title", ""))]
-        return ("ashby", org, len(jobs), len(rel), _samples(rel, "title"))
-    except Exception:
-        return None
-
-
-def _samples(jobs, key):
-    return [j.get(key, "") for j in jobs[:4]]
 
 
 def main():
     tasks = []
-    with cf.ThreadPoolExecutor(max_workers=16) as ex:
-        for t in GREENHOUSE:
-            tasks.append(ex.submit(probe_greenhouse, t))
-        for c in LEVER:
-            tasks.append(ex.submit(probe_lever, c))
-        for o in ASHBY:
-            tasks.append(ex.submit(probe_ashby, o))
+    with cf.ThreadPoolExecutor(max_workers=24) as ex:
+        for ats in ATS_URLS:
+            for slug in CANDIDATES:
+                tasks.append(ex.submit(probe, ats, slug))
         results = [f.result() for f in cf.as_completed(tasks)]
-
-    hits = [r for r in results if r]
-    hits.sort(key=lambda r: (r[0], -r[3]))
-    print(f"\n{'ATS':<11}{'TOKEN':<22}{'JOBS':>6}{'RELEVANT':>10}   SAMPLES")
+    hits = sorted([r for r in results if r], key=lambda r: (-r[3], r[0]))
+    print(f"\n{'ATS':<16}{'SLUG':<22}{'TOTAL':>6}{'RELEVANT':>9}{'GEO':>5}")
     print("-" * 100)
-    for ats, token, total, rel, samples in hits:
-        star = " *" if rel else "  "
-        print(f"{star}{ats:<9}{token:<22}{total:>6}{rel:>10}   {samples[:3]}")
+    for ats, slug, total, rel, geo in hits:
+        flag = " <== ADD" if geo else ""
+        print(f"{ats:<16}{slug:<22}{total:>6}{rel:>9}{len(geo):>5}{flag}")
+        for t, l in geo:
+            print(f"        - {t}  @  {l}")
 
 
 if __name__ == "__main__":
