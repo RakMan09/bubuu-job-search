@@ -1,0 +1,170 @@
+# ---------------------------------------------------------------------------
+# Live configuration tailored to a Counselling Psychologist targeting
+# mental-health, corporate-wellness, and sexual-health roles in Bangalore.
+# Secrets are read from environment variables (see README).
+# ---------------------------------------------------------------------------
+
+profile:
+  name: "Counselling Psychologist"
+  headline: "Counselling Psychologist · IFS-trained · Sexual Health"
+  notes: >
+    MSc Counselling Psychology (Christ University). 500+ hrs individual,
+    50+ hrs group counselling. IFS-certified. Experienced in sexual health
+    (Rxmen). Online sessions for adolescents, young adults, professionals.
+
+search:
+  keyword_clusters:
+    clinical:
+      - "counselling psychologist"
+      - "counseling psychologist"
+      - "associate psychologist"
+      - "clinical associate"
+      - "clinical psychologist"
+      - "psychotherapist"
+      - "psychotherapy"
+      - "mental health therapist"
+      - "behavioural health therapist"
+      - "behavioral health therapist"
+      - "wellness psychologist"
+      - "counsellor"
+      - "counselor"
+      - "psychologist"
+      - "therapist"
+
+    corporate_wellness:
+      - "EAP counsellor"
+      - "EAP counselor"
+      - "employee assistance program"
+      - "workplace wellness"
+      - "corporate wellness"
+      - "employee wellbeing"
+      - "employee well-being"
+      - "wellbeing specialist"
+      - "behavioural wellness"
+      - "behavioral wellness"
+      - "mental health consultant"
+      - "wellness consultant"
+      - "people success"
+      - "employee experience"
+      - "wellbeing program manager"
+      - "wellbeing program"
+
+    sexual_health:
+      - "sexual health counsellor"
+      - "sexual health counselor"
+      - "sexual health"
+      - "psychosexual therapist"
+      - "psychosexual"
+      - "sexual wellness"
+      - "relationship counsellor"
+      - "relationship counselor"
+
+    training_sel:
+      - "mental health trainer"
+      - "soft skills trainer"
+      - "life skills trainer"
+      - "SEL facilitator"
+      - "social emotional learning"
+      - "learning and development"
+      - "learning & development"
+      - "L&D associate"
+
+  locations:
+    - "Bangalore"
+    - "Bengaluru"
+    - "Karnataka"
+    - "India"
+    - "KA"          # Karnataka abbreviation returned by Indeed India ("KA, IN")
+  remote_ok: true
+  min_score: 20
+  max_age_days: 45
+
+output:
+  dir: "output"
+  db: "output/jobs.db"
+  formats: ["csv", "json", "html"]
+
+sources:
+  remoteok:
+    enabled: true
+  remotive:
+    enabled: true
+    queries:
+      - "counsellor"
+      - "psychologist"
+      - "therapist"
+      - "wellbeing"
+      - "mental health"
+  arbeitnow:
+    enabled: true
+    max_pages: 3
+  jobicy:
+    enabled: true
+    count: 50
+
+  adzuna:
+    enabled: true
+    app_id: "${ADZUNA_APP_ID}"
+    app_key: "${ADZUNA_APP_KEY}"
+    country: "in"
+    where: "Bangalore"
+    max_pages: 2
+    queries:
+      - "counsellor"
+      - "psychologist"
+      - "psychotherapist"
+      - "employee wellbeing"
+      - "corporate wellness"
+      - "EAP"
+      - "sexual health"
+      - "mental health trainer"
+
+  # Per-company ATS boards. These are candidate employers in the Indian
+  # mental-health / wellness / sexual-health space. Verify each token by
+  # opening the board URL; unknown/incorrect tokens are skipped silently.
+  greenhouse:
+    enabled: true
+    boards: []          # e.g. add tokens after verifying boards.greenhouse.io/<token>
+  lever:
+    enabled: true
+    companies:
+      - "wysa"
+  ashby:
+    enabled: true
+    orgs: []            # e.g. add slugs after verifying jobs.ashbyhq.com/<org>
+
+  # Big-portal coverage (LinkedIn / Indeed / Naukri / Google Jobs).
+  # Requires: pip install python-jobspy  (see README for the ToS caveat).
+  jobspy:
+    enabled: true
+    sites: ["indeed", "linkedin", "google", "naukri"]
+    location: "Bangalore, India"
+    results_wanted: 40
+    country_indeed: "india"
+    linkedin_fetch_description: true
+    queries:
+      - "counselling psychologist"
+      - "counsellor"
+      - "psychotherapist"
+      - "EAP counsellor"
+      - "employee wellbeing"
+      - "corporate wellness"
+      - "mental health consultant"
+      - "sexual health counsellor"
+      - "psychosexual therapist"
+      - "relationship counsellor"
+      - "SEL facilitator"
+      - "life skills trainer"
+
+notify:
+  email:
+    enabled: false
+    smtp_host: "${SMTP_HOST}"
+    smtp_port: 587
+    smtp_user: "${SMTP_USER}"
+    smtp_password: "${SMTP_PASSWORD}"
+    from: "${SMTP_USER}"
+    to: ["${NOTIFY_EMAIL}"]
+  slack:
+    enabled: false
+    webhook_url: "${SLACK_WEBHOOK_URL}"
