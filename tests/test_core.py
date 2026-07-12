@@ -5,6 +5,15 @@ from jobsearch.models import Job
 from jobsearch.storage import Store
 
 
+def test_parse_date_handles_seconds_and_milliseconds():
+    from jobsearch.sources.base import parse_date
+
+    secs = parse_date(1751130000)
+    millis = parse_date(1751130000000)
+    assert secs is not None and millis is not None
+    assert secs.year == millis.year == 2025
+
+
 def test_all_expected_sources_are_registered():
     from jobsearch.sources import REGISTRY
 

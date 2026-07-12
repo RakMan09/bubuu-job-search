@@ -74,8 +74,26 @@ pip install python-jobspy
 python -m jobsearch.cli -c config.yaml run
 ```
 
-Open `output/jobs.html` for a ranked dashboard. Results are also in
+Open `output/jobs.html` for the interactive dashboard. Results are also in
 `output/jobs.csv`, `output/jobs.json`, and the de-dup database `output/jobs.db`.
+
+### The dashboard (`output/jobs.html`)
+
+A self-contained page (no server, opens from `file://`) with:
+
+- **Freshness highlighting** — roles posted within the **last 7 days** get a
+  green "New" badge and a highlighted edge; a "Past week only" toggle filters to
+  just those.
+- **Live filters** — search box (title/company), source dropdown, cluster chips,
+  a min-score slider, and status toggles.
+- **Sorting** — score (high→low / low→high), newest first, or company A→Z.
+- **Per-job actions** — **Apply ↗** (opens the posting and marks it applied),
+  **☆ Save**, and **Not interested** (hides it, and it stays hidden on future
+  runs). Everything persists in the browser (localStorage), keyed by each job's
+  stable fingerprint, so your decisions survive re-runs.
+- **Stats bar** — totals for new-this-week / applied / saved / not-interested.
+- **Export / Import** your decisions as JSON (to back up or move between
+  machines), plus a Reset button.
 
 ### Useful commands
 
