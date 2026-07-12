@@ -56,8 +56,15 @@ Edit `config.yaml` (a documented template is in `config.example.yaml`).
 - **`search.keyword_clusters`** — your target titles, grouped. Add/remove freely.
 - **`search.locations`** / **`remote_ok`** — where you'll work. `"KA"` is included
   because Indeed India returns Karnataka as `KA, IN`.
+- **`search.exclude_keywords`** — any of these in a job **title** drops it. Used to
+  kill mislabelled edtech-sales roles ("Admission Counsellor", "Academic
+  Counsellor", "Business Development", telecaller, etc.).
 - **`search.min_score` / `max_age_days`** — how strict, and how fresh.
 - **`sources.*.enabled`** — turn each source on/off.
+
+> **Naukri note:** JobSpy's Naukri endpoint returns `HTTP 406 recaptcha required`
+> and is intentionally omitted from `jobspy.sites`. Naukri listings are instead
+> reached via Adzuna and often re-posted on LinkedIn/Indeed.
 
 ### Credentials (kept out of the file)
 
@@ -73,9 +80,27 @@ export SLACK_WEBHOOK_URL=https://hooks.slack.com/...
 
 ### Targeting specific employers (Greenhouse / Lever / Ashby)
 
-Many wellness/therapy startups host careers pages on these ATSs. Add the token
-from the board URL, e.g. `boards.greenhouse.io/<token>` → put `<token>` under
-`sources.greenhouse.boards`. Unknown/incorrect tokens are skipped silently.
+Some wellness/therapy employers host careers pages on these ATSs. The shipped
+config already includes **verified** boards that carry India/remote roles:
+
+- `lever/lyrahealth` — **Lyra Health**, which posts real Bengaluru/India
+  "Affiliate EAP Counsellor" and "Psychology Counsellor" roles.
+- `greenhouse/wellthy` — Wellthy Therapeutics (APAC/India presence).
+
+Most India-native startups (Amaha, YourDost, **Intellect**, Lissun, Rocket
+Health, Kaha Mind, Allo Health) do **not** use these ATSs — they're reached via
+the `jobspy` and `adzuna` sources instead.
+
+To discover and verify more boards, run the included probe:
+
+```bash
+python scripts/probe_ats.py
+```
+
+It tries a list of candidate company slugs against all three ATSs and prints
+which resolve and how many relevant roles they carry. Add any verified token
+under `sources.greenhouse.boards` / `sources.lever.companies` /
+`sources.ashby.orgs`. Unknown/incorrect tokens are skipped silently.
 
 ## Automating it (fully hands-off)
 
