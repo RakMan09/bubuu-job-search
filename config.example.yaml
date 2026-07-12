@@ -1,0 +1,99 @@
+# ---------------------------------------------------------------------------
+# Automated job search configuration (template).
+# Copy to config.yaml and edit. Values like ${VAR} are read from the
+# environment so you can keep secrets out of the file.
+# ---------------------------------------------------------------------------
+
+profile:
+  name: "Your Name"
+  headline: "Counselling Psychologist"
+  notes: "Short profile summary used only in the HTML report header."
+
+search:
+  # Roles are matched by clusters. A title hit scores higher than a
+  # description hit. A job must match at least one cluster to be kept.
+  keyword_clusters:
+    clinical:
+      - "counselling psychologist"
+      - "counseling psychologist"
+      - "psychotherapist"
+    corporate_wellness:
+      - "EAP counsellor"
+      - "employee wellbeing"
+      - "corporate wellness"
+
+  # Any of these substrings in the job location keeps it. Remote is handled
+  # separately via remote_ok.
+  locations:
+    - "Bangalore"
+    - "Bengaluru"
+    - "India"
+  remote_ok: true          # keep remote roles even if location doesn't match
+
+  # Any of these in the job TITLE drops it (kills mislabelled sales roles).
+  exclude_keywords:
+    - "admission"
+    - "academic counsellor"
+    - "business development"
+    - "inside sales"
+  min_score: 20            # drop jobs scoring below this
+  max_age_days: 45         # ignore postings older than this (0 = no limit)
+
+output:
+  dir: "output"
+  db: "output/jobs.db"
+  formats: ["csv", "json", "html"]
+
+# ---------------------------------------------------------------------------
+# Sources. Keyless ones work out of the box. Others need credentials or an
+# extra install and are skipped gracefully when not configured.
+# ---------------------------------------------------------------------------
+sources:
+  remoteok:
+    enabled: true
+  remotive:
+    enabled: true
+  arbeitnow:
+    enabled: true
+    max_pages: 3
+  jobicy:
+    enabled: true
+    count: 50
+
+  adzuna:                  # free key: https://developer.adzuna.com
+    enabled: true
+    app_id: "${ADZUNA_APP_ID}"
+    app_key: "${ADZUNA_APP_KEY}"
+    country: "in"
+    where: "Bangalore"
+    max_pages: 2
+
+  greenhouse:              # board token from boards.greenhouse.io/<token>
+    enabled: false
+    boards: []
+  lever:                   # company slug from jobs.lever.co/<company>
+    enabled: false
+    companies: []
+  ashby:                   # org slug from jobs.ashbyhq.com/<org>
+    enabled: false
+    orgs: []
+
+  jobspy:                  # pip install python-jobspy  (scrapes LinkedIn/Indeed/Google/…)
+    enabled: false
+    sites: ["indeed", "linkedin", "google"]   # naukri omitted: returns HTTP 406 recaptcha
+    location: "Bangalore, India"
+    results_wanted: 30
+    country_indeed: "india"
+
+notify:
+  email:
+    enabled: false
+    smtp_host: "${SMTP_HOST}"
+    smtp_port: 587
+    smtp_user: "${SMTP_USER}"
+    smtp_password: "${SMTP_PASSWORD}"
+    from: "${SMTP_USER}"
+    to: ["you@example.com"]
+  slack:
+    enabled: false
+    webhook_url: "${SLACK_WEBHOOK_URL}"

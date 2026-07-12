@@ -1,0 +1,56 @@
+import os
+
+from jobsearch.config import load_config
+from jobsearch.models import Job
+from jobsearch.storage import Store
+
+
+def test_fingerprint_dedupes_across_sources():
+    a = Job(source="linkedin", title="Counsellor", company="Amaha", url="u1", location="Bangalore")
+    b = Job(source="naukri", title="counsellor", company="amaha", url="u2", location="bangalore")
+    assert a.fingerprint == b.fingerprint
+
+
+def test_fingerprint_differs_for_different_roles():
+    a = Job(source="s", title="Counsellor", company="Amaha", url="u1", location="Bangalore")
+    b = Job(source="s", title="Psychologist", company="Amaha", url="u1", location="Bangalore")
+    assert a.fingerprint != b.fingerprint
+
+
+def test_store_upsert_counts_new_then_seen(tmp_path):
+    db = tmp_path / "jobs.db"
+    job = Job(source="s", title="Counsellor", company="C", url="u", location="India", score=30)
+    with Store(db) as store:
+        new1, seen1 = store.upsert([job])
+        new2, seen2 = store.upsert([job])
+    assert (new1, seen1) == (1, 0)
+    assert (new2, seen2) == (0, 1)
+
+
+def test_store_query_filters_by_score(tmp_path):
+    db = tmp_path / "jobs.db"
+    jobs = [
+        Job(source="s", title="A", company="C", url="u1", location="India", score=50),
+        Job(source="s", title="B", company="C", url="u2", location="India", score=10),
+    ]
+    with Store(db) as store:
+        store.upsert(jobs)
+        rows = store.query(min_score=20)
+    assert len(rows) == 1
+    assert rows[0]["title"] == "A"
+
+
+def test_load_config_expands_env(tmp_path, monkeypatch):
+    monkeypatch.setenv("MY_KEY", "secret123")
+    cfg_file = tmp_path / "c.yaml"
+    cfg_file.write_text(
+        "profile: {name: Test}\n"
+        "search:\n"
+        "  keyword_clusters: {clinical: [counsellor]}\n"
+        "  locations: [India]\n"
+        "sources:\n"
+        "  adzuna: {enabled: true, app_key: '${MY_KEY}'}\n"
+    )
+    cfg = load_config(cfg_file)
+    assert cfg.source_config("adzuna")["app_key"] == "secret123"
+    assert cfg.source_enabled("adzuna")
