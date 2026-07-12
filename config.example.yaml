@@ -29,6 +29,13 @@ search:
     - "Bengaluru"
     - "India"
   remote_ok: true          # keep remote roles even if location doesn't match
+
+  # Any of these in the job TITLE drops it (kills mislabelled sales roles).
+  exclude_keywords:
+    - "admission"
+    - "academic counsellor"
+    - "business development"
+    - "inside sales"
   min_score: 20            # drop jobs scoring below this
   max_age_days: 45         # ignore postings older than this (0 = no limit)
 
@@ -71,9 +78,9 @@ sources:
     enabled: false
     orgs: []
 
-  jobspy:                  # pip install python-jobspy  (scrapes LinkedIn/Indeed/Naukri/…)
+  jobspy:                  # pip install python-jobspy  (scrapes LinkedIn/Indeed/Google/…)
     enabled: false
-    sites: ["indeed", "linkedin", "google", "naukri"]
+    sites: ["indeed", "linkedin", "google"]   # naukri omitted: returns HTTP 406 recaptcha
     location: "Bangalore, India"
     results_wanted: 30
     country_indeed: "india"

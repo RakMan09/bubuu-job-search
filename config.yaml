@@ -79,6 +79,29 @@ search:
   min_score: 20
   max_age_days: 45
 
+  # Titles that are almost always edtech-sales / admissions / banking roles
+  # mislabelled with "counsellor". Any of these in the TITLE drops the job.
+  exclude_keywords:
+    - "admission"
+    - "admissions"
+    - "academic counsel"
+    - "academic counsellor"
+    - "academic counselor"
+    - "education counsellor"
+    - "education counselor"
+    - "career counsellor"
+    - "career counselor"
+    - "pre sales"
+    - "presales"
+    - "inside sales"
+    - "business development"
+    - "sales executive"
+    - "telecaller"
+    - "telecalling"
+    - "relationship manager"
+    - "loan"
+    - "voice process"
+
 output:
   dir: "output"
   db: "output/jobs.db"
@@ -119,25 +142,32 @@ sources:
       - "sexual health"
       - "mental health trainer"
 
-  # Per-company ATS boards. These are candidate employers in the Indian
-  # mental-health / wellness / sexual-health space. Verify each token by
-  # opening the board URL; unknown/incorrect tokens are skipped silently.
+  # Per-company ATS boards, VERIFIED to resolve and to carry India/remote
+  # roles (probed with scripts/probe_ats.py). Add more after verifying.
+  # NOTE: most India-native startups (Amaha, YourDost, Intellect, Lissun,
+  # Rocket Health, Kaha Mind, Allo Health) do NOT use these ATSs — they are
+  # already covered by the jobspy + adzuna sources below.
   greenhouse:
     enabled: true
-    boards: []          # e.g. add tokens after verifying boards.greenhouse.io/<token>
+    boards:
+      - "wellthy"        # Wellthy Therapeutics — has APAC/India roles
+      # Optional (mostly US-remote, licence-gated; enable if you want them):
+      # - "modernhealth"
+      # - "talkspace"
   lever:
     enabled: true
     companies:
-      - "wysa"
+      - "lyrahealth"     # Lyra Health — real Bengaluru/India "EAP Counsellor" roles
   ashby:
     enabled: true
-    orgs: []            # e.g. add slugs after verifying jobs.ashbyhq.com/<org>
+    orgs: []             # add slugs after verifying jobs.ashbyhq.com/<org>
 
-  # Big-portal coverage (LinkedIn / Indeed / Naukri / Google Jobs).
-  # Requires: pip install python-jobspy  (see README for the ToS caveat).
+  # Big-portal coverage. Requires: pip install python-jobspy (ToS caveat in README).
+  # Naukri is intentionally omitted: JobSpy's Naukri endpoint returns HTTP 406
+  # "recaptcha required" and only wastes time. Use Adzuna for India coverage.
   jobspy:
     enabled: true
-    sites: ["indeed", "linkedin", "google", "naukri"]
+    sites: ["indeed", "linkedin", "google"]
     location: "Bangalore, India"
     results_wanted: 40
     country_indeed: "india"
