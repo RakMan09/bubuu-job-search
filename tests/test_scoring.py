@@ -29,8 +29,34 @@ def test_title_match_scores_high_and_is_kept():
     score_job(job, search)
     assert "clinical" in job.matched_clusters
     assert job.location_ok
-    assert job.score >= 20
+    assert 30 <= job.score <= 100
     assert keep(job, search)
+
+
+def test_score_is_always_within_0_100():
+    search = make_search()
+    # A title packed with keywords from multiple clusters must still clamp to 100.
+    job = Job(
+        source="t",
+        title="Counselling Psychologist Psychotherapist EAP Counsellor Sexual Health",
+        company="c",
+        url="u",
+        location="Bengaluru, India",
+        description="employee wellbeing psychosexual therapist counsellor",
+    )
+    score_job(job, search)
+    assert 0 <= job.score <= 100
+    assert job.score == 100
+
+
+def test_multi_cluster_scores_higher_than_single_keyword():
+    search = make_search()
+    eap = Job(source="t", title="EAP Counsellor", company="c", url="u", location="Bengaluru")
+    single = Job(source="t", title="Counsellor", company="c", url="u", location="Bengaluru")
+    score_job(eap, search)
+    score_job(single, search)
+    assert eap.score > single.score
+    assert 0 <= single.score <= 100 and 0 <= eap.score <= 100
 
 
 def test_sexual_health_cluster_detected_in_description():
@@ -70,6 +96,26 @@ def test_remote_kept_when_remote_ok():
 def test_location_excludes_other_city_when_not_remote():
     search = make_search()
     job = Job(source="t", title="Counsellor", company="c", url="u", location="Berlin, Germany")
+    assert not location_match(job, search)
+
+
+def test_us_remote_role_is_filtered_out():
+    search = make_search()
+    for loc in ("Remote, United States", "Remote - Illinois", "Remote US Nationwide"):
+        job = Job(source="t", title="Counsellor", company="c", url="u", location=loc, remote=True)
+        assert not location_match(job, search), loc
+
+
+def test_india_remote_and_generic_remote_are_kept():
+    search = make_search()
+    assert location_match(Job(source="t", title="C", company="c", url="u", location="Remote, India", remote=True), search)
+    assert location_match(Job(source="t", title="C", company="c", url="u", location="Remote", remote=True), search)
+
+
+def test_config_remote_exclude_marker_extends_builtin():
+    search = make_search()
+    search.remote_exclude_markers = ["singapore"]
+    job = Job(source="t", title="Counsellor", company="c", url="u", location="Remote - Singapore", remote=True)
     assert not location_match(job, search)
 
 

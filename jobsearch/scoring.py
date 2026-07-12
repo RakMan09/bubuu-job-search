@@ -7,11 +7,20 @@ import re
 from .config import SearchConfig
 from .models import Job
 
-TITLE_MATCH = 12
-TITLE_PARTIAL = 4
-DESC_MATCH = 2
-REMOTE_BONUS = 6
-LOCATION_BONUS = 8
+# Scores are normalized to a 0-100 scale. The component caps below are chosen
+# so that a strong, well-located, on-target role lands around 80-100 while a
+# single-keyword remote role lands in the 30s.
+TITLE_KEYWORD_PTS = 22      # each target keyword found in the title
+TITLE_PARTIAL_PTS = 8       # all significant words of a keyword present in title
+TITLE_CAP = 55              # max contribution from title keyword hits
+BREADTH_PTS = 10            # per extra keyword-cluster matched (breadth of fit)
+BREADTH_CAP = 20
+DESC_KEYWORD_PTS = 4        # each target keyword found only in the description
+DESC_CAP = 12
+LOCATION_WANTED_PTS = 30    # location matches a wanted city/region
+LOCATION_REMOTE_PTS = 18    # generic remote (allowed) but no explicit match
+NEGATIVE_PTS = 40           # per "negative hint" in the title
+SCORE_MAX = 100
 
 # Words that strongly suggest an unrelated (e.g. engineering) posting even
 # when a stray keyword coincidentally matches.
@@ -26,6 +35,25 @@ NEGATIVE_HINTS = (
     "account executive",
 )
 
+# A "remote" role restricted to one of these markets is not actionable from
+# India, so it is filtered out even when remote roles are allowed. Extend via
+# search.remote_exclude_markers in config.
+FOREIGN_REMOTE = {
+    "united states", "usa", "u.s", "us nationwide", "nationwide", "canada",
+    "united kingdom", "great britain", "europe", "germany", "france",
+    "netherlands", "spain", "ireland", "portugal", "poland", "brazil",
+    "mexico", "costa rica", "argentina", "colombia",
+    # US states (Indeed/Greenhouse frequently label remote roles by state).
+    "alabama", "alaska", "arizona", "arkansas", "california", "colorado",
+    "connecticut", "delaware", "florida", "georgia", "hawaii", "idaho",
+    "illinois", "indiana", "iowa", "kansas", "kentucky", "louisiana", "maine",
+    "maryland", "massachusetts", "michigan", "minnesota", "mississippi",
+    "missouri", "montana", "nebraska", "nevada", "hampshire", "jersey",
+    "mexico", "york", "carolina", "dakota", "ohio", "oklahoma", "oregon",
+    "pennsylvania", "rhode island", "tennessee", "texas", "utah", "vermont",
+    "virginia", "washington", "wisconsin", "wyoming",
+}
+
 
 def _tokenize(text: str) -> str:
     return re.sub(r"[^a-z0-9 ]+", " ", text.lower())
@@ -39,72 +67,91 @@ def _keyword_in(keyword: str, haystack: str) -> bool:
     return re.search(rf"(?<![a-z0-9]){re.escape(kw)}(?![a-z0-9])", haystack) is not None
 
 
-def location_match(job: Job, search: SearchConfig) -> bool:
-    if job.remote and search.remote_ok:
-        return True
+def location_kind(job: Job, search: SearchConfig) -> str | None:
+    """Return "wanted" for an explicit location match, "remote" for an allowed
+    generic remote role, or None if the job should be excluded on location."""
     loc = _tokenize(job.location)
-    if not loc:
-        # Unknown location: don't hard-exclude, let scoring decide.
-        return search.remote_ok
+
+    # An explicit wanted location always wins (e.g. "Remote, India").
     for wanted in search.locations:
         if _keyword_in(wanted, loc):
-            return True
-    if search.remote_ok and ("remote" in loc or "anywhere" in loc or "work from home" in loc):
-        return True
-    return False
+            return "wanted"
+
+    is_remote = bool(job.remote) or any(
+        tok in loc for tok in ("remote", "anywhere", "work from home", "worldwide", "global")
+    )
+    if is_remote and search.remote_ok:
+        markers = FOREIGN_REMOTE | {m.lower() for m in search.remote_exclude_markers}
+        if any(_keyword_in(m, loc) for m in markers):
+            return None  # remote but locked to a foreign market
+        return "remote"
+
+    if not loc:
+        # Unknown location: don't hard-exclude, let scoring decide.
+        return "remote" if search.remote_ok else None
+    return None
+
+
+def location_match(job: Job, search: SearchConfig) -> bool:
+    return location_kind(job, search) is not None
 
 
 def score_job(job: Job, search: SearchConfig) -> Job:
-    """Score a job in-place against the configured keyword clusters."""
+    """Score a job in-place, producing a normalized 0-100 relevance score."""
     title = _tokenize(job.title)
     desc = _tokenize(job.description)
     combined_tags = _tokenize(" ".join(job.tags))
 
-    score = 0
+    title_hits = 0
+    partial_hits = 0
+    desc_hits = 0
     matched_keywords: list[str] = []
     matched_clusters: list[str] = []
 
     for cluster, keywords in search.keyword_clusters.items():
         cluster_hit = False
         for kw in keywords:
-            in_title = _keyword_in(kw, title)
-            in_desc = _keyword_in(kw, desc) or _keyword_in(kw, combined_tags)
-            if in_title:
-                score += TITLE_MATCH
+            if _keyword_in(kw, title):
+                title_hits += 1
                 matched_keywords.append(kw)
                 cluster_hit = True
-            elif in_desc:
-                score += DESC_MATCH
+            elif _keyword_in(kw, desc) or _keyword_in(kw, combined_tags):
+                desc_hits += 1
                 matched_keywords.append(kw)
                 cluster_hit = True
             else:
-                # Partial token overlap for multi-word titles.
                 parts = [p for p in kw.split() if len(p) > 3]
                 if parts and all(_keyword_in(p, title) for p in parts):
-                    score += TITLE_PARTIAL
+                    partial_hits += 1
                     cluster_hit = True
         if cluster_hit:
             matched_clusters.append(cluster)
 
-    for hint in NEGATIVE_HINTS:
-        if hint in title:
-            score -= 20
+    matched_clusters = list(dict.fromkeys(matched_clusters))
+
+    title_points = min(TITLE_CAP, title_hits * TITLE_KEYWORD_PTS + partial_hits * TITLE_PARTIAL_PTS)
+    breadth_points = min(BREADTH_CAP, max(0, len(matched_clusters) - 1) * BREADTH_PTS)
+    desc_points = min(DESC_CAP, desc_hits * DESC_KEYWORD_PTS)
+
+    kind = location_kind(job, search)
+    if kind == "wanted":
+        location_points = LOCATION_WANTED_PTS
+    elif kind == "remote":
+        location_points = LOCATION_REMOTE_PTS
+    else:
+        location_points = 0
+
+    negatives = sum(NEGATIVE_PTS for hint in NEGATIVE_HINTS if hint in title)
+
+    raw = title_points + breadth_points + desc_points + location_points - negatives
+    job.score = max(0, min(SCORE_MAX, round(raw)))
 
     # Hard exclusions from config (e.g. edtech "admission counsellor" sales roles).
     job.excluded = any(_keyword_in(kw, title) for kw in search.exclude_keywords)
 
-    loc_ok = location_match(job, search)
-    if loc_ok:
-        if job.remote:
-            score += REMOTE_BONUS
-        else:
-            score += LOCATION_BONUS
-
-    job.score = max(score, 0)
-    # Preserve order, drop duplicates.
     job.matched_keywords = list(dict.fromkeys(matched_keywords))
-    job.matched_clusters = list(dict.fromkeys(matched_clusters))
-    job.location_ok = loc_ok
+    job.matched_clusters = matched_clusters
+    job.location_ok = kind is not None
     return job
 
 

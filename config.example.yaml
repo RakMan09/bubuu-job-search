@@ -36,7 +36,11 @@ search:
     - "academic counsellor"
     - "business development"
     - "inside sales"
-  min_score: 20            # drop jobs scoring below this
+
+  # Remote roles locked to a foreign market are dropped. A built-in US-state /
+  # country list is always applied; add extra markers here to extend it.
+  remote_exclude_markers: []
+  min_score: 30            # 0-100 scale: drop jobs scoring below this
   max_age_days: 45         # ignore postings older than this (0 = no limit)
 
 output:
@@ -68,6 +72,16 @@ sources:
     where: "Bangalore"
     max_pages: 2
 
+  jsearch:                 # free key: https://rapidapi.com/.../api/jsearch
+    enabled: true          # aggregates Google for Jobs (very comprehensive)
+    api_key: "${RAPIDAPI_KEY}"
+    country: "in"
+    location: "Bangalore, India"
+  jooble:                  # instant free key: https://jooble.org/api/about
+    enabled: true
+    api_key: "${JOOBLE_API_KEY}"
+    location: "Bangalore, India"
+
   greenhouse:              # board token from boards.greenhouse.io/<token>
     enabled: false
     boards: []
@@ -77,6 +91,12 @@ sources:
   ashby:                   # org slug from jobs.ashbyhq.com/<org>
     enabled: false
     orgs: []
+  smartrecruiters:         # slug from jobs.smartrecruiters.com/<company>
+    enabled: false
+    companies: []
+  recruitee:               # subdomain from <company>.recruitee.com
+    enabled: false
+    companies: []
 
   jobspy:                  # pip install python-jobspy  (scrapes LinkedIn/Indeed/Google/…)
     enabled: false

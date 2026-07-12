@@ -32,6 +32,7 @@ class SearchConfig:
     keyword_clusters: dict[str, list[str]] = field(default_factory=dict)
     locations: list[str] = field(default_factory=list)
     exclude_keywords: list[str] = field(default_factory=list)
+    remote_exclude_markers: list[str] = field(default_factory=list)
     remote_ok: bool = True
     min_score: int = 20
     max_age_days: int = 45
@@ -75,6 +76,7 @@ def load_config(path: str | os.PathLike[str]) -> Config:
         keyword_clusters=search_raw.get("keyword_clusters", {}),
         locations=search_raw.get("locations", []),
         exclude_keywords=search_raw.get("exclude_keywords", []),
+        remote_exclude_markers=search_raw.get("remote_exclude_markers", []),
         remote_ok=search_raw.get("remote_ok", True),
         min_score=search_raw.get("min_score", 20),
         max_age_days=search_raw.get("max_age_days", 45),

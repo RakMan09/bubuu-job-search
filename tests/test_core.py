@@ -5,6 +5,19 @@ from jobsearch.models import Job
 from jobsearch.storage import Store
 
 
+def test_all_expected_sources_are_registered():
+    from jobsearch.sources import REGISTRY
+
+    expected = {
+        "remoteok", "remotive", "arbeitnow", "jobicy", "adzuna", "jsearch",
+        "jooble", "greenhouse", "lever", "ashby", "smartrecruiters",
+        "recruitee", "jobspy",
+    }
+    assert expected.issubset(set(REGISTRY))
+    for fn in REGISTRY.values():
+        assert callable(fn)
+
+
 def test_fingerprint_dedupes_across_sources():
     a = Job(source="linkedin", title="Counsellor", company="Amaha", url="u1", location="Bangalore")
     b = Job(source="naukri", title="counsellor", company="amaha", url="u2", location="bangalore")
