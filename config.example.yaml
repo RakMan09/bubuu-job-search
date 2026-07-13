@@ -40,6 +40,7 @@ search:
   # Remote roles locked to a foreign market are dropped. A built-in US-state /
   # country list is always applied; add extra markers here to extend it.
   remote_exclude_markers: []
+  require_title_match: true  # only keep jobs whose TITLE matches a keyword
   min_score: 30            # 0-100 scale: drop jobs scoring below this
   max_age_days: 45         # ignore postings older than this (0 = no limit)
 

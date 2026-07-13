@@ -152,6 +152,7 @@ def score_job(job: Job, search: SearchConfig) -> Job:
     job.matched_keywords = list(dict.fromkeys(matched_keywords))
     job.matched_clusters = matched_clusters
     job.location_ok = kind is not None
+    job.title_matched = (title_hits + partial_hits) > 0
     return job
 
 
@@ -160,6 +161,10 @@ def keep(job: Job, search: SearchConfig) -> bool:
     if job.excluded:
         return False
     if not job.matched_clusters:
+        return False
+    if search.require_title_match and not job.title_matched:
+        # Description-only matches (e.g. an engineering role whose JD mentions
+        # "employee wellbeing") are dropped when a title match is required.
         return False
     if not job.location_ok:
         return False
