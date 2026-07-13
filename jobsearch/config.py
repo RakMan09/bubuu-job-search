@@ -10,14 +10,16 @@ from typing import Any
 
 import yaml
 
-_ENV_PATTERN = re.compile(r"\$\{([A-Z0-9_]+)\}")
+# Supports ${VAR} and ${VAR:-default} (env var wins, else the committed default).
+_ENV_PATTERN = re.compile(r"\$\{([A-Z0-9_]+)(?::-([^}]*))?\}")
 
 
 def _expand_env(value: Any) -> Any:
-    """Recursively expand ``${VAR}`` references using environment variables."""
+    """Recursively expand ``${VAR}`` / ``${VAR:-default}`` references."""
     if isinstance(value, str):
         def repl(match: re.Match[str]) -> str:
-            return os.environ.get(match.group(1), "")
+            var, default = match.group(1), match.group(2)
+            return os.environ.get(var) or (default or "")
 
         return _ENV_PATTERN.sub(repl, value)
     if isinstance(value, list):

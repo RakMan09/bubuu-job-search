@@ -146,8 +146,12 @@ sources:
 
   adzuna:
     enabled: true
-    app_id: "${ADZUNA_APP_ID}"
-    app_key: "${ADZUNA_APP_KEY}"
+    # Shared keys committed so anyone cloning can use Adzuna out of the box.
+    # Override with your own by exporting ADZUNA_APP_ID / ADZUNA_APP_KEY.
+    # NOTE: these are public and rate-limited/shared — get your own free keys
+    # at https://developer.adzuna.com if you hit limits.
+    app_id: "${ADZUNA_APP_ID:-0f2b6a62}"
+    app_key: "${ADZUNA_APP_KEY:-4819e56863f9bb223b76374da67905d4}"
     country: "in"
     where: "Bangalore"
     max_pages: 3

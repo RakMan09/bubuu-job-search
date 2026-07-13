@@ -62,6 +62,22 @@ def test_store_query_filters_by_score(tmp_path):
     assert rows[0]["title"] == "A"
 
 
+def test_env_default_syntax(tmp_path, monkeypatch):
+    monkeypatch.delenv("SOME_KEY", raising=False)
+    cfg_file = tmp_path / "c.yaml"
+    cfg_file.write_text(
+        "profile: {}\n"
+        "search: {keyword_clusters: {c: [x]}, locations: [India]}\n"
+        "sources:\n"
+        "  adzuna: {enabled: true, app_id: '${SOME_KEY:-committed_default}'}\n"
+    )
+    # Falls back to committed default when env var is unset.
+    assert load_config(cfg_file).source_config("adzuna")["app_id"] == "committed_default"
+    # Env var overrides the default.
+    monkeypatch.setenv("SOME_KEY", "override")
+    assert load_config(cfg_file).source_config("adzuna")["app_id"] == "override"
+
+
 def test_load_config_expands_env(tmp_path, monkeypatch):
     monkeypatch.setenv("MY_KEY", "secret123")
     cfg_file = tmp_path / "c.yaml"
