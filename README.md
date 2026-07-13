@@ -111,6 +111,11 @@ Edit `config.yaml` (a documented template is in `config.example.yaml`).
 - **`search.keyword_clusters`** — your target titles, grouped. Add/remove freely.
 - **`search.locations`** / **`remote_ok`** — where you'll work. `"KA"` is included
   because Indeed India returns Karnataka as `KA, IN`.
+- **`search.require_title_match`** (default `true`) — only keep jobs whose
+  **title** matches one of your keywords. This drops unrelated roles (VP
+  Engineering, Data Analyst, Customer Success Manager, …) that merely mention a
+  keyword like "wellbeing" in the job description. Set to `false` to also allow
+  strong description-only matches.
 - **`search.exclude_keywords`** — any of these in a job **title** drops it. Used to
   kill mislabelled edtech-sales roles ("Admission Counsellor", "Academic
   Counsellor", "Business Development", telecaller, etc.).

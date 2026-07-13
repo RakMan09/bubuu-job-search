@@ -59,6 +59,44 @@ def test_multi_cluster_scores_higher_than_single_keyword():
     assert 0 <= single.score <= 100 and 0 <= eap.score <= 100
 
 
+def test_description_only_match_dropped_when_title_required():
+    search = make_search()  # require_title_match defaults to True
+    job = Job(
+        source="t",
+        title="VP Engineering",
+        company="TechCo",
+        url="u",
+        location="Bengaluru",
+        description="We deeply care about employee wellbeing and psychotherapist support.",
+    )
+    score_job(job, search)
+    assert job.matched_clusters  # matched via description
+    assert not job.title_matched
+    assert not keep(job, search)  # ...but dropped because title has no keyword
+
+
+def test_description_only_match_kept_when_title_not_required():
+    search = make_search()
+    search.require_title_match = False
+    job = Job(
+        source="t",
+        title="Data Analyst",
+        company="c",
+        url="u",
+        location="Bengaluru",
+        description="Support employee wellbeing programs.",
+    )
+    score_job(job, search)
+    assert keep(job, search)
+
+
+def test_title_match_flag_set_for_on_target_title():
+    search = make_search()
+    job = Job(source="t", title="Counselling Psychologist", company="c", url="u", location="Bengaluru")
+    score_job(job, search)
+    assert job.title_matched
+
+
 def test_sexual_health_cluster_detected_in_description():
     search = make_search()
     job = Job(

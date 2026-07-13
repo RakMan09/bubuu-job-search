@@ -76,6 +76,11 @@ search:
     - "India"
     - "KA"          # Karnataka abbreviation returned by Indeed India ("KA, IN")
   remote_ok: true
+  # Only keep jobs whose TITLE matches one of your target keywords. This drops
+  # unrelated roles (VP Engineering, Data Analyst, etc.) that merely mention a
+  # keyword like "wellbeing" in the job description. Set false to also allow
+  # strong description-only matches.
+  require_title_match: true
   min_score: 30          # 0-100 scale; 30 keeps all on-target roles, raise for stricter
   max_age_days: 45
 
