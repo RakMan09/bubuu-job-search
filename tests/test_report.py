@@ -1,4 +1,5 @@
 import json
+import re
 from datetime import datetime, timedelta, timezone
 
 from jobsearch import report
@@ -34,6 +35,18 @@ def test_write_html_embeds_data_and_ui(tmp_path):
     assert len(data) == 2
     assert {d["id"] for d in data} and all("score" in d and "posted" in d for d in data)
     assert data[0]["clusters"] == ["clinical", "corporate_wellness"]
+
+
+def test_apply_button_does_not_inline_url_into_attribute(tmp_path):
+    # Regression: passing the URL inline broke the onclick="" attribute quoting.
+    out = tmp_path / "jobs.html"
+    report.write_html(_jobs(), out, {"name": "T"})
+    html = out.read_text()
+    assert "_act.apply('" in html  # apply handler wired
+    # It must take only the id — never a second (URL) argument.
+    assert re.search(r"_act\.apply\('[^']+'\)", html)
+    assert not re.search(r"_act\.apply\('[^']*',", html)
+    assert "BY_ID" in html  # url is resolved via lookup, not inlined
 
 
 def test_write_html_handles_empty(tmp_path):

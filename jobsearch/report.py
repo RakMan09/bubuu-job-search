@@ -204,6 +204,7 @@ _TEMPLATE = r"""<!doctype html>
 
 <script>
 const JOBS = __DATA__;
+const BY_ID = Object.fromEntries(JOBS.map(j => [j.id, j]));
 const STORE_KEY = "jobsearch:decisions:v1";
 const WEEK_MS = 7 * 24 * 3600 * 1000;
 
@@ -264,7 +265,7 @@ el("importFile").addEventListener("change", e => {
 })();
 
 // -------- actions --------
-function apply(id, url){ setDec(id,{applied:true, appliedAt:Date.now()}); if(url) window.open(url,"_blank","noopener"); }
+function apply(id){ const j = BY_ID[id]; setDec(id,{applied:true, appliedAt:Date.now()}); if(j && j.url) window.open(j.url,"_blank","noopener"); }
 function toggleApplied(id){ setDec(id,{applied:!dec(id).applied}); }
 function hide(id){ setDec(id,{hidden:true}); }
 function unhide(id){ setDec(id,{hidden:false}); }
@@ -316,7 +317,7 @@ function card(j){
   const clusters = j.clusters.map(c => `<span class="cl">${esc(c.replace(/_/g," "))}</span>`).join("");
   const applyBtn = d.applied
     ? `<button class="btn applied" onclick="_act.toggleApplied('${j.id}')">✓ Applied</button>`
-    : `<button class="btn apply" onclick="_act.apply('${j.id}', ${JSON.stringify(j.url)})">Apply ↗</button>`;
+    : `<button class="btn apply" onclick="_act.apply('${j.id}')">Apply ↗</button>`;
   const hideBtn = d.hidden
     ? `<button class="btn" onclick="_act.unhide('${j.id}')">Un-hide</button>`
     : `<button class="btn hide" onclick="_act.hide('${j.id}')">Not interested</button>`;
