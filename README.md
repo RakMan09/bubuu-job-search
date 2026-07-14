@@ -42,12 +42,17 @@ accumulated then clamped to 100:
 | A "negative hint" in the title (e.g. `software engineer`) | −40 each |
 | A title on the `exclude_keywords` list | **dropped** |
 
-Rough reading of the 0–100 score:
+Each job also gets a **Match Level** derived from the score — **High** (≥65),
+**Medium** (45–64), or **Low** (<45) — and a one-line **rationale** explaining
+why it's relevant (e.g. *"Corporate wellness / employee wellbeing role in
+Bengaluru — aligns with a counselling-psychology background · posted 2d ago."*).
+Recent postings get a scoring bonus (within 72h > within a week), so fresh roles
+rise to the top. Rough reading of the 0–100 score:
 
 - **80–100** — excellent, highly on-target (multiple keyword/cluster hits + right location)
 - **50–79** — strong match
-- **30–49** — worth a look (one keyword + location, or a description-only match)
-- **< 30** — filtered out (default `min_score`)
+- **45–49** — worth a look
+- **< 45** — filtered out (default `min_score`, quality-first)
 
 For example, "Counselling Psychologist" in Bengaluru scores `22 + 30 ≈ 52`; an
 "EAP Counsellor" (matching both the clinical and corporate clusters) in
@@ -119,7 +124,15 @@ Edit `config.yaml` (a documented template is in `config.example.yaml`).
 - **`search.exclude_keywords`** — any of these in a job **title** drops it. Used to
   kill mislabelled edtech-sales roles ("Admission Counsellor", "Academic
   Counsellor", "Business Development", telecaller, etc.).
-- **`search.min_score` / `max_age_days`** — how strict, and how fresh.
+- **`search.min_score` / `max_age_days`** — how strict, and how fresh. Defaults
+  are quality-first: `min_score: 45` and `max_age_days: 7` (postings older than a
+  week are dropped). Technical roles (SQL / data / engineering) are excluded both
+  by title (`exclude_keywords`) and by scanning the description for strong tech
+  markers, so keyword overlap alone won't pull in out-of-domain jobs.
+- **`verify_links`** (top level, default `true`) — every application link is
+  HTTP-checked and clearly-dead ones (404/410 or connection failures) are dropped
+  before reporting. Boards that block bots (403/429) are kept as "unverified".
+  Disable with `--no-verify-links` for a faster run.
 - **`sources.*.enabled`** — turn each source on/off.
 
 > **Naukri note:** JobSpy's Naukri endpoint returns `HTTP 406 recaptcha required`
