@@ -77,6 +77,18 @@ def cmd_run(config: Config, args: argparse.Namespace) -> int:
     ranked.sort(key=lambda j: (j.score, j.posted_at or datetime.min.replace(tzinfo=timezone.utc)), reverse=True)
     log.info("%d postings matched and passed the score threshold.", len(ranked))
 
+    verify_enabled = config.raw.get("verify_links", True) and not args.no_verify_links
+    if verify_enabled and ranked:
+        from . import verify
+
+        log.info("Verifying %d application links ...", len(ranked))
+        verify.verify_links(ranked)
+        before = len(ranked)
+        ranked = [j for j in ranked if j.link_ok is not False]
+        dropped = before - len(ranked)
+        if dropped:
+            log.info("Dropped %d dead/expired links.", dropped)
+
     out_dir = Path(config.output.get("dir", "output"))
     db_path = Path(config.output.get("db", out_dir / "jobs.db"))
     with Store(db_path) as store:
@@ -128,7 +140,8 @@ def _print_top(jobs: list[Job], limit: int = 15) -> None:
     print(f"\nTop {min(limit, len(jobs))} matches:")
     for job in jobs[:limit]:
         loc = job.location or ("Remote" if job.remote else "n/a")
-        print(f"  [{job.score:>3}] {job.title} — {job.company} ({loc}) [{job.source}]")
+        posted = job.posted_at.date().isoformat() if job.posted_at else "date n/a"
+        print(f"  [{job.score:>3}/100 {job.match_level:<6}] {job.title} — {job.company} ({loc}) · {posted} [{job.source}]")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -139,6 +152,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_run = sub.add_parser("run", help="Fetch, score, store, and report jobs.")
     p_run.add_argument("--no-notify", action="store_true", help="Skip notifications.")
+    p_run.add_argument("--no-verify-links", action="store_true", help="Skip link verification.")
     p_run.add_argument("--top", type=int, default=15, help="How many top matches to print.")
     p_run.set_defaults(func=cmd_run)
 
