@@ -18,15 +18,17 @@ from typing import Iterable
 from .models import Job
 
 CSV_FIELDS = [
+    "match_level",
     "score",
+    "posted_at",
     "title",
     "company",
     "location",
+    "rationale",
     "source",
     "matched_clusters",
-    "matched_keywords",
     "salary",
-    "posted_at",
+    "link_ok",
     "url",
 ]
 
@@ -59,6 +61,9 @@ def _job_payload(job: Job) -> dict:
         "source": job.source or "",
         "salary": job.salary or "",
         "score": int(job.score),
+        "level": job.match_level or "",
+        "rationale": job.rationale or "",
+        "linkOk": job.link_ok,
         "remote": bool(job.remote),
         "clusters": job.matched_clusters,
         "keywords": job.matched_keywords,
@@ -154,6 +159,11 @@ _TEMPLATE = r"""<!doctype html>
   .badge { font-size:.66rem; font-weight:700; padding:.12rem .45rem; border-radius:99px; text-transform:uppercase; letter-spacing:.03em; }
   .badge.new { background:var(--new-bg); color:var(--new); }
   .badge.remote { background:var(--chip); color:var(--chip-ink); }
+  .badge.lvl.high { background:#e4f8ef; color:#0a7d34; }
+  .badge.lvl.medium { background:#fff2d6; color:#8a5a00; }
+  .badge.lvl.low { background:#eceef2; color:#6b7280; }
+  .badge.dead { background:#fde5e5; color:#b42318; }
+  .why { margin-top:.35rem; font-size:.82rem; color:var(--ink); opacity:.85; font-style:italic; }
   .clusters { margin-top:.4rem; display:flex; flex-wrap:wrap; gap:.25rem; }
   .cl { background:var(--chip); color:var(--chip-ink); font-size:.68rem; padding:.1rem .5rem; border-radius:99px; }
   .actions { display:flex; flex-direction:column; gap:.35rem; align-items:stretch; }
@@ -179,6 +189,11 @@ _TEMPLATE = r"""<!doctype html>
   <div class="toolbar">
     <input type="search" id="q" placeholder="Search title or company…">
     <select id="source"><option value="">All sources</option></select>
+    <select id="level">
+      <option value="">All matches</option>
+      <option value="High">High only</option>
+      <option value="HighMed">High + Medium</option>
+    </select>
     <select id="sort">
       <option value="score">Sort: Score (high→low)</option>
       <option value="date">Sort: Newest first</option>
@@ -235,7 +250,7 @@ function esc(s){ return (s||"").replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;'
 
 // -------- controls --------
 const el = id => document.getElementById(id);
-["q","source","sort","minScore","freshOnly","showApplied","showHidden","savedOnly"].forEach(id => {
+["q","source","level","sort","minScore","freshOnly","showApplied","showHidden","savedOnly"].forEach(id => {
   el(id).addEventListener("input", () => { if(id==="minScore") el("minScoreVal").textContent = el("minScore").value; render(); });
 });
 el("resetBtn").addEventListener("click", () => { if(confirm("Clear all Applied / Saved / Not-interested decisions?")){ decisions={}; save(); render(); renderStats(); } });
@@ -276,6 +291,7 @@ window._act = { apply, toggleApplied, hide, unhide, toggleSave };
 function filtered(){
   const q = el("q").value.trim().toLowerCase();
   const src = el("source").value;
+  const level = el("level").value;
   const minScore = +el("minScore").value;
   const freshOnly = el("freshOnly").checked;
   const showApplied = el("showApplied").checked;
@@ -288,6 +304,8 @@ function filtered(){
     if(d.applied && !showApplied) return false;
     if(savedOnly && !d.saved) return false;
     if(j.score < minScore) return false;
+    if(level === "High" && j.level !== "High") return false;
+    if(level === "HighMed" && !(j.level === "High" || j.level === "Medium")) return false;
     if(src && j.source !== src) return false;
     if(freshOnly && !isFresh(j)) return false;
     if(activeClusters.size && !j.clusters.some(c => activeClusters.has(c))) return false;
@@ -312,9 +330,12 @@ function card(j){
   if(d.applied) cls.push("applied");
   if(d.saved) cls.push("saved");
   const badges = [];
+  if(j.level) badges.push(`<span class="badge lvl ${j.level.toLowerCase()}">${j.level} match</span>`);
   if(isFresh(j)) badges.push('<span class="badge new">New</span>');
   if(j.remote) badges.push('<span class="badge remote">Remote</span>');
+  if(j.linkOk === false) badges.push('<span class="badge dead">Link?</span>');
   const clusters = j.clusters.map(c => `<span class="cl">${esc(c.replace(/_/g," "))}</span>`).join("");
+  const why = j.rationale ? `<div class="why">${esc(j.rationale)}</div>` : "";
   const applyBtn = d.applied
     ? `<button class="btn applied" onclick="_act.toggleApplied('${j.id}')">✓ Applied</button>`
     : `<button class="btn apply" onclick="_act.apply('${j.id}')">Apply ↗</button>`;
@@ -332,6 +353,7 @@ function card(j){
         <span>${esc(agoLabel(j))}</span><span class="dot"></span>
         <span>${esc(j.source)}</span>${j.salary?`<span class="dot"></span><span>${esc(j.salary)}</span>`:""}
       </div>
+      ${why}
       <div class="clusters">${clusters}</div>
     </div>
     <div class="actions">${applyBtn}${saveBtn}${hideBtn}</div>

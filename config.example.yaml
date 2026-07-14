@@ -30,19 +30,25 @@ search:
     - "India"
   remote_ok: true          # keep remote roles even if location doesn't match
 
-  # Any of these in the job TITLE drops it (kills mislabelled sales roles).
+  # Any of these in the job TITLE drops it (mislabelled sales + technical roles).
   exclude_keywords:
     - "admission"
     - "academic counsellor"
     - "business development"
     - "inside sales"
+    - "data analyst"
+    - "software"
+    - "engineer"
+    - "sql"
 
   # Remote roles locked to a foreign market are dropped. A built-in US-state /
   # country list is always applied; add extra markers here to extend it.
   remote_exclude_markers: []
   require_title_match: true  # only keep jobs whose TITLE matches a keyword
-  min_score: 30            # 0-100 scale: drop jobs scoring below this
-  max_age_days: 45         # ignore postings older than this (0 = no limit)
+  min_score: 45            # 0-100 scale: 45 = quality-first (Medium+ only)
+  max_age_days: 7          # only recent postings; older are dropped (0 = no limit)
+
+verify_links: true         # drop clearly-dead links (404/410) before reporting
 
 output:
   dir: "output"
