@@ -1,6 +1,8 @@
+from datetime import datetime, timedelta, timezone
+
 from jobsearch.config import SearchConfig
 from jobsearch.models import Job
-from jobsearch.scoring import keep, location_match, score_job
+from jobsearch.scoring import build_rationale, keep, location_match, match_level, score_job
 
 
 def make_search():
@@ -95,6 +97,49 @@ def test_title_match_flag_set_for_on_target_title():
     job = Job(source="t", title="Counselling Psychologist", company="c", url="u", location="Bengaluru")
     score_job(job, search)
     assert job.title_matched
+
+
+def test_technical_role_dropped_even_with_matching_title():
+    search = make_search()
+    search.keyword_clusters["corporate_wellness"] = ["wellness consultant", "employee wellbeing"]
+    job = Job(
+        source="t",
+        title="Wellness Consultant",
+        company="c",
+        url="u",
+        location="Bengaluru",
+        description="Build SQL data pipelines in Python for analytics dashboards.",
+    )
+    score_job(job, search)
+    assert job.title_matched
+    assert job.technical
+    assert not keep(job, search)
+
+
+def test_recent_posting_scores_higher():
+    search = make_search()
+    now = datetime.now(timezone.utc)
+    fresh = Job(source="t", title="Counsellor", company="c", url="u", location="Bengaluru", posted_at=now)
+    old = Job(source="t", title="Counsellor", company="c", url="u", location="Bengaluru", posted_at=now - timedelta(days=20))
+    score_job(fresh, search)
+    score_job(old, search)
+    assert fresh.score > old.score
+
+
+def test_match_level_bands():
+    assert match_level(80) == "High"
+    assert match_level(65) == "High"
+    assert match_level(50) == "Medium"
+    assert match_level(44) == "Low"
+
+
+def test_rationale_is_generated():
+    search = make_search()
+    job = Job(source="t", title="EAP Counsellor", company="c", url="u", location="Bengaluru, India")
+    score_job(job, search)
+    assert job.rationale
+    assert "counselling-psychology" in job.rationale
+    assert job.match_level in ("High", "Medium", "Low")
 
 
 def test_sexual_health_cluster_detected_in_description():

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from datetime import datetime, timezone
 
 from .config import SearchConfig
 from .models import Job
@@ -20,7 +21,22 @@ DESC_CAP = 12
 LOCATION_WANTED_PTS = 30    # location matches a wanted city/region
 LOCATION_REMOTE_PTS = 18    # generic remote (allowed) but no explicit match
 NEGATIVE_PTS = 40           # per "negative hint" in the title
+RECENT_72H_PTS = 12         # posted within the last 3 days
+RECENT_7D_PTS = 5           # posted within the last week
 SCORE_MAX = 100
+
+# Strong technical markers that essentially never appear in genuine
+# counselling / wellness / people roles. If two or more show up (title or
+# description) the posting is treated as a technical role and dropped, even if
+# its title coincidentally matched a keyword (e.g. "Wellness Data Engineer").
+TECH_TERMS = (
+    "sql", "python", "java", "javascript", "typescript", "kubernetes", "docker",
+    "terraform", "machine learning", "deep learning", "tensorflow", "pytorch",
+    "data pipeline", "etl", "spark", "hadoop", "microservices", "rest api",
+    "react", "node.js", "c++", "golang", "devops", "ci/cd", "aws", "azure",
+    "gcp", "data warehouse", "tableau", "power bi", "selenium", "scala",
+    "kafka", "snowflake", "data analytics", "data science",
+)
 
 # Words that strongly suggest an unrelated (e.g. engineering) posting even
 # when a stray keyword coincidentally matches.
@@ -142,23 +158,85 @@ def score_job(job: Job, search: SearchConfig) -> Job:
         location_points = 0
 
     negatives = sum(NEGATIVE_PTS for hint in NEGATIVE_HINTS if hint in title)
+    recency = _recency_points(job)
 
-    raw = title_points + breadth_points + desc_points + location_points - negatives
+    raw = title_points + breadth_points + desc_points + location_points + recency - negatives
     job.score = max(0, min(SCORE_MAX, round(raw)))
 
     # Hard exclusions from config (e.g. edtech "admission counsellor" sales roles).
     job.excluded = any(_keyword_in(kw, title) for kw in search.exclude_keywords)
 
+    # Technical role detection (SQL / analytics / engineering) from title+desc.
+    haystack = f"{title} {desc} {combined_tags}"
+    tech_hits = {t for t in TECH_TERMS if _keyword_in(t, haystack)}
+    job.technical = len(tech_hits) >= 2
+
     job.matched_keywords = list(dict.fromkeys(matched_keywords))
     job.matched_clusters = matched_clusters
     job.location_ok = kind is not None
     job.title_matched = (title_hits + partial_hits) > 0
+    job.match_level = match_level(job.score)
+    job.rationale = build_rationale(job)
     return job
+
+
+def _age_days(job: Job) -> int | None:
+    if job.posted_at is None:
+        return None
+    posted = job.posted_at
+    if posted.tzinfo is None:
+        posted = posted.replace(tzinfo=timezone.utc)
+    return max(0, (datetime.now(timezone.utc) - posted).days)
+
+
+def _recency_points(job: Job) -> int:
+    age = _age_days(job)
+    if age is None:
+        return 0
+    if age <= 3:
+        return RECENT_72H_PTS
+    if age <= 7:
+        return RECENT_7D_PTS
+    return 0
+
+
+def match_level(score: int) -> str:
+    if score >= 65:
+        return "High"
+    if score >= 45:
+        return "Medium"
+    return "Low"
+
+
+_CLUSTER_PHRASE = {
+    "clinical": "Clinical / counselling role",
+    "corporate_wellness": "Corporate wellness / employee wellbeing role",
+    "sexual_health": "Sexual & relationship health role",
+    "training_sel": "Training & facilitation role",
+}
+
+
+def build_rationale(job: Job) -> str:
+    """One-sentence explanation of why this role is relevant."""
+    primary = job.matched_clusters[0] if job.matched_clusters else None
+    lead = _CLUSTER_PHRASE.get(primary, "Relevant role")
+    where = ""
+    if job.location:
+        where = f" in {job.location.split(',')[0].strip()}"
+    elif job.remote:
+        where = " (remote)"
+    age = _age_days(job)
+    fresh = ""
+    if age is not None:
+        fresh = " · posted today" if age <= 0 else f" · posted {age}d ago"
+    return f"{lead}{where} — aligns with a counselling-psychology background{fresh}."
 
 
 def keep(job: Job, search: SearchConfig) -> bool:
     """Whether a scored job should be kept in results."""
     if job.excluded:
+        return False
+    if job.technical:
         return False
     if not job.matched_clusters:
         return False

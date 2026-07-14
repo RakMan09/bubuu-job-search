@@ -39,6 +39,10 @@ class Job:
     location_ok: bool = False
     title_matched: bool = False
     excluded: bool = False
+    technical: bool = False
+    match_level: str = ""
+    rationale: str = ""
+    link_ok: Optional[bool] = None
 
     @property
     def fingerprint(self) -> str:
@@ -60,8 +64,11 @@ class Job:
             "url": self.url,
             "salary": self.salary,
             "remote": self.remote,
-            "posted_at": self.posted_at.isoformat() if self.posted_at else "",
+            "posted_at": self.posted_at.date().isoformat() if self.posted_at else "",
             "score": self.score,
+            "match_level": self.match_level,
+            "rationale": self.rationale,
+            "link_ok": self.link_ok,
             "matched_clusters": ", ".join(self.matched_clusters),
             "matched_keywords": ", ".join(self.matched_keywords),
             "tags": ", ".join(self.tags),
