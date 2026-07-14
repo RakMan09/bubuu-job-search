@@ -37,8 +37,10 @@ search:
       - "employee assistance program"
       - "workplace wellness"
       - "corporate wellness"
+      - "employee wellness"
       - "employee wellbeing"
       - "employee well-being"
+      - "employee engagement"
       - "wellbeing specialist"
       - "behavioural wellness"
       - "behavioral wellness"
@@ -63,6 +65,8 @@ search:
       - "mental health trainer"
       - "soft skills trainer"
       - "life skills trainer"
+      - "behavioural trainer"
+      - "behavioral trainer"
       - "SEL facilitator"
       - "social emotional learning"
       - "learning and development"
@@ -81,8 +85,8 @@ search:
   # keyword like "wellbeing" in the job description. Set false to also allow
   # strong description-only matches.
   require_title_match: true
-  min_score: 30          # 0-100 scale; 30 keeps all on-target roles, raise for stricter
-  max_age_days: 45
+  min_score: 45          # 0-100 scale; 45 = quality-first (Medium+ matches only)
+  max_age_days: 7        # only recent postings; older ones are dropped
 
   # Titles that are almost always edtech-sales / admissions / banking roles
   # mislabelled with "counsellor". Any of these in the TITLE drops the job.
@@ -116,10 +120,31 @@ search:
     - "relationship manager"
     - "loan"
     - "voice process"
+    # Technical / data / engineering roles outside a psychology background:
+    - "data analyst"
+    - "business analyst"
+    - "financial analyst"
+    - "research analyst"
+    - "data scientist"
+    - "data engineer"
+    - "software"
+    - "developer"
+    - "engineer"
+    - "sql"
+    - "programmer"
+    - "devops"
+    - "full stack"
+    - "technical consultant"
+    - "solutions consultant"
+    - "salesforce"
 
   # Remote roles locked to these foreign markets are dropped (a big built-in
   # US-state/country list is applied automatically; this just extends it).
   remote_exclude_markers: []
+
+# Verify every application link before including it; clearly-dead links
+# (404/410 or connection failures) are dropped. Set false to skip (faster).
+verify_links: true
 
 output:
   dir: "output"
