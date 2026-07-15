@@ -115,7 +115,14 @@ Edit `config.yaml` (a documented template is in `config.example.yaml`).
 
 - **`search.keyword_clusters`** — your target titles, grouped. Add/remove freely.
 - **`search.locations`** / **`remote_ok`** — where you'll work. `"KA"` is included
-  because Indeed India returns Karnataka as `KA, IN`.
+  because Indeed India returns Karnataka as `KA, IN`. Ships with **Bangalore**,
+  **Delhi**, and the **Delhi NCR** cities (Noida, Gurugram/Gurgaon, Ghaziabad,
+  Faridabad). The query-based sources (Adzuna, JSearch, Jooble, JobSpy) search
+  each metro in their `wheres`/`locations` lists — add or remove cities there.
+- **`search.regions`** — groups each job into a region shown/filterable in the
+  outputs (e.g. **Bangalore**, **Delhi**, **Delhi NCR**). List the more specific
+  group (Delhi NCR) before the broader one (Delhi). The dashboard gets a region
+  dropdown and each job a region badge; the CSV gets a `region` column.
 - **`search.require_title_match`** (default `true`) — only keep jobs whose
   **title** matches one of your keywords. This drops unrelated roles (VP
   Engineering, Data Analyst, Customer Success Manager, …) that merely mention a

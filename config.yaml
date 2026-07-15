@@ -77,8 +77,40 @@ search:
     - "Bangalore"
     - "Bengaluru"
     - "Karnataka"
-    - "India"
     - "KA"          # Karnataka abbreviation returned by Indeed India ("KA, IN")
+    - "Delhi"
+    - "New Delhi"
+    - "Delhi NCR"
+    - "NCR"
+    - "Noida"
+    - "Greater Noida"
+    - "Gurugram"
+    - "Gurgaon"
+    - "Ghaziabad"
+    - "Faridabad"
+    - "India"
+
+  # Group each job into a region (shown/filterable in outputs). Checked in
+  # order, so the more specific "Delhi NCR" is listed before "Delhi".
+  regions:
+    Bangalore:
+      - "bangalore"
+      - "bengaluru"
+      - "karnataka"
+      - "ka"
+    Delhi NCR:
+      - "noida"
+      - "greater noida"
+      - "gurugram"
+      - "gurgaon"
+      - "ghaziabad"
+      - "faridabad"
+      - "delhi ncr"
+      - "ncr"
+    Delhi:
+      - "delhi"
+      - "new delhi"
+
   remote_ok: true
   # Only keep jobs whose TITLE matches one of your target keywords. This drops
   # unrelated roles (VP Engineering, Data Analyst, etc.) that merely mention a
@@ -121,6 +153,10 @@ search:
     - "placement counselor"
     - "sales counsellor"
     - "sales counselor"
+    - "visa counsellor"
+    - "visa counselor"
+    - "it counsellor"
+    - "it counselor"
     - "lactation"
     - "study abroad"
     - "overseas education"
@@ -195,7 +231,11 @@ sources:
     app_id: "${ADZUNA_APP_ID:-0f2b6a62}"
     app_key: "${ADZUNA_APP_KEY:-4819e56863f9bb223b76374da67905d4}"
     country: "in"
-    where: "Bangalore"
+    wheres:            # search each metro; Delhi NCR = Delhi + Noida + Gurgaon
+      - "Bangalore"
+      - "Delhi"
+      - "Noida"
+      - "Gurgaon"
     max_pages: 3
     queries:
       - "counsellor"
@@ -214,7 +254,11 @@ sources:
     enabled: true
     api_key: "${RAPIDAPI_KEY}"
     country: "in"
-    location: "Bangalore, India"
+    locations:
+      - "Bangalore, India"
+      - "Delhi, India"
+      - "Noida, India"
+      - "Gurgaon, India"
     num_pages: 1
     queries:
       - "counselling psychologist"
@@ -233,7 +277,11 @@ sources:
   jooble:
     enabled: true
     api_key: "${JOOBLE_API_KEY}"
-    location: "Bangalore, India"
+    locations:
+      - "Bangalore, India"
+      - "Delhi, India"
+      - "Noida, India"
+      - "Gurgaon, India"
     queries:
       - "counselling psychologist"
       - "counsellor"
@@ -277,8 +325,12 @@ sources:
   jobspy:
     enabled: true
     sites: ["indeed", "linkedin", "google"]
-    location: "Bangalore, India"
-    results_wanted: 40
+    locations:            # each city is scraped separately (slower with more)
+      - "Bangalore, India"
+      - "Delhi, India"
+      - "Noida, India"
+      - "Gurgaon, India"
+    results_wanted: 30
     country_indeed: "india"
     linkedin_fetch_description: true
     queries:
