@@ -123,6 +123,13 @@ Edit `config.yaml` (a documented template is in `config.example.yaml`).
   outputs (e.g. **Bangalore**, **Delhi**, **Delhi NCR**). List the more specific
   group (Delhi NCR) before the broader one (Delhi). The dashboard gets a region
   dropdown and each job a region badge; the CSV gets a `region` column.
+- **`search.max_experience_years`** (default `2`) — parses the required years of
+  experience from each job description and drops postings that ask for more.
+  Roles that don't state experience, or that say fresher / entry-level /
+  "2+ years", are kept. Ages ("clients aged 18 years") and hours ("500 hours")
+  are ignored — a number only counts when it's near an experience keyword. Set
+  to `null` to disable. The parsed value appears in the CSV (`min_experience`)
+  and as a badge on each dashboard card.
 - **`search.require_title_match`** (default `true`) — only keep jobs whose
   **title** matches one of your keywords. This drops unrelated roles (VP
   Engineering, Data Analyst, Customer Success Manager, …) that merely mention a

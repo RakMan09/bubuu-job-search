@@ -21,6 +21,7 @@ CSV_FIELDS = [
     "match_level",
     "score",
     "region",
+    "min_experience",
     "posted_at",
     "title",
     "company",
@@ -64,6 +65,7 @@ def _job_payload(job: Job) -> dict:
         "score": int(job.score),
         "level": job.match_level or "",
         "region": job.region or "",
+        "exp": job.experience_years,
         "rationale": job.rationale or "",
         "linkOk": job.link_ok,
         "remote": bool(job.remote),
@@ -89,6 +91,7 @@ def payload_from_row(row: dict) -> dict:
         "score": int(row.get("score") or 0),
         "level": row.get("match_level", ""),
         "region": row.get("region", ""),
+        "exp": row.get("min_experience"),
         "rationale": row.get("rationale", ""),
         "linkOk": row.get("link_ok"),
         "remote": bool(row.get("remote")),
@@ -204,6 +207,7 @@ _TEMPLATE = r"""<!doctype html>
   .badge.lvl.medium { background:#fff2d6; color:#8a5a00; }
   .badge.lvl.low { background:#eceef2; color:#6b7280; }
   .badge.dead { background:#fde5e5; color:#b42318; }
+  .badge.exp { background:#eef0ff; color:#3340b0; }
   .why { margin-top:.35rem; font-size:.82rem; color:var(--ink); opacity:.85; font-style:italic; }
   .clusters { margin-top:.4rem; display:flex; flex-wrap:wrap; gap:.25rem; }
   .cl { background:var(--chip); color:var(--chip-ink); font-size:.68rem; padding:.1rem .5rem; border-radius:99px; }
@@ -397,6 +401,7 @@ function card(j){
   const badges = [];
   if(j.level) badges.push(`<span class="badge lvl ${j.level.toLowerCase()}">${j.level} match</span>`);
   if(j.region) badges.push(`<span class="badge region">${esc(j.region)}</span>`);
+  if(j.exp !== null && j.exp !== undefined) badges.push(`<span class="badge exp">${j.exp}+ yr exp</span>`);
   if(isFresh(j)) badges.push('<span class="badge new">New</span>');
   if(j.remote) badges.push('<span class="badge remote">Remote</span>');
   if(j.linkOk === false) badges.push('<span class="badge dead">Link?</span>');

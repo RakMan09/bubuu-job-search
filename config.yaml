@@ -117,6 +117,10 @@ search:
   # keyword like "wellbeing" in the job description. Set false to also allow
   # strong description-only matches.
   require_title_match: true
+  # Drop postings that require MORE than this many years of experience (parsed
+  # from the job description). Roles that don't state experience, or that say
+  # fresher/entry-level/"2+ years", are kept. Set to null to disable.
+  max_experience_years: 2
   min_score: 45          # 0-100 scale; 45 = quality-first (Medium+ matches only)
   max_age_days: 7        # only recent postings; older ones are dropped
 
