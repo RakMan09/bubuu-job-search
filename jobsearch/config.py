@@ -33,6 +33,7 @@ def _expand_env(value: Any) -> Any:
 class SearchConfig:
     keyword_clusters: dict[str, list[str]] = field(default_factory=dict)
     locations: list[str] = field(default_factory=list)
+    regions: dict[str, list[str]] = field(default_factory=dict)
     exclude_keywords: list[str] = field(default_factory=list)
     remote_exclude_markers: list[str] = field(default_factory=list)
     remote_ok: bool = True
@@ -78,6 +79,7 @@ def load_config(path: str | os.PathLike[str]) -> Config:
     search = SearchConfig(
         keyword_clusters=search_raw.get("keyword_clusters", {}),
         locations=search_raw.get("locations", []),
+        regions=search_raw.get("regions", {}),
         exclude_keywords=search_raw.get("exclude_keywords", []),
         remote_exclude_markers=search_raw.get("remote_exclude_markers", []),
         remote_ok=search_raw.get("remote_ok", True),

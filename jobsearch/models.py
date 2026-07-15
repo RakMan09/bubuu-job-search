@@ -42,6 +42,7 @@ class Job:
     technical: bool = False
     match_level: str = ""
     rationale: str = ""
+    region: str = ""
     link_ok: Optional[bool] = None
 
     @property
@@ -67,6 +68,7 @@ class Job:
             "posted_at": self.posted_at.date().isoformat() if self.posted_at else "",
             "score": self.score,
             "match_level": self.match_level,
+            "region": self.region,
             "rationale": self.rationale,
             "link_ok": self.link_ok,
             "matched_clusters": ", ".join(self.matched_clusters),

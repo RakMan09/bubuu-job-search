@@ -1,8 +1,10 @@
 from datetime import datetime, timedelta, timezone
 
+import pytest
+
 from jobsearch.config import SearchConfig
 from jobsearch.models import Job
-from jobsearch.scoring import build_rationale, keep, location_match, match_level, score_job
+from jobsearch.scoring import build_rationale, keep, location_match, match_level, region_of, score_job
 
 
 def make_search():
@@ -131,6 +133,43 @@ def test_match_level_bands():
     assert match_level(65) == "High"
     assert match_level(50) == "Medium"
     assert match_level(44) == "Low"
+
+
+def _regions_search():
+    return SearchConfig(
+        keyword_clusters={"clinical": ["counsellor", "psychologist"]},
+        locations=["Bangalore", "Bengaluru", "Delhi", "Noida", "Gurgaon", "Gurugram", "India"],
+        regions={
+            "Bangalore": ["bangalore", "bengaluru", "karnataka", "ka"],
+            "Delhi NCR": ["noida", "gurugram", "gurgaon", "ghaziabad", "faridabad", "ncr", "delhi ncr"],
+            "Delhi": ["delhi", "new delhi"],
+        },
+    )
+
+
+@pytest.mark.parametrize("location,expected", [
+    ("Bengaluru, Karnataka, India", "Bangalore"),
+    ("KA, IN", "Bangalore"),
+    ("New Delhi, Delhi, India", "Delhi"),
+    ("Delhi", "Delhi"),
+    ("Noida, Uttar Pradesh", "Delhi NCR"),
+    ("Gurugram, Haryana", "Delhi NCR"),
+    ("Gurgaon", "Delhi NCR"),
+    ("Delhi NCR", "Delhi NCR"),
+    ("Mumbai, Maharashtra", "Other"),
+])
+def test_region_assignment(location, expected):
+    search = _regions_search()
+    job = Job(source="s", title="Counsellor", company="c", url="u", location=location)
+    assert region_of(job, search) == expected
+
+
+def test_delhi_ncr_cities_are_kept():
+    search = _regions_search()
+    for loc in ["New Delhi, India", "Noida, Uttar Pradesh", "Gurugram, Haryana"]:
+        job = Job(source="s", title="Counsellor", company="c", url="u", location=loc)
+        score_job(job, search)
+        assert keep(job, search), loc
 
 
 def test_rationale_is_generated():

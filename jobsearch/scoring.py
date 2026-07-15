@@ -83,6 +83,21 @@ def _keyword_in(keyword: str, haystack: str) -> bool:
     return re.search(rf"(?<![a-z0-9]){re.escape(kw)}(?![a-z0-9])", haystack) is not None
 
 
+def region_of(job: Job, search: SearchConfig) -> str:
+    """Group a job into a configured region (e.g. Bangalore / Delhi / Delhi NCR).
+
+    Regions are checked in config order, so list the more specific group (e.g.
+    "Delhi NCR" with Noida/Gurugram) before the broader "Delhi" one.
+    """
+    loc = _tokenize(job.location)
+    for region, terms in search.regions.items():
+        if any(_keyword_in(t, loc) for t in terms):
+            return region
+    if job.remote or "remote" in loc or "anywhere" in loc:
+        return "Remote"
+    return "Other"
+
+
 def location_kind(job: Job, search: SearchConfig) -> str | None:
     """Return "wanted" for an explicit location match, "remote" for an allowed
     generic remote role, or None if the job should be excluded on location."""
@@ -176,6 +191,7 @@ def score_job(job: Job, search: SearchConfig) -> Job:
     job.location_ok = kind is not None
     job.title_matched = (title_hits + partial_hits) > 0
     job.match_level = match_level(job.score)
+    job.region = region_of(job, search)
     job.rationale = build_rationale(job)
     return job
 
