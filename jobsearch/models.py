@@ -43,6 +43,7 @@ class Job:
     match_level: str = ""
     rationale: str = ""
     region: str = ""
+    experience_years: Optional[int] = None
     link_ok: Optional[bool] = None
 
     @property
@@ -69,6 +70,7 @@ class Job:
             "score": self.score,
             "match_level": self.match_level,
             "region": self.region,
+            "min_experience": self.experience_years,
             "rationale": self.rationale,
             "link_ok": self.link_ok,
             "matched_clusters": ", ".join(self.matched_clusters),

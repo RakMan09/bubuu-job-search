@@ -4,7 +4,15 @@ import pytest
 
 from jobsearch.config import SearchConfig
 from jobsearch.models import Job
-from jobsearch.scoring import build_rationale, keep, location_match, match_level, region_of, score_job
+from jobsearch.scoring import (
+    build_rationale,
+    keep,
+    location_match,
+    match_level,
+    min_required_experience,
+    region_of,
+    score_job,
+)
 
 
 def make_search():
@@ -170,6 +178,41 @@ def test_delhi_ncr_cities_are_kept():
         job = Job(source="s", title="Counsellor", company="c", url="u", location=loc)
         score_job(job, search)
         assert keep(job, search), loc
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Minimum 3 years of experience required", 3),
+    ("3-5 years of experience", 3),
+    ("2+ years experience", 2),
+    ("At least 5 years experience", 5),
+    ("Experience: 4 years", 4),
+    ("Freshers welcome", 0),
+    ("Entry-level role, no prior experience needed", 0),
+    ("We provide therapy to clients aged 18 years and older", None),  # age, not experience
+    ("Requires 500 hours of supervised practice", None),
+    ("Great counselling opportunity", None),
+])
+def test_min_required_experience(text, expected):
+    assert min_required_experience(text) == expected
+
+
+def test_high_experience_role_is_dropped():
+    search = make_search()
+    search.max_experience_years = 2
+    job = Job(source="s", title="Counsellor", company="c", url="u", location="Bengaluru",
+              description="We need a counsellor with minimum 5 years of experience.")
+    score_job(job, search)
+    assert job.experience_years == 5
+    assert not keep(job, search)
+
+
+def test_two_years_or_fresher_is_kept():
+    search = make_search()
+    search.max_experience_years = 2
+    for desc in ["2+ years of experience preferred", "Freshers welcome to apply", "Rewarding counselling role"]:
+        job = Job(source="s", title="Counsellor", company="c", url="u", location="Bengaluru", description=desc)
+        score_job(job, search)
+        assert keep(job, search), desc
 
 
 def test_rationale_is_generated():

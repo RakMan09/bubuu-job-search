@@ -38,6 +38,7 @@ class SearchConfig:
     remote_exclude_markers: list[str] = field(default_factory=list)
     remote_ok: bool = True
     require_title_match: bool = True
+    max_experience_years: int | None = None
     min_score: int = 20
     max_age_days: int = 45
 
@@ -84,6 +85,7 @@ def load_config(path: str | os.PathLike[str]) -> Config:
         remote_exclude_markers=search_raw.get("remote_exclude_markers", []),
         remote_ok=search_raw.get("remote_ok", True),
         require_title_match=search_raw.get("require_title_match", True),
+        max_experience_years=search_raw.get("max_experience_years"),
         min_score=search_raw.get("min_score", 20),
         max_age_days=search_raw.get("max_age_days", 45),
     )
