@@ -20,6 +20,7 @@ from .models import Job
 CSV_FIELDS = [
     "match_level",
     "score",
+    "region",
     "posted_at",
     "title",
     "company",
@@ -62,6 +63,7 @@ def _job_payload(job: Job) -> dict:
         "salary": job.salary or "",
         "score": int(job.score),
         "level": job.match_level or "",
+        "region": job.region or "",
         "rationale": job.rationale or "",
         "linkOk": job.link_ok,
         "remote": bool(job.remote),
@@ -86,6 +88,7 @@ def payload_from_row(row: dict) -> dict:
         "salary": row.get("salary", ""),
         "score": int(row.get("score") or 0),
         "level": row.get("match_level", ""),
+        "region": row.get("region", ""),
         "rationale": row.get("rationale", ""),
         "linkOk": row.get("link_ok"),
         "remote": bool(row.get("remote")),
@@ -226,6 +229,7 @@ _TEMPLATE = r"""<!doctype html>
 
   <div class="toolbar">
     <input type="search" id="q" placeholder="Search title or company…">
+    <select id="region"><option value="">All regions</option></select>
     <select id="source"><option value="">All sources</option></select>
     <select id="level">
       <option value="">All matches</option>
@@ -302,7 +306,7 @@ function esc(s){ return (s||"").replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;'
 
 // -------- controls --------
 const el = id => document.getElementById(id);
-["q","source","level","sort","minScore","freshOnly","showApplied","showHidden","savedOnly"].forEach(id => {
+["q","region","source","level","sort","minScore","freshOnly","showApplied","showHidden","savedOnly"].forEach(id => {
   el(id).addEventListener("input", () => { if(id==="minScore") el("minScoreVal").textContent = el("minScore").value; render(); });
 });
 el("resetBtn").addEventListener("click", () => {
@@ -327,6 +331,8 @@ el("importFile").addEventListener("change", e => {
 (function initFacets(){
   const sources = [...new Set(JOBS.map(j => j.source))].sort();
   sources.forEach(s => { const o=document.createElement("option"); o.value=s; o.textContent=s; el("source").appendChild(o); });
+  const regions = [...new Set(JOBS.map(j => j.region).filter(Boolean))].sort();
+  regions.forEach(r => { const o=document.createElement("option"); o.value=r; o.textContent=r; el("region").appendChild(o); });
   const clusters = [...new Set(JOBS.flatMap(j => j.clusters))].sort();
   const box = el("clusterChips");
   clusters.forEach(c => {
@@ -347,6 +353,7 @@ window._act = { apply, toggleApplied, hide, unhide, toggleSave };
 // -------- filtering + rendering --------
 function filtered(){
   const q = el("q").value.trim().toLowerCase();
+  const region = el("region").value;
   const src = el("source").value;
   const level = el("level").value;
   const minScore = +el("minScore").value;
@@ -363,6 +370,7 @@ function filtered(){
     if(j.score < minScore) return false;
     if(level === "High" && j.level !== "High") return false;
     if(level === "HighMed" && !(j.level === "High" || j.level === "Medium")) return false;
+    if(region && j.region !== region) return false;
     if(src && j.source !== src) return false;
     if(freshOnly && !isFresh(j)) return false;
     if(activeClusters.size && !j.clusters.some(c => activeClusters.has(c))) return false;
@@ -388,6 +396,7 @@ function card(j){
   if(d.saved) cls.push("saved");
   const badges = [];
   if(j.level) badges.push(`<span class="badge lvl ${j.level.toLowerCase()}">${j.level} match</span>`);
+  if(j.region) badges.push(`<span class="badge region">${esc(j.region)}</span>`);
   if(isFresh(j)) badges.push('<span class="badge new">New</span>');
   if(j.remote) badges.push('<span class="badge remote">Remote</span>');
   if(j.linkOk === false) badges.push('<span class="badge dead">Link?</span>');
