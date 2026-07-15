@@ -30,48 +30,49 @@ def fetch(search: SearchConfig, source_config: dict) -> list[Job]:
     host = source_config.get("host", "jsearch.p.rapidapi.com")
     country = source_config.get("country", "in")
     num_pages = int(source_config.get("num_pages", 1))
-    location = source_config.get("location", "Bangalore, India")
+    locations = source_config.get("locations") or [source_config.get("location", "Bangalore, India")]
     queries = source_config.get("queries") or _default_queries(search)
     headers = {"X-RapidAPI-Key": api_key, "X-RapidAPI-Host": host}
 
     jobs: list[Job] = []
     seen: set[str] = set()
-    for q in queries:
-        resp = http_get(
-            API,
-            params={
-                "query": f"{q} in {location}",
-                "page": 1,
-                "num_pages": num_pages,
-                "country": country,
-            },
-            headers=headers,
-        )
-        if resp is None:
-            continue
-        try:
-            payload = resp.json()
-        except ValueError:
-            continue
-        for item in payload.get("data", []) or []:
-            url = item.get("job_apply_link") or item.get("job_google_link") or ""
-            if url in seen:
-                continue
-            seen.add(url)
-            jobs.append(
-                Job(
-                    source="jsearch",
-                    title=item.get("job_title", ""),
-                    company=item.get("employer_name", "") or "",
-                    url=url,
-                    location=_location(item),
-                    description=strip_html(item.get("job_description", "")),
-                    posted_at=parse_date(item.get("job_posted_at_datetime_utc")),
-                    salary=_salary(item),
-                    remote=bool(item.get("job_is_remote")),
-                    tags=[item.get("job_employment_type", "") or ""],
-                )
+    for location in locations:
+        for q in queries:
+            resp = http_get(
+                API,
+                params={
+                    "query": f"{q} in {location}",
+                    "page": 1,
+                    "num_pages": num_pages,
+                    "country": country,
+                },
+                headers=headers,
             )
+            if resp is None:
+                continue
+            try:
+                payload = resp.json()
+            except ValueError:
+                continue
+            for item in payload.get("data", []) or []:
+                url = item.get("job_apply_link") or item.get("job_google_link") or ""
+                if url in seen:
+                    continue
+                seen.add(url)
+                jobs.append(
+                    Job(
+                        source="jsearch",
+                        title=item.get("job_title", ""),
+                        company=item.get("employer_name", "") or "",
+                        url=url,
+                        location=_location(item),
+                        description=strip_html(item.get("job_description", "")),
+                        posted_at=parse_date(item.get("job_posted_at_datetime_utc")),
+                        salary=_salary(item),
+                        remote=bool(item.get("job_is_remote")),
+                        tags=[item.get("job_employment_type", "") or ""],
+                    )
+                )
     return jobs
 
 

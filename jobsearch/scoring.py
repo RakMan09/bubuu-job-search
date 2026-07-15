@@ -75,12 +75,62 @@ def _tokenize(text: str) -> str:
     return re.sub(r"[^a-z0-9 ]+", " ", text.lower())
 
 
+# ---- Experience-requirement parsing -------------------------------------
+# We only trust a number as "years of experience" when it appears near an
+# experience keyword (or an explicit "minimum N years"), so ages like
+# "clients aged 18 years" or "500 hours" don't get misread.
+_FRESHER = re.compile(
+    r"\b(fresher|freshers|fresh graduate|entry[ -]?level|no (?:prior )?experience|"
+    r"0\s*[-–]\s*\d\s*years?)\b"
+)
+_MIN_PAT = re.compile(r"(?:minimum|min\.?|at\s*least)\s*(\d{1,2})\s*\+?\s*(?:years?|yrs?)\b")
+_EXP_BEFORE = re.compile(r"(?:experience|exp)\D{0,40}?(\d{1,2})\s*(?:\+|to|–|—|-)?\s*(\d{0,2})\s*(?:years?|yrs?)\b")
+_EXP_AFTER = re.compile(r"(\d{1,2})\s*(?:\+|to|–|—|-)?\s*(\d{0,2})\s*(?:years?|yrs?)\D{0,25}?(?:experience|exp)\b")
+
+
+def min_required_experience(text: str) -> int | None:
+    """Best-effort minimum years of experience a posting requires.
+
+    Returns the lowest qualifying threshold found (so a "3-5 years" range gives
+    3, "2+ years" gives 2), or None when no experience requirement is stated.
+    """
+    if not text:
+        return None
+    t = text.lower()
+    candidates: list[int] = []
+    if _FRESHER.search(t):
+        candidates.append(0)
+    for m in _MIN_PAT.finditer(t):
+        candidates.append(int(m.group(1)))
+    for pat in (_EXP_BEFORE, _EXP_AFTER):
+        for m in pat.finditer(t):
+            val = int(m.group(1))
+            if val <= 40:  # ignore implausible values (likely ages/typos)
+                candidates.append(val)
+    return min(candidates) if candidates else None
+
+
 def _keyword_in(keyword: str, haystack: str) -> bool:
     kw = keyword.lower().strip()
     if not kw:
         return False
     # Word-boundary-ish match so "eap" doesn't match "cheap".
     return re.search(rf"(?<![a-z0-9]){re.escape(kw)}(?![a-z0-9])", haystack) is not None
+
+
+def region_of(job: Job, search: SearchConfig) -> str:
+    """Group a job into a configured region (e.g. Bangalore / Delhi / Delhi NCR).
+
+    Regions are checked in config order, so list the more specific group (e.g.
+    "Delhi NCR" with Noida/Gurugram) before the broader "Delhi" one.
+    """
+    loc = _tokenize(job.location)
+    for region, terms in search.regions.items():
+        if any(_keyword_in(t, loc) for t in terms):
+            return region
+    if job.remote or "remote" in loc or "anywhere" in loc:
+        return "Remote"
+    return "Other"
 
 
 def location_kind(job: Job, search: SearchConfig) -> str | None:
@@ -176,6 +226,8 @@ def score_job(job: Job, search: SearchConfig) -> Job:
     job.location_ok = kind is not None
     job.title_matched = (title_hits + partial_hits) > 0
     job.match_level = match_level(job.score)
+    job.region = region_of(job, search)
+    job.experience_years = min_required_experience(f"{job.title} {job.description}")
     job.rationale = build_rationale(job)
     return job
 
@@ -243,6 +295,12 @@ def keep(job: Job, search: SearchConfig) -> bool:
     if search.require_title_match and not job.title_matched:
         # Description-only matches (e.g. an engineering role whose JD mentions
         # "employee wellbeing") are dropped when a title match is required.
+        return False
+    if (
+        search.max_experience_years is not None
+        and job.experience_years is not None
+        and job.experience_years > search.max_experience_years
+    ):
         return False
     if not job.location_ok:
         return False

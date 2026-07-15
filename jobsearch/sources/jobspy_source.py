@@ -36,7 +36,7 @@ def fetch(search: SearchConfig, source_config: dict) -> list[Job]:
         return []
 
     sites = source_config.get("sites", ["indeed", "linkedin", "google", "naukri"])
-    location = source_config.get("location", "Bangalore, India")
+    locations = source_config.get("locations") or [source_config.get("location", "Bangalore, India")]
     results_wanted = int(source_config.get("results_wanted", 30))
     hours_old = source_config.get("hours_old")
     country_indeed = source_config.get("country_indeed", "india")
@@ -45,28 +45,29 @@ def fetch(search: SearchConfig, source_config: dict) -> list[Job]:
 
     jobs: list[Job] = []
     seen: set[str] = set()
-    for term in queries:
-        try:
-            df = scrape_jobs(
-                site_name=sites,
-                search_term=term,
-                location=location,
-                results_wanted=results_wanted,
-                hours_old=hours_old,
-                country_indeed=country_indeed,
-                linkedin_fetch_description=fetch_desc,
-            )
-        except Exception as exc:  # jobspy raises a variety of network/parse errors
-            log.warning("jobspy query %r failed: %s", term, exc)
-            continue
-        if df is None or len(df) == 0:
-            continue
-        for _, row in df.iterrows():
-            job = _row_to_job(row)
-            if not job or job.url in seen:
+    for location in locations:
+        for term in queries:
+            try:
+                df = scrape_jobs(
+                    site_name=sites,
+                    search_term=term,
+                    location=location,
+                    results_wanted=results_wanted,
+                    hours_old=hours_old,
+                    country_indeed=country_indeed,
+                    linkedin_fetch_description=fetch_desc,
+                )
+            except Exception as exc:  # jobspy raises a variety of network/parse errors
+                log.warning("jobspy query %r @ %r failed: %s", term, location, exc)
                 continue
-            seen.add(job.url)
-            jobs.append(job)
+            if df is None or len(df) == 0:
+                continue
+            for _, row in df.iterrows():
+                job = _row_to_job(row)
+                if not job or job.url in seen:
+                    continue
+                seen.add(job.url)
+                jobs.append(job)
     return jobs
 
 

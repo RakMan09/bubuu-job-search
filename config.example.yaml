@@ -27,7 +27,18 @@ search:
   locations:
     - "Bangalore"
     - "Bengaluru"
+    - "Delhi"
+    - "Noida"
+    - "Gurgaon"
     - "India"
+
+  # Optional: group jobs into regions (shown/filterable in outputs). List the
+  # more specific group (Delhi NCR) before the broader one (Delhi).
+  regions:
+    Bangalore: ["bangalore", "bengaluru", "karnataka"]
+    Delhi NCR: ["noida", "gurugram", "gurgaon", "ghaziabad", "faridabad", "ncr"]
+    Delhi: ["delhi", "new delhi"]
+
   remote_ok: true          # keep remote roles even if location doesn't match
 
   # Any of these in the job TITLE drops it (mislabelled sales + technical roles).
@@ -45,6 +56,7 @@ search:
   # country list is always applied; add extra markers here to extend it.
   remote_exclude_markers: []
   require_title_match: true  # only keep jobs whose TITLE matches a keyword
+  max_experience_years: 2    # drop postings requiring more than N yrs (null = off)
   min_score: 45            # 0-100 scale: 45 = quality-first (Medium+ only)
   max_age_days: 7          # only recent postings; older are dropped (0 = no limit)
 

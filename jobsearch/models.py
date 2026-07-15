@@ -42,6 +42,8 @@ class Job:
     technical: bool = False
     match_level: str = ""
     rationale: str = ""
+    region: str = ""
+    experience_years: Optional[int] = None
     link_ok: Optional[bool] = None
 
     @property
@@ -67,6 +69,8 @@ class Job:
             "posted_at": self.posted_at.date().isoformat() if self.posted_at else "",
             "score": self.score,
             "match_level": self.match_level,
+            "region": self.region,
+            "min_experience": self.experience_years,
             "rationale": self.rationale,
             "link_ok": self.link_ok,
             "matched_clusters": ", ".join(self.matched_clusters),
