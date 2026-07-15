@@ -28,9 +28,27 @@ def http_get(url: str, params: Optional[dict] = None, headers: Optional[dict] = 
             log.warning("GET %s -> HTTP %s", url, resp.status_code)
             return None
         return resp
+    except requests.exceptions.SSLError as exc:
+        _warn_ssl(url, exc)
+        return None
     except requests.RequestException as exc:
         log.warning("GET %s failed: %s", url, exc)
         return None
+
+
+_SSL_HINTED = False
+
+
+def _warn_ssl(url: str, exc: Exception) -> None:
+    global _SSL_HINTED
+    log.warning("GET %s failed (SSL): %s", url, exc)
+    if not _SSL_HINTED:
+        _SSL_HINTED = True
+        log.warning(
+            "TLS verification failed for every request — this usually means a "
+            "corporate VPN/proxy. Fix: `pip install truststore` (Python 3.10+), "
+            "which makes Python trust your OS certificates. Or disconnect the VPN."
+        )
 
 
 def strip_html(text: Optional[str]) -> str:

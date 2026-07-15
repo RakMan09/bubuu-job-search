@@ -192,6 +192,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     _setup_logging(args.verbose)
+    from .nettrust import enable_system_trust
+
+    enable_system_trust()  # play nice with corporate VPN/proxy TLS inspection
     try:
         config = load_config(args.config)
     except FileNotFoundError as exc:

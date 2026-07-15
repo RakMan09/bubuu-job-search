@@ -2,6 +2,10 @@ requests>=2.31
 PyYAML>=6.0
 python-dateutil>=2.8
 
+# Makes Python use the OS/Keychain trust store, so it works behind corporate
+# VPNs / proxies that do TLS inspection with a custom root CA. Python 3.10+.
+truststore>=0.9; python_version >= "3.10"
+
 # Optional: enables scraping of LinkedIn / Indeed / Glassdoor / Google / Naukri
 # via the JobSpy aggregator. Install with: pip install python-jobspy
 # python-jobspy>=1.1.80

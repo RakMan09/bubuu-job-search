@@ -250,6 +250,21 @@ terms prohibit scraping. The `jobspy` source relies on the third-party
 `python-jobspy` package to read those portals; enabling it is at your discretion
 and risk. It is skipped gracefully if the package isn't installed.
 
+## Troubleshooting
+
+**`CERTIFICATE_VERIFY_FAILED` / SSL errors on every source** — you're behind a
+corporate VPN or proxy that inspects TLS with its own root certificate. Python
+doesn't use the OS/Keychain trust store by default, so it rejects the
+connections. Fix (Python 3.10+):
+
+```bash
+pip install truststore
+```
+
+The tool auto-enables it, so Python then trusts the same certificates your OS
+does. (Alternatively, disconnect the VPN, or point `SSL_CERT_FILE` at a bundle
+that includes your company's root CA.)
+
 ## Development
 
 ```bash
