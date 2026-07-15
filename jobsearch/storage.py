@@ -28,7 +28,18 @@ CREATE TABLE IF NOT EXISTS jobs (
     first_seen       TEXT,
     last_seen        TEXT
 );
+
+CREATE TABLE IF NOT EXISTS decisions (
+    job_id     TEXT PRIMARY KEY,
+    applied    INTEGER DEFAULT 0,
+    saved      INTEGER DEFAULT 0,
+    hidden     INTEGER DEFAULT 0,
+    applied_at TEXT,
+    updated_at TEXT
+);
 """
+
+_DECISION_FIELDS = ("applied", "saved", "hidden")
 
 
 class Store:
@@ -113,6 +124,63 @@ class Store:
         if limit:
             sql += f" LIMIT {int(limit)}"
         return [dict(r) for r in self.conn.execute(sql, params).fetchall()]
+
+    # ------------------------------------------------------------------
+    # Server-side decisions (Apply / Save / Not-interested)
+    # ------------------------------------------------------------------
+    def get_decisions(self) -> dict[str, dict]:
+        rows = self.conn.execute("SELECT * FROM decisions").fetchall()
+        out: dict[str, dict] = {}
+        for r in rows:
+            out[r["job_id"]] = {
+                "applied": bool(r["applied"]),
+                "saved": bool(r["saved"]),
+                "hidden": bool(r["hidden"]),
+                "appliedAt": r["applied_at"],
+            }
+        return out
+
+    def set_decision(self, job_id: str, patch: dict) -> dict:
+        now = datetime.now(timezone.utc).isoformat()
+        cur = self.conn.cursor()
+        existing = cur.execute(
+            "SELECT applied, saved, hidden, applied_at FROM decisions WHERE job_id = ?",
+            (job_id,),
+        ).fetchone()
+        state = {"applied": 0, "saved": 0, "hidden": 0, "applied_at": None}
+        if existing:
+            state = {
+                "applied": existing["applied"],
+                "saved": existing["saved"],
+                "hidden": existing["hidden"],
+                "applied_at": existing["applied_at"],
+            }
+        for f in _DECISION_FIELDS:
+            if f in patch:
+                state[f] = 1 if patch[f] else 0
+        if patch.get("applied") and not state["applied_at"]:
+            state["applied_at"] = now
+        if "applied" in patch and not patch["applied"]:
+            state["applied_at"] = None
+        cur.execute(
+            """INSERT INTO decisions (job_id, applied, saved, hidden, applied_at, updated_at)
+               VALUES (?,?,?,?,?,?)
+               ON CONFLICT(job_id) DO UPDATE SET
+                 applied=excluded.applied, saved=excluded.saved, hidden=excluded.hidden,
+                 applied_at=excluded.applied_at, updated_at=excluded.updated_at""",
+            (job_id, state["applied"], state["saved"], state["hidden"], state["applied_at"], now),
+        )
+        self.conn.commit()
+        return {
+            "applied": bool(state["applied"]),
+            "saved": bool(state["saved"]),
+            "hidden": bool(state["hidden"]),
+            "appliedAt": state["applied_at"],
+        }
+
+    def reset_decisions(self) -> None:
+        self.conn.execute("DELETE FROM decisions")
+        self.conn.commit()
 
     def mark_seen(self, fingerprints: Iterable[str]) -> None:
         cur = self.conn.cursor()
