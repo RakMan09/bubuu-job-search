@@ -27,7 +27,10 @@ from fastapi import Body, FastAPI
 from fastapi.responses import HTMLResponse, JSONResponse
 
 from . import report
+from .nettrust import enable_system_trust
 from .storage import Store
+
+enable_system_trust()  # play nice with corporate VPN/proxy TLS inspection
 
 
 def _paths() -> tuple[Path, Path, str]:
