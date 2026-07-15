@@ -1,0 +1,6 @@
+# Web dashboard (Option B). Install alongside requirements.txt to host the
+# interactive dashboard with server-side decisions:
+#   pip install -r requirements.txt -r requirements-web.txt
+-r requirements.txt
+fastapi>=0.110
+uvicorn[standard]>=0.29
