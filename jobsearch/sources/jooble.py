@@ -25,45 +25,46 @@ def fetch(search: SearchConfig, source_config: dict) -> list[Job]:
         log.info("Jooble skipped: api_key (JOOBLE_API_KEY) not configured.")
         return []
 
-    location = source_config.get("location", "Bangalore, India")
+    locations = source_config.get("locations") or [source_config.get("location", "Bangalore, India")]
     queries = source_config.get("queries") or _default_queries(search)
 
     jobs: list[Job] = []
     seen: set[str] = set()
-    for q in queries:
-        try:
-            resp = requests.post(
-                API + api_key,
-                json={"keywords": q, "location": location},
-                headers={"User-Agent": USER_AGENT, "Content-Type": "application/json"},
-                timeout=25,
-            )
-            if resp.status_code >= 400:
-                base_log.warning("Jooble POST -> HTTP %s", resp.status_code)
-                continue
-            payload = resp.json()
-        except (requests.RequestException, ValueError) as exc:
-            base_log.warning("Jooble query %r failed: %s", q, exc)
-            continue
-        for item in payload.get("jobs", []) or []:
-            url = item.get("link", "")
-            if url in seen:
-                continue
-            seen.add(url)
-            loc = item.get("location", "") or ""
-            jobs.append(
-                Job(
-                    source="jooble",
-                    title=item.get("title", ""),
-                    company=item.get("company", "") or "",
-                    url=url,
-                    location=loc,
-                    description=strip_html(item.get("snippet", "")),
-                    posted_at=parse_date(item.get("updated")),
-                    salary=item.get("salary", "") or "",
-                    remote="remote" in loc.lower(),
+    for location in locations:
+        for q in queries:
+            try:
+                resp = requests.post(
+                    API + api_key,
+                    json={"keywords": q, "location": location},
+                    headers={"User-Agent": USER_AGENT, "Content-Type": "application/json"},
+                    timeout=25,
                 )
-            )
+                if resp.status_code >= 400:
+                    base_log.warning("Jooble POST -> HTTP %s", resp.status_code)
+                    continue
+                payload = resp.json()
+            except (requests.RequestException, ValueError) as exc:
+                base_log.warning("Jooble query %r @ %r failed: %s", q, location, exc)
+                continue
+            for item in payload.get("jobs", []) or []:
+                url = item.get("link", "")
+                if url in seen:
+                    continue
+                seen.add(url)
+                loc = item.get("location", "") or ""
+                jobs.append(
+                    Job(
+                        source="jooble",
+                        title=item.get("title", ""),
+                        company=item.get("company", "") or "",
+                        url=url,
+                        location=loc,
+                        description=strip_html(item.get("snippet", "")),
+                        posted_at=parse_date(item.get("updated")),
+                        salary=item.get("salary", "") or "",
+                        remote="remote" in loc.lower(),
+                    )
+                )
     return jobs
 
 
