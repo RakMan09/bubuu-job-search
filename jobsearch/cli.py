@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import logging
+import os
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -165,7 +166,26 @@ def build_parser() -> argparse.ArgumentParser:
     p_rep.add_argument("--top", type=int, default=50)
     p_rep.set_defaults(func=cmd_report)
 
+    p_serve = sub.add_parser("serve", help="Serve the interactive dashboard (decisions saved server-side).")
+    p_serve.add_argument("--host", default="0.0.0.0")
+    p_serve.add_argument("--port", type=int, default=int(os.environ.get("PORT", 8000)))
+    p_serve.set_defaults(func=cmd_serve)
+
     return parser
+
+
+def cmd_serve(config: Config, args: argparse.Namespace) -> int:
+    try:
+        import uvicorn
+    except ImportError:
+        print("The web server needs extra deps. Install with:\n"
+              "  pip install -r requirements-web.txt", file=sys.stderr)
+        return 2
+    # Let the server discover the same paths this config uses.
+    os.environ.setdefault("JOBSEARCH_CONFIG", args.config)
+    print(f"Serving dashboard on http://{args.host}:{args.port}  (Ctrl+C to stop)")
+    uvicorn.run("jobsearch.server:app", host=args.host, port=args.port, log_level="info")
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:

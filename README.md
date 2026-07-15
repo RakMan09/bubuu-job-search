@@ -178,6 +178,41 @@ relevant roles they carry, and how many look India/remote-relevant. Add any
 verified token under the matching `sources.<ats>.companies`/`boards`/`orgs`.
 Unknown/incorrect tokens are skipped silently.
 
+## Hosting the dashboard for someone else (server-side decisions)
+
+By default the dashboard is a static file and each person's Apply/Save/Not-interested
+decisions live in *their* browser. To let another person operate the list from a
+shared URL — with **all decisions stored on the server, not their device**, and
+essentially no computation on their end — run it as a small web app:
+
+```bash
+pip install -r requirements.txt -r requirements-web.txt
+python -m jobsearch.cli run          # generates output/jobs.json + jobs.db
+python -m jobsearch.cli serve        # http://localhost:8000
+```
+
+The app serves the same dashboard but persists every decision to the SQLite DB
+(`output/jobs.db`) via a small API (`/api/decisions`). Anyone opening the URL
+shares the same live state.
+
+### Free ways to host it
+
+- **Your machine + a free tunnel (simplest, fully free, durable).** Run
+  `python -m jobsearch.cli serve`, then expose it with a free
+  [Cloudflare Tunnel](https://developers.cloudflare.com/pages/how-to/preview-with-cloudflare-tunnel/):
+  `cloudflared tunnel --url http://localhost:8000`. You get a public HTTPS URL to
+  share. Decisions save to your local `jobs.db` (persistent, no third-party DB).
+  The only requirement is that your machine is on while they use it.
+- **Render free tier** — `render.yaml` and a `Dockerfile` are included; deploy via
+  *New > Blueprint*. The free plan sleeps when idle (first hit is slow) and has an
+  ephemeral disk, so mount a persistent disk or use the tunnel option above if you
+  need decisions to survive redeploys.
+- **Any Docker host** (Fly.io, Hugging Face Spaces, a small VPS) using the
+  `Dockerfile`. Set `JOBSEARCH_DB` to a persistent path/volume for durability.
+
+For cloud hosts, bake the latest `output/jobs.json` into the deploy (re-deploy to
+refresh listings); the tunnel option avoids this since the file is already local.
+
 ## Automating it (fully hands-off)
 
 Run it on a schedule; the SQLite DB remembers what you've already seen, so you

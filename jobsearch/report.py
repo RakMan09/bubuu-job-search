@@ -71,17 +71,55 @@ def _job_payload(job: Job) -> dict:
     }
 
 
+def payload_from_row(row: dict) -> dict:
+    """Build a dashboard payload from a serialized ``to_row`` dict (e.g. jobs.json)."""
+    def _split(v):
+        return [s for s in (v or "").split(", ") if s]
+
+    return {
+        "id": row.get("fingerprint", ""),
+        "title": row.get("title") or "Untitled role",
+        "company": row.get("company", ""),
+        "location": row.get("location", ""),
+        "url": row.get("url", ""),
+        "source": row.get("source", ""),
+        "salary": row.get("salary", ""),
+        "score": int(row.get("score") or 0),
+        "level": row.get("match_level", ""),
+        "rationale": row.get("rationale", ""),
+        "linkOk": row.get("link_ok"),
+        "remote": bool(row.get("remote")),
+        "clusters": row.get("clusters") if isinstance(row.get("clusters"), list) else _split(row.get("matched_clusters")),
+        "keywords": row.get("keywords") if isinstance(row.get("keywords"), list) else _split(row.get("matched_keywords")),
+        "posted": row.get("posted") or row.get("posted_at") or None,
+    }
+
+
+def render_dashboard(payloads: list[dict], name: str, generated: str,
+                     api_base: str | None = None, decisions: dict | None = None) -> str:
+    """Render the dashboard HTML. If ``api_base`` is set the page persists
+    decisions to that API instead of the browser's localStorage."""
+    inject = ""
+    if api_base:
+        inject = (
+            "<script>window.JOBSEARCH_API=" + json.dumps(api_base)
+            + ";window.__DECISIONS__=" + json.dumps(decisions or {}, ensure_ascii=False)
+            + ";</script>"
+        )
+    return (
+        _TEMPLATE
+        .replace("__TITLE__", _escape(str(name)))
+        .replace("__GENERATED__", generated)
+        .replace("__INJECT__", inject)
+        .replace("__DATA__", json.dumps(payloads, ensure_ascii=False))
+    )
+
+
 def write_html(jobs: list[Job], path: Path, profile: dict | None = None) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     generated = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     name = (profile or {}).get("name", "Job Search")
-    payload = json.dumps([_job_payload(j) for j in jobs], ensure_ascii=False)
-    doc = (
-        _TEMPLATE
-        .replace("__TITLE__", _escape(str(name)))
-        .replace("__GENERATED__", generated)
-        .replace("__DATA__", payload)
-    )
+    doc = render_dashboard([_job_payload(j) for j in jobs], name, generated)
     path.write_text(doc, encoding="utf-8")
 
 
@@ -217,19 +255,33 @@ _TEMPLATE = r"""<!doctype html>
   <div class="list" id="list"></div>
   <div class="foot" id="foot"></div>
 
+__INJECT__
 <script>
 const JOBS = __DATA__;
 const BY_ID = Object.fromEntries(JOBS.map(j => [j.id, j]));
+const API = (typeof window !== "undefined" && window.JOBSEARCH_API) ? window.JOBSEARCH_API : null;
 const STORE_KEY = "jobsearch:decisions:v1";
 const WEEK_MS = 7 * 24 * 3600 * 1000;
 
 let decisions = load();
 let activeClusters = new Set();
 
-function load(){ try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch(e){ return {}; } }
-function save(){ localStorage.setItem(STORE_KEY, JSON.stringify(decisions)); }
+function load(){
+  if(API){ return window.__DECISIONS__ || {}; }        // server-provided, persisted server-side
+  try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch(e){ return {}; }
+}
+function save(){ if(API) return; localStorage.setItem(STORE_KEY, JSON.stringify(decisions)); }
 function dec(id){ return decisions[id] || {}; }
-function setDec(id, patch){ decisions[id] = Object.assign({}, decisions[id], patch); save(); render(); renderStats(); }
+function setDec(id, patch){
+  decisions[id] = Object.assign({}, decisions[id], patch);
+  if(API){
+    fetch(API + "/decisions/" + encodeURIComponent(id), {
+      method: "POST", headers: {"Content-Type":"application/json"},
+      body: JSON.stringify(decisions[id])
+    }).catch(() => {});
+  } else { save(); }
+  render(); renderStats();
+}
 
 function daysOld(posted){
   if(!posted) return null;
@@ -253,7 +305,12 @@ const el = id => document.getElementById(id);
 ["q","source","level","sort","minScore","freshOnly","showApplied","showHidden","savedOnly"].forEach(id => {
   el(id).addEventListener("input", () => { if(id==="minScore") el("minScoreVal").textContent = el("minScore").value; render(); });
 });
-el("resetBtn").addEventListener("click", () => { if(confirm("Clear all Applied / Saved / Not-interested decisions?")){ decisions={}; save(); render(); renderStats(); } });
+el("resetBtn").addEventListener("click", () => {
+  if(!confirm("Clear all Applied / Saved / Not-interested decisions?")) return;
+  decisions = {};
+  if(API){ fetch(API + "/decisions/reset", {method:"POST"}).catch(() => {}); } else { save(); }
+  render(); renderStats();
+});
 el("exportBtn").addEventListener("click", () => {
   const blob = new Blob([JSON.stringify(decisions,null,2)], {type:"application/json"});
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
