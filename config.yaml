@@ -284,6 +284,13 @@ sources:
   jobicy:
     enabled: true
     count: 50
+  himalayas:            # keyless global remote-jobs aggregator
+    enabled: true
+    limit: 100
+  themuse:              # keyless; People/HR, L&D, healthcare roles by location
+    enabled: true
+    max_pages: 3
+    locations: ["Bangalore, India", "Delhi, India"]
 
   adzuna:
     enabled: true
@@ -356,6 +363,14 @@ sources:
       - "sexual health counsellor"
       - "relationship counsellor"
 
+  # Careerjet — broad India aggregator. Free affiliate id (instant):
+  # https://www.careerjet.com/partners/api/  →  export CAREERJET_AFFID
+  careerjet:
+    enabled: true
+    affid: "${CAREERJET_AFFID}"
+    locations: ["Bangalore", "Delhi", "Noida", "Gurgaon"]
+    pages: 1
+
   # Per-company ATS boards, VERIFIED to resolve and to carry India/remote
   # roles (probed with scripts/probe_ats.py). Add more after verifying.
   # NOTE: most India-native startups (Amaha, YourDost, Intellect, Lissun,
@@ -387,7 +402,7 @@ sources:
   # "recaptcha required" and only wastes time. Use Adzuna for India coverage.
   jobspy:
     enabled: true
-    sites: ["indeed", "linkedin", "google"]
+    sites: ["indeed", "linkedin", "google", "glassdoor"]
     locations:            # each city is scraped separately (slower with more)
       - "Bangalore, India"
       - "Delhi, India"

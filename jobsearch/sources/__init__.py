@@ -15,7 +15,9 @@ from . import (
     adzuna,
     arbeitnow,
     ashby,
+    careerjet,
     greenhouse,
+    himalayas,
     jobicy,
     jobspy_source,
     jooble,
@@ -25,6 +27,7 @@ from . import (
     remoteok,
     remotive,
     smartrecruiters,
+    themuse,
 )
 
 FetchFn = Callable[[SearchConfig, dict], list[Job]]
@@ -37,6 +40,9 @@ REGISTRY: dict[str, FetchFn] = {
     "adzuna": adzuna.fetch,
     "jsearch": jsearch.fetch,
     "jooble": jooble.fetch,
+    "careerjet": careerjet.fetch,
+    "himalayas": himalayas.fetch,
+    "themuse": themuse.fetch,
     "greenhouse": greenhouse.fetch,
     "lever": lever.fetch,
     "ashby": ashby.fetch,

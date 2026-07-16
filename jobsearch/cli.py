@@ -151,6 +151,89 @@ def cmd_list_sources(config: Config, args: argparse.Namespace) -> int:
     return 0
 
 
+# env var(s) each key-based source needs
+_SOURCE_KEYS = {
+    "adzuna": ["ADZUNA_APP_ID", "ADZUNA_APP_KEY"],
+    "jsearch": ["RAPIDAPI_KEY"],
+    "jooble": ["JOOBLE_API_KEY"],
+    "careerjet": ["CAREERJET_AFFID"],
+}
+
+
+def _source_readiness(name: str, scfg: dict) -> tuple[bool, str]:
+    keyless = {"remoteok", "remotive", "arbeitnow", "jobicy", "himalayas", "themuse"}
+    if name in keyless:
+        return True, "keyless — ready"
+    if name == "adzuna":
+        ok = bool(scfg.get("app_id")) and bool(scfg.get("app_key"))
+        return ok, "keys set" if ok else "MISSING ADZUNA_APP_ID / ADZUNA_APP_KEY"
+    if name == "jsearch":
+        ok = bool(scfg.get("api_key"))
+        return ok, "key set" if ok else "MISSING RAPIDAPI_KEY (JSearch / Google-for-Jobs)"
+    if name == "jooble":
+        ok = bool(scfg.get("api_key"))
+        return ok, "key set" if ok else "MISSING JOOBLE_API_KEY"
+    if name == "careerjet":
+        ok = bool(scfg.get("affid"))
+        return ok, "affid set" if ok else "MISSING CAREERJET_AFFID"
+    if name in ("greenhouse",):
+        n = len(scfg.get("boards", []) or [])
+        return n > 0, f"{n} board(s)" if n else "no boards configured"
+    if name in ("lever", "smartrecruiters", "recruitee"):
+        n = len(scfg.get("companies", []) or [])
+        return n > 0, f"{n} company(ies)" if n else "no companies configured"
+    if name == "ashby":
+        n = len(scfg.get("orgs", []) or [])
+        return n > 0, f"{n} org(s)" if n else "no orgs configured"
+    if name == "jobspy":
+        try:
+            import jobspy  # noqa: F401
+
+            return True, "python-jobspy installed"
+        except ImportError:
+            return False, "run: pip install python-jobspy"
+    return True, ""
+
+
+def cmd_status(config: Config, args: argparse.Namespace) -> int:
+    print("Source readiness (● ready / ○ will be skipped):\n")
+    for name in REGISTRY:
+        enabled = config.source_enabled(name)
+        ready, note = _source_readiness(name, config.source_config(name))
+        if not enabled:
+            print(f"  ○ {name:<16} disabled in config")
+            continue
+        dot = "●" if ready else "○"
+        print(f"  {dot} {name:<16} {note}")
+
+    # Env keys to set — only for enabled sources that aren't ready yet.
+    missing: list[str] = []
+    for name, envs in _SOURCE_KEYS.items():
+        if not config.source_enabled(name):
+            continue
+        ready, _ = _source_readiness(name, config.source_config(name))
+        if ready:
+            continue  # e.g. Adzuna works via a committed default
+        for env in envs:
+            if not os.environ.get(env):
+                missing.append(f"{env}  (for {name})")
+
+    print("\nAPI keys:")
+    if missing:
+        print("  Set these to unlock more sources:")
+        for env in dict.fromkeys(missing):
+            print(f"    - {env}")
+    else:
+        print("  All enabled sources are ready.")
+
+    turso = [e for e in ("TURSO_DATABASE_URL", "TURSO_AUTH_TOKEN") if not os.environ.get(e)]
+    if turso:
+        print("  Durable cloud decisions (optional) not set: " + ", ".join(turso))
+    else:
+        print("  Turso (durable decisions): configured.")
+    return 0
+
+
 def cmd_report(config: Config, args: argparse.Namespace) -> int:
     out_dir = Path(config.output.get("dir", "output"))
     db_path = Path(config.output.get("db", out_dir / "jobs.db"))
@@ -188,6 +271,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_src = sub.add_parser("list-sources", help="List sources and their enabled state.")
     p_src.set_defaults(func=cmd_list_sources)
+
+    p_status = sub.add_parser("status", help="Show source readiness and which API keys are empty.")
+    p_status.set_defaults(func=cmd_status)
 
     p_rep = sub.add_parser("report", help="Print stored jobs from the database.")
     p_rep.add_argument("--min-score", type=int, default=0)
