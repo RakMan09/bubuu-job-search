@@ -83,11 +83,20 @@ def create_app() -> FastAPI:
     def store():
         return open_decision_store(db_path)
 
+    def _safe_decisions() -> dict:
+        # Never let a decision-store hiccup (e.g. Turso token/network) take down
+        # the page — fall back to no decisions and log it.
+        try:
+            with store() as st:
+                return st.get_decisions()
+        except Exception as exc:
+            log.warning("Decision store unavailable (%s); rendering with none.", exc)
+            return {}
+
     @app.get("/", response_class=HTMLResponse)
     def index() -> HTMLResponse:
         payloads = _load_jobs(jobs_path)
-        with store() as st:
-            decisions = st.get_decisions()
+        decisions = _safe_decisions()
         generated = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
         html = report.render_dashboard(payloads, name, generated, api_base="/api", decisions=decisions)
         return HTMLResponse(html)
@@ -98,30 +107,47 @@ def create_app() -> FastAPI:
 
     @app.get("/api/decisions")
     def api_decisions() -> JSONResponse:
-        with store() as st:
-            return JSONResponse(st.get_decisions())
+        return JSONResponse(_safe_decisions())
 
     @app.post("/api/decisions/reset")
     def api_reset() -> JSONResponse:
-        with store() as st:
-            st.reset_decisions()
-        return JSONResponse({"ok": True})
+        try:
+            with store() as st:
+                st.reset_decisions()
+            return JSONResponse({"ok": True})
+        except Exception as exc:
+            log.warning("reset_decisions failed: %s", exc)
+            return JSONResponse({"ok": False, "error": str(exc)}, status_code=503)
 
     @app.post("/api/decisions/clear-hidden")
     def api_clear_hidden() -> JSONResponse:
-        with store() as st:
-            cleared = st.clear_hidden()
-        return JSONResponse({"ok": True, "cleared": cleared})
+        try:
+            with store() as st:
+                cleared = st.clear_hidden()
+            return JSONResponse({"ok": True, "cleared": cleared})
+        except Exception as exc:
+            log.warning("clear_hidden failed: %s", exc)
+            return JSONResponse({"ok": False, "error": str(exc)}, status_code=503)
 
     @app.post("/api/decisions/{job_id}")
     def api_set_decision(job_id: str, patch: dict[str, Any] = Body(default={})) -> JSONResponse:
-        with store() as st:
-            state = st.set_decision(job_id, patch or {})
-        return JSONResponse(state)
+        try:
+            with store() as st:
+                state = st.set_decision(job_id, patch or {})
+            return JSONResponse(state)
+        except Exception as exc:
+            log.warning("set_decision failed: %s", exc)
+            return JSONResponse({"ok": False, "error": str(exc)}, status_code=503)
 
     @app.get("/healthz")
     def healthz() -> JSONResponse:
-        return JSONResponse({"ok": True, "jobs": len(_load_jobs(jobs_path))})
+        store_ok = True
+        try:
+            with store() as st:
+                st.get_decisions()
+        except Exception:
+            store_ok = False
+        return JSONResponse({"ok": True, "jobs": len(_load_jobs(jobs_path)), "decision_store_ok": store_ok})
 
     return app
 
