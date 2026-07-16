@@ -252,12 +252,38 @@ Host the dashboard 24/7 on a free platform so a helper can use it anytime:
 Refresh manually anytime from the repo's **Actions** tab → *Run workflow*, or
 locally with `python -m jobsearch.cli run` then commit `data/jobs.json`.
 
-**Decision durability:** free tiers use ephemeral disks, so Apply/Save marks can
-reset when the instance restarts. For guaranteed persistence, host where you can
-attach a volume/DB, or use the local-tunnel option (decisions live in your local
-`jobs.db`). JobSpy (LinkedIn/Indeed) is disabled in the cloud/CI — those portals
-block datacenter IPs — so cloud results come from the API sources; run locally
-for LinkedIn/Indeed coverage.
+**Decision durability (important for an always-on site).** Render's free disk is
+ephemeral, so Apply/Save/Not-interested marks would reset when the instance
+restarts. Two free ways to keep them durable:
+
+- **Turso** (no credit card) — a free hosted SQLite-compatible database. Create a
+  DB, then set `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` on the host. The app
+  stores all decisions there. Set the **same** two env vars locally so your
+  `run` reads the shared decisions too (see auto-feedback below).
+- **Fly.io** with a persistent volume (needs a card on file, no charge under free
+  limits) — deploy with the included `fly.toml`; decisions live on the volume, no
+  external DB required.
+
+JobSpy (LinkedIn/Indeed) is disabled in the cloud/CI — those portals block
+datacenter IPs — so cloud results come from the API sources; run locally for
+LinkedIn/Indeed coverage.
+
+### Auto-feedback loop (rejections improve future runs)
+
+When someone clicks **Copy & clear "not interested"**, those jobs are recorded as
+feedback. On the next `python -m jobsearch.cli run`, any role marked not-interested
+is **automatically suppressed** so it never resurfaces (matched by the job's stable
+fingerprint). This reads the shared decision store, so:
+
+- **Local-only / tunnel:** decisions live in your local `jobs.db` — the loop just
+  works.
+- **Always-on host + Turso:** set the same `TURSO_DATABASE_URL` / `TURSO_AUTH_TOKEN`
+  locally, and your `run` will suppress roles that the *other person* rejected on
+  the hosted site.
+
+Disable with `suppress_not_interested: false` in `config.yaml`. (The Copy & clear
+button also still gives you the rejection reasons as JSON to hand-tune
+`exclude_keywords` for broader patterns.)
 
 ## Automating it (fully hands-off)
 

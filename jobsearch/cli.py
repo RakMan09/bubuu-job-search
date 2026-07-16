@@ -75,6 +75,26 @@ def cmd_run(config: Config, args: argparse.Namespace) -> int:
             scored.append(job)
 
     ranked = _dedupe(scored)
+
+    # Auto-feedback: drop roles previously marked "not interested" (by anyone,
+    # on the dashboard) so they never resurface. Reads the shared decision store.
+    if config.raw.get("suppress_not_interested", True):
+        out_dir_early = Path(config.output.get("dir", "output"))
+        db_early = Path(config.output.get("db", out_dir_early / "jobs.db"))
+        try:
+            from .decisions import open_decision_store
+
+            with open_decision_store(db_early) as ds:
+                suppressed = ds.get_suppressed_ids()
+        except Exception as exc:
+            log.warning("Could not load not-interested feedback: %s", exc)
+            suppressed = set()
+        if suppressed:
+            before = len(ranked)
+            ranked = [j for j in ranked if j.fingerprint not in suppressed]
+            if before - len(ranked):
+                log.info("Suppressed %d previously not-interested role(s).", before - len(ranked))
+
     ranked.sort(key=lambda j: (j.score, j.posted_at or datetime.min.replace(tzinfo=timezone.utc)), reverse=True)
     log.info("%d postings matched and passed the score threshold.", len(ranked))
 

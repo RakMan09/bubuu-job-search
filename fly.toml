@@ -1,0 +1,34 @@
+# Deploy to Fly.io — an always-on free option WITH a persistent volume, so
+# Apply/Save/Not-interested decisions are durable (no external DB needed).
+# Setup (one time):
+#   fly launch --no-deploy      # accept this config; pick an app name/region
+#   fly volume create jobsearch_data --size 1 --region bom
+#   fly deploy
+# (Fly's free allowance requires a card on file but doesn't charge under limits.)
+
+app = "jobsearch-dashboard"
+primary_region = "bom"   # Mumbai — change to your nearest region
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  JOBSEARCH_DB = "/data/jobs.db"
+  JOBSEARCH_JOBS = "/app/data/jobs.json"
+
+[[mounts]]
+  source = "jobsearch_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[http_service.checks]]
+  method = "GET"
+  path = "/healthz"
+  interval = "30s"
+  timeout = "5s"

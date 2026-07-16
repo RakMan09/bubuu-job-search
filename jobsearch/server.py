@@ -28,8 +28,8 @@ from fastapi import Body, FastAPI
 from fastapi.responses import HTMLResponse, JSONResponse
 
 from . import report
+from .decisions import open_decision_store
 from .nettrust import enable_system_trust
-from .storage import Store
 
 log = logging.getLogger("jobsearch.server")
 
@@ -80,8 +80,8 @@ def create_app() -> FastAPI:
     jobs_path, db_path, name = _paths()
     app = FastAPI(title="JobSearch Dashboard")
 
-    def store() -> Store:
-        return Store(db_path)
+    def store():
+        return open_decision_store(db_path)
 
     @app.get("/", response_class=HTMLResponse)
     def index() -> HTMLResponse:

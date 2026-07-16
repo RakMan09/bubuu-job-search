@@ -61,6 +61,7 @@ search:
   max_age_days: 7          # only recent postings; older are dropped (0 = no limit)
 
 verify_links: true         # drop clearly-dead links (404/410) before reporting
+suppress_not_interested: true   # never resurface roles marked "not interested"
 
 output:
   dir: "output"
