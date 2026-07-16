@@ -29,16 +29,16 @@ def _setup_logging(verbose: bool) -> None:
 
 def _fetch_all(config: Config) -> list[Job]:
     collected: list[Job] = []
-    for name, fetch_fn in REGISTRY.items():
-        if not config.source_enabled(name):
-            continue
-        log.info("Fetching from %s ...", name)
+    enabled = [name for name in REGISTRY if config.source_enabled(name)]
+    total = len(enabled)
+    for idx, name in enumerate(enabled, 1):
+        log.info("[source %d/%d] Fetching from %s ...", idx, total, name)
         try:
-            jobs = fetch_fn(config.search, config.source_config(name))
+            jobs = REGISTRY[name](config.search, config.source_config(name))
         except Exception as exc:
             log.warning("Source %s crashed: %s", name, exc)
             continue
-        log.info("  %s returned %d raw postings", name, len(jobs))
+        log.info("[source %d/%d] %s returned %d raw postings", idx, total, name, len(jobs))
         collected.extend(jobs)
     return collected
 
