@@ -13,7 +13,7 @@ COPY . .
 # Persist decisions here; mount a volume at /data on hosts that support it so
 # they survive restarts (otherwise they live for the life of the container).
 ENV JOBSEARCH_DB=/data/jobs.db \
-    JOBSEARCH_JOBS=/app/output/jobs.json \
+    JOBSEARCH_JOBS=/app/data/jobs.json \
     PORT=8000
 RUN mkdir -p /data
 

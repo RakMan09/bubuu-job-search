@@ -1,0 +1,49 @@
+name: Refresh job listings
+
+# Regenerates data/jobs.json on a schedule (and on demand) using the API-based
+# sources, then commits it. A deployed dashboard that reads data/jobs.json
+# (directly or via its raw URL) then shows the fresh listings — no local
+# terminal needed. JobSpy (LinkedIn/Indeed scraping) is disabled in CI.
+
+on:
+  schedule:
+    - cron: "0 2 * * *"   # daily at 02:00 UTC
+  workflow_dispatch: {}    # manual "Run workflow" button
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run job search (API sources only)
+        env:
+          JOBSEARCH_NO_JOBSPY: "1"
+          RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
+          JOOBLE_API_KEY: ${{ secrets.JOOBLE_API_KEY }}
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+        run: python -m jobsearch.cli run --no-verify-links --no-notify
+
+      - name: Publish snapshot
+        run: |
+          mkdir -p data
+          cp output/jobs.json data/jobs.json
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/jobs.json
+          git diff --staged --quiet || git commit -m "chore: refresh job listings [skip ci]"
+          git push

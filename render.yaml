@@ -1,10 +1,16 @@
 # One-click deploy to Render's free tier.
-# In Render: New > Blueprint > point at this repo. The free plan sleeps when
-# idle (first request after idle is slow) — that's fine here.
+# In Render: New > Blueprint > connect this repo. The free plan sleeps when
+# idle (first request after idle takes ~30-60s to wake) — fine for this use.
 #
-# NOTE: the free plan has an EPHEMERAL disk, so decisions reset on redeploy.
-# For durable free storage either (a) run locally + a Cloudflare tunnel, or
-# (b) point JOBSEARCH_DB at a mounted persistent disk (paid) / external DB.
+# Data: served from the committed data/jobs.json baked into the image. To have
+# it refresh WITHOUT redeploying (so decisions survive), set JOBSEARCH_JOBS_URL
+# to the raw URL of data/jobs.json on your branch and let the "Refresh job
+# listings" GitHub Action update it. Example raw URL:
+#   https://raw.githubusercontent.com/<owner>/<repo>/<branch>/data/jobs.json
+#
+# NOTE: the free plan's disk is EPHEMERAL, so Apply/Save decisions reset when
+# the instance restarts (idle spin-down or redeploy). For durable decisions,
+# use a host with a persistent volume or an external DB.
 services:
   - type: web
     name: jobsearch-dashboard
@@ -14,5 +20,8 @@ services:
       - key: JOBSEARCH_DB
         value: /data/jobs.db
       - key: JOBSEARCH_JOBS
-        value: /app/output/jobs.json
+        value: /app/data/jobs.json
+      # Optional: refresh data without redeploys (uncomment + set your raw URL)
+      # - key: JOBSEARCH_JOBS_URL
+      #   value: https://raw.githubusercontent.com/RakMan09/bubuu-job-search/main/data/jobs.json
     healthCheckPath: /healthz
