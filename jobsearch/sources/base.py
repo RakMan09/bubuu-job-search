@@ -45,9 +45,9 @@ def _warn_ssl(url: str, exc: Exception) -> None:
     if not _SSL_HINTED:
         _SSL_HINTED = True
         log.warning(
-            "TLS verification failed for every request — this usually means a "
-            "corporate VPN/proxy. Fix: `pip install truststore` (Python 3.10+), "
-            "which makes Python trust your OS certificates. Or disconnect the VPN."
+            "TLS verification failed — this usually means a corporate VPN/proxy. "
+            "Fix: `pip install truststore` then set JOBSEARCH_SYSTEM_CERTS=1 so "
+            "Python trusts your OS certificates. Or disconnect the VPN."
         )
 
 
