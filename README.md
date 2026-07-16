@@ -313,15 +313,20 @@ and risk. It is skipped gracefully if the package isn't installed.
 **`CERTIFICATE_VERIFY_FAILED` / SSL errors on every source** — you're behind a
 corporate VPN or proxy that inspects TLS with its own root certificate. Python
 doesn't use the OS/Keychain trust store by default, so it rejects the
-connections. Fix (Python 3.10+):
+connections. Fix (Python 3.10+) — this is **opt-in**:
 
 ```bash
 pip install truststore
+export JOBSEARCH_SYSTEM_CERTS=1     # then run as usual
 ```
 
-The tool auto-enables it, so Python then trusts the same certificates your OS
-does. (Alternatively, disconnect the VPN, or point `SSL_CERT_FILE` at a bundle
-that includes your company's root CA.)
+Python will then trust the same certificates your OS does. (Only enable it if you
+hit certificate errors — on some Python builds it's unnecessary. Alternatively,
+disconnect the VPN, or point `SSL_CERT_FILE` at a bundle with your company's CA.)
+
+**`maximum recursion depth exceeded` on every source** — you had
+`JOBSEARCH_SYSTEM_CERTS` enabled on a Python build where `truststore` conflicts
+with the SSL stack. Unset it (`unset JOBSEARCH_SYSTEM_CERTS`) and run again.
 
 ## Development
 
