@@ -25,6 +25,15 @@ KEEP = [
     "Counselling Psychologist",
     "Clinical Psychologist",
     "Relationship Counsellor",
+    # People / L&D / programs / coaching roles added on request
+    "Employee Engagement Specialist",
+    "Learning & Development Executive",
+    "L&D Associate",
+    "Instructional Designer",
+    "Programme Officer",
+    "Public Health Associate",
+    "Health Coach",
+    "Wellbeing Coach",
 ]
 
 

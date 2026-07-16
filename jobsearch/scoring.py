@@ -72,7 +72,11 @@ FOREIGN_REMOTE = {
 
 
 def _tokenize(text: str) -> str:
-    return re.sub(r"[^a-z0-9 ]+", " ", text.lower())
+    # Treat "&" as "and" so "L&D" -> "l and d" and "Learning & Development"
+    # matches "learning and development". Collapse whitespace for stable matching.
+    t = text.lower().replace("&", " and ")
+    t = re.sub(r"[^a-z0-9 ]+", " ", t)
+    return re.sub(r"\s+", " ", t).strip()
 
 
 # ---- Experience-requirement parsing -------------------------------------
@@ -111,7 +115,9 @@ def min_required_experience(text: str) -> int | None:
 
 
 def _keyword_in(keyword: str, haystack: str) -> bool:
-    kw = keyword.lower().strip()
+    # Normalize the keyword the same way as the haystack so "&", punctuation and
+    # spacing match consistently (haystack is already tokenized by callers).
+    kw = _tokenize(keyword)
     if not kw:
         return False
     # Word-boundary-ish match so "eap" doesn't match "cheap".
@@ -267,7 +273,10 @@ _CLUSTER_PHRASE = {
     "clinical": "Clinical / counselling role",
     "corporate_wellness": "Corporate wellness / employee wellbeing role",
     "sexual_health": "Sexual & relationship health role",
-    "training_sel": "Training & facilitation role",
+    "training_sel": "Training & facilitation / L&D role",
+    "people_culture": "People / culture / employee-experience role",
+    "programs_policy": "Programme / policy / research role (social sector)",
+    "coaching": "Coaching role (behaviour / health / wellbeing)",
 }
 
 
