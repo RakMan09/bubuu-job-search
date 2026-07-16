@@ -15,10 +15,34 @@ The tool pulls from three tiers of sources:
 
 | Tier | Sources | Needs | Notes |
 |------|---------|-------|-------|
-| **Keyless APIs** | RemoteOK, Remotive, Arbeitnow, Jobicy | nothing | Global remote roles; work out of the box |
-| **Free-key aggregators** | **Adzuna** (India), **JSearch** (Google-for-Jobs on RapidAPI), **Jooble** | free API keys | Broadest India coverage; JSearch aggregates LinkedIn/Indeed/Glassdoor/ZipRecruiter/company boards |
+| **Keyless APIs** | RemoteOK, Remotive, Arbeitnow, Jobicy, Himalayas, The Muse | nothing | Global remote + People/HR/L&D roles; work out of the box |
+| **Free-key aggregators** | **Adzuna** (India), **JSearch** (Google-for-Jobs on RapidAPI), **Jooble**, **Careerjet** (India) | free API keys | Broadest India coverage; JSearch aggregates LinkedIn/Indeed/Glassdoor/ZipRecruiter/company boards |
 | **Company ATS boards** | Greenhouse, Lever, Ashby, SmartRecruiters, Recruitee | company tokens | Target specific employers directly |
-| **Big-portal aggregator** | LinkedIn, Indeed, Google via [JobSpy](https://github.com/speedyapply/JobSpy) | `pip install python-jobspy` | High India coverage; see ToS note below |
+| **Big-portal aggregator** | LinkedIn, Indeed, Google, Glassdoor via [JobSpy](https://github.com/speedyapply/JobSpy) | `pip install python-jobspy` | High India coverage; see ToS note below |
+
+### Which keys are empty? Run `status`
+
+```bash
+python -m jobsearch.cli status
+```
+
+It shows every source as ready (●) or skipped (○) and lists exactly which API
+keys are unset. The biggest coverage wins are the two free aggregator keys:
+
+| Env var | Source | Get it (free) |
+|---|---|---|
+| `RAPIDAPI_KEY` | JSearch (Google for Jobs) | https://rapidapi.com/letscrape-6bRBa3QguO5/api/jsearch → Subscribe (Basic/free) → copy the key |
+| `JOOBLE_API_KEY` | Jooble | https://jooble.org/api/about → request key (instant) |
+| `CAREERJET_AFFID` | Careerjet (India) | https://www.careerjet.com/partners/api/ → get an affiliate id |
+
+Set them before running (add to `~/.zshrc` to persist):
+
+```bash
+export RAPIDAPI_KEY=...
+export JOOBLE_API_KEY=...
+export CAREERJET_AFFID=...
+python -m jobsearch.cli status      # confirm they now show ●
+```
 
 Every posting is scored by keyword **clusters** (clinical / corporate wellness /
 sexual health / training), with title matches weighted higher than description
