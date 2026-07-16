@@ -34,6 +34,7 @@ CREATE TABLE IF NOT EXISTS decisions (
     applied    INTEGER DEFAULT 0,
     saved      INTEGER DEFAULT 0,
     hidden     INTEGER DEFAULT 0,
+    reason     TEXT,
     applied_at TEXT,
     updated_at TEXT
 );
@@ -49,7 +50,14 @@ class Store:
         self.conn = sqlite3.connect(self.path)
         self.conn.row_factory = sqlite3.Row
         self.conn.executescript(_SCHEMA)
+        self._migrate()
         self.conn.commit()
+
+    def _migrate(self) -> None:
+        # Add columns introduced after a DB was first created.
+        cols = {r["name"] for r in self.conn.execute("PRAGMA table_info(decisions)")}
+        if "reason" not in cols:
+            self.conn.execute("ALTER TABLE decisions ADD COLUMN reason TEXT")
 
     def close(self) -> None:
         self.conn.close()
@@ -136,6 +144,7 @@ class Store:
                 "applied": bool(r["applied"]),
                 "saved": bool(r["saved"]),
                 "hidden": bool(r["hidden"]),
+                "reason": r["reason"] or "",
                 "appliedAt": r["applied_at"],
             }
         return out
@@ -144,43 +153,57 @@ class Store:
         now = datetime.now(timezone.utc).isoformat()
         cur = self.conn.cursor()
         existing = cur.execute(
-            "SELECT applied, saved, hidden, applied_at FROM decisions WHERE job_id = ?",
+            "SELECT applied, saved, hidden, reason, applied_at FROM decisions WHERE job_id = ?",
             (job_id,),
         ).fetchone()
-        state = {"applied": 0, "saved": 0, "hidden": 0, "applied_at": None}
+        state = {"applied": 0, "saved": 0, "hidden": 0, "reason": None, "applied_at": None}
         if existing:
             state = {
                 "applied": existing["applied"],
                 "saved": existing["saved"],
                 "hidden": existing["hidden"],
+                "reason": existing["reason"],
                 "applied_at": existing["applied_at"],
             }
         for f in _DECISION_FIELDS:
             if f in patch:
                 state[f] = 1 if patch[f] else 0
+        if "reason" in patch:
+            state["reason"] = (patch["reason"] or "").strip() or None
         if patch.get("applied") and not state["applied_at"]:
             state["applied_at"] = now
         if "applied" in patch and not patch["applied"]:
             state["applied_at"] = None
         cur.execute(
-            """INSERT INTO decisions (job_id, applied, saved, hidden, applied_at, updated_at)
-               VALUES (?,?,?,?,?,?)
+            """INSERT INTO decisions (job_id, applied, saved, hidden, reason, applied_at, updated_at)
+               VALUES (?,?,?,?,?,?,?)
                ON CONFLICT(job_id) DO UPDATE SET
                  applied=excluded.applied, saved=excluded.saved, hidden=excluded.hidden,
-                 applied_at=excluded.applied_at, updated_at=excluded.updated_at""",
-            (job_id, state["applied"], state["saved"], state["hidden"], state["applied_at"], now),
+                 reason=excluded.reason, applied_at=excluded.applied_at, updated_at=excluded.updated_at""",
+            (job_id, state["applied"], state["saved"], state["hidden"], state["reason"],
+             state["applied_at"], now),
         )
         self.conn.commit()
         return {
             "applied": bool(state["applied"]),
             "saved": bool(state["saved"]),
             "hidden": bool(state["hidden"]),
+            "reason": state["reason"] or "",
             "appliedAt": state["applied_at"],
         }
 
     def reset_decisions(self) -> None:
         self.conn.execute("DELETE FROM decisions")
         self.conn.commit()
+
+    def clear_hidden(self) -> int:
+        """Clear all 'not interested' marks + reasons. Returns count cleared."""
+        n = self.conn.execute("SELECT COUNT(*) AS c FROM decisions WHERE hidden = 1").fetchone()["c"]
+        # Drop the hidden flag + reason, then remove any now-empty rows.
+        self.conn.execute("UPDATE decisions SET hidden = 0, reason = NULL WHERE hidden = 1")
+        self.conn.execute("DELETE FROM decisions WHERE applied = 0 AND saved = 0 AND hidden = 0")
+        self.conn.commit()
+        return n
 
     def mark_seen(self, fingerprints: Iterable[str]) -> None:
         cur = self.conn.cursor()

@@ -93,9 +93,14 @@ A self-contained page (no server, opens from `file://`) with:
   a min-score slider, and status toggles.
 - **Sorting** — score (high→low / low→high), newest first, or company A→Z.
 - **Per-job actions** — **Apply ↗** (opens the posting and marks it applied),
-  **☆ Save**, and **Not interested** (hides it, and it stays hidden on future
-  runs). Everything persists in the browser (localStorage), keyed by each job's
-  stable fingerprint, so your decisions survive re-runs.
+  **☆ Save**, and **Not interested** — which opens a **text box to record *why***
+  (e.g. "requires 5+ yrs", "wrong city"). Decisions persist keyed by each job's
+  stable fingerprint, so they survive re-runs. When hosted (`serve`), they're
+  stored **server-side** in the database, shared across everyone using the URL.
+- **Copy & clear "not interested"** — one button copies all your not-interested
+  jobs *with their reasons* to the clipboard (as JSON) and clears them, so you
+  can feed that rejection feedback back into tuning `config.yaml`
+  (`exclude_keywords`, locations, `min_score`, …).
 - **Stats bar** — totals for new-this-week / applied / saved / not-interested.
 - **Export / Import** your decisions as JSON (to back up or move between
   machines), plus a Reset button.

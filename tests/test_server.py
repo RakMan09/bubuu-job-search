@@ -55,6 +55,18 @@ def test_jobs_and_decision_roundtrip(tmp_path, monkeypatch):
     assert client.get("/api/decisions").json() == {}
 
 
+def test_reason_and_clear_hidden(tmp_path, monkeypatch):
+    client = _make_client(tmp_path, monkeypatch)
+    r = client.post("/api/decisions/abc", json={"hidden": True, "reason": "requires 5+ yrs"})
+    assert r.json()["hidden"] is True
+    assert r.json()["reason"] == "requires 5+ yrs"
+    assert client.get("/api/decisions").json()["abc"]["reason"] == "requires 5+ yrs"
+
+    r2 = client.post("/api/decisions/clear-hidden")
+    assert r2.json()["cleared"] == 1
+    assert client.get("/api/decisions").json() == {}
+
+
 def test_healthz(tmp_path, monkeypatch):
     client = _make_client(tmp_path, monkeypatch)
     r = client.get("/healthz")
