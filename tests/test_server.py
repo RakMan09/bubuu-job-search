@@ -71,6 +71,25 @@ def test_healthz(tmp_path, monkeypatch):
     client = _make_client(tmp_path, monkeypatch)
     r = client.get("/healthz")
     assert r.status_code == 200 and r.json()["jobs"] == 1
+    assert r.json()["decision_store_ok"] is True
+
+
+def test_site_stays_up_when_decision_store_fails(tmp_path, monkeypatch):
+    # Simulate a Turso outage: the store raises. The page and jobs API must
+    # still work; decisions just come back empty and POSTs return 503.
+    client = _make_client(tmp_path, monkeypatch)
+    import jobsearch.server as server
+
+    def boom(*a, **k):
+        raise RuntimeError("turso down")
+
+    monkeypatch.setattr(server, "open_decision_store", boom)
+
+    assert client.get("/").status_code == 200          # dashboard still renders
+    assert client.get("/api/jobs").status_code == 200   # listings still work
+    assert client.get("/api/decisions").json() == {}    # degrades to empty
+    assert client.post("/api/decisions/abc", json={"applied": True}).status_code == 503
+    assert client.get("/healthz").json()["decision_store_ok"] is False
 
 
 def test_jobs_loaded_from_url(tmp_path, monkeypatch):
