@@ -12,6 +12,7 @@ Install: pip install python-jobspy
 from __future__ import annotations
 
 import logging
+import os
 
 from ..config import SearchConfig
 from ..models import Job
@@ -31,6 +32,11 @@ def _import_jobspy():
 
 
 def fetch(search: SearchConfig, source_config: dict) -> list[Job]:
+    # In CI / cloud, scraping LinkedIn/Indeed is blocked or wasteful; allow an
+    # env switch to skip JobSpy entirely without editing config.
+    if os.environ.get("JOBSEARCH_NO_JOBSPY"):
+        log.info("jobspy skipped: JOBSEARCH_NO_JOBSPY is set.")
+        return []
     scrape_jobs = _import_jobspy()
     if scrape_jobs is None:
         return []

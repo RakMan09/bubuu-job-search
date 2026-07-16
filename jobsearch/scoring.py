@@ -186,8 +186,11 @@ def score_job(job: Job, search: SearchConfig) -> Job:
                 matched_keywords.append(kw)
                 cluster_hit = True
             else:
+                # Partial match only for multi-word keywords: require at least
+                # two significant words so a phrase like "L&D associate" can't
+                # match any title merely containing the generic word "associate".
                 parts = [p for p in kw.split() if len(p) > 3]
-                if parts and all(_keyword_in(p, title) for p in parts):
+                if len(parts) >= 2 and all(_keyword_in(p, title) for p in parts):
                     partial_hits += 1
                     cluster_hit = True
         if cluster_hit:

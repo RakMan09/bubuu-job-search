@@ -18,6 +18,7 @@ Environment:
 from __future__ import annotations
 
 import json
+import logging
 import os
 from datetime import datetime, timezone
 from pathlib import Path
@@ -29,6 +30,8 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from . import report
 from .nettrust import enable_system_trust
 from .storage import Store
+
+log = logging.getLogger("jobsearch.server")
 
 enable_system_trust()  # play nice with corporate VPN/proxy TLS inspection
 
@@ -52,12 +55,24 @@ def _paths() -> tuple[Path, Path, str]:
 
 
 def _load_jobs(jobs_path: Path) -> list[dict]:
-    if not jobs_path.exists():
-        return []
-    try:
-        rows = json.loads(jobs_path.read_text())
-    except (ValueError, OSError):
-        return []
+    # A remote URL (e.g. raw GitHub) lets data refresh without redeploying the
+    # server, so decisions stored in the container survive data updates.
+    url = os.environ.get("JOBSEARCH_JOBS_URL")
+    rows: list = []
+    if url:
+        try:
+            import requests
+
+            resp = requests.get(url, timeout=20)
+            if resp.status_code < 400:
+                rows = resp.json()
+        except Exception as exc:  # network/parse — fall back to local file
+            log.warning("Could not load jobs from URL (%s); trying local file.", exc)
+    if not rows and jobs_path.exists():
+        try:
+            rows = json.loads(jobs_path.read_text())
+        except (ValueError, OSError):
+            rows = []
     return [report.payload_from_row(r) for r in rows]
 
 

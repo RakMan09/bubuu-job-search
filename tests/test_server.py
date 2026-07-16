@@ -59,3 +59,29 @@ def test_healthz(tmp_path, monkeypatch):
     client = _make_client(tmp_path, monkeypatch)
     r = client.get("/healthz")
     assert r.status_code == 200 and r.json()["jobs"] == 1
+
+
+def test_jobs_loaded_from_url(tmp_path, monkeypatch):
+    import jobsearch.server as server
+
+    remote = [{"fingerprint": "r1", "title": "Remote Counsellor", "company": "X",
+               "location": "India", "score": 70, "match_level": "High",
+               "region": "Other", "matched_clusters": "clinical"}]
+
+    class _Resp:
+        status_code = 200
+
+        def json(self):
+            return remote
+
+    monkeypatch.setenv("JOBSEARCH_JOBS_URL", "http://example.test/jobs.json")
+    monkeypatch.setenv("JOBSEARCH_CONFIG", str(tmp_path / "none.yaml"))
+    monkeypatch.setenv("JOBSEARCH_DB", str(tmp_path / "jobs.db"))
+    monkeypatch.setenv("JOBSEARCH_JOBS", str(tmp_path / "local.json"))  # absent
+
+    import requests
+    monkeypatch.setattr(requests, "get", lambda *a, **k: _Resp())
+
+    client = TestClient(server.create_app())
+    jobs = client.get("/api/jobs").json()
+    assert len(jobs) == 1 and jobs[0]["title"] == "Remote Counsellor"
