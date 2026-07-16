@@ -209,6 +209,10 @@ search:
 # (404/410 or connection failures) are dropped. Set false to skip (faster).
 verify_links: true
 
+# Auto-feedback: never resurface roles marked "not interested" on the dashboard
+# (recorded when you click "Copy & clear"). Reads the shared decision store.
+suppress_not_interested: true
+
 output:
   dir: "output"
   db: "output/jobs.db"

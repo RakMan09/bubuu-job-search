@@ -38,6 +38,12 @@ CREATE TABLE IF NOT EXISTS decisions (
     applied_at TEXT,
     updated_at TEXT
 );
+
+CREATE TABLE IF NOT EXISTS feedback (
+    job_id     TEXT PRIMARY KEY,
+    reason     TEXT,
+    recorded_at TEXT
+);
 """
 
 _DECISION_FIELDS = ("applied", "saved", "hidden")
@@ -197,13 +203,39 @@ class Store:
         self.conn.commit()
 
     def clear_hidden(self) -> int:
-        """Clear all 'not interested' marks + reasons. Returns count cleared."""
-        n = self.conn.execute("SELECT COUNT(*) AS c FROM decisions WHERE hidden = 1").fetchone()["c"]
-        # Drop the hidden flag + reason, then remove any now-empty rows.
+        """Record 'not interested' jobs into feedback (so future runs suppress
+        them), then clear the live marks. Returns count cleared."""
+        now = datetime.now(timezone.utc).isoformat()
+        hidden = self.conn.execute(
+            "SELECT job_id, reason FROM decisions WHERE hidden = 1"
+        ).fetchall()
+        for r in hidden:
+            self.conn.execute(
+                """INSERT INTO feedback (job_id, reason, recorded_at) VALUES (?,?,?)
+                   ON CONFLICT(job_id) DO UPDATE SET reason=excluded.reason,
+                   recorded_at=excluded.recorded_at""",
+                (r["job_id"], r["reason"], now),
+            )
         self.conn.execute("UPDATE decisions SET hidden = 0, reason = NULL WHERE hidden = 1")
         self.conn.execute("DELETE FROM decisions WHERE applied = 0 AND saved = 0 AND hidden = 0")
         self.conn.commit()
-        return n
+        return len(hidden)
+
+    def get_suppressed_ids(self) -> set[str]:
+        """Fingerprints of jobs to hide from future runs: anything currently
+        marked not-interested plus everything recorded in feedback."""
+        ids = {r["job_id"] for r in self.conn.execute("SELECT job_id FROM feedback")}
+        ids |= {r["job_id"] for r in self.conn.execute("SELECT job_id FROM decisions WHERE hidden = 1")}
+        return ids
+
+    def record_feedback(self, job_id: str, reason: str = "") -> None:
+        self.conn.execute(
+            """INSERT INTO feedback (job_id, reason, recorded_at) VALUES (?,?,?)
+               ON CONFLICT(job_id) DO UPDATE SET reason=excluded.reason,
+               recorded_at=excluded.recorded_at""",
+            (job_id, reason or None, datetime.now(timezone.utc).isoformat()),
+        )
+        self.conn.commit()
 
     def mark_seen(self, fingerprints: Iterable[str]) -> None:
         cur = self.conn.cursor()

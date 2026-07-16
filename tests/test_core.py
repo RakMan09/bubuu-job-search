@@ -68,6 +68,47 @@ def test_decision_reason_persists_and_clear_hidden(tmp_path):
         assert d2["j2"]["applied"] is True
         assert d2["j2"]["hidden"] is False
         assert d2["j2"]["reason"] == ""
+        # Cleared jobs are recorded as feedback so future runs suppress them.
+        assert store.get_suppressed_ids() == {"j1", "j2"}
+
+
+def test_open_decision_store_defaults_to_sqlite(tmp_path, monkeypatch):
+    from jobsearch.decisions import open_decision_store
+    from jobsearch.storage import Store
+
+    monkeypatch.delenv("TURSO_DATABASE_URL", raising=False)
+    monkeypatch.delenv("TURSO_AUTH_TOKEN", raising=False)
+    with open_decision_store(tmp_path / "jobs.db") as ds:
+        assert isinstance(ds, Store)
+
+
+def test_turso_store_builds_and_parses_requests(monkeypatch):
+    import jobsearch.decisions as d
+
+    calls = []
+
+    class _Resp:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            # Return a row for the SELECT in set_decision's read-back; empty otherwise.
+            return {"results": [{"type": "ok", "response": {"result": {"cols": [], "rows": []}}},
+                                 {"type": "ok", "response": {}}]}
+
+    def fake_post(endpoint, headers=None, json=None, timeout=None):
+        calls.append((endpoint, headers, json))
+        return _Resp()
+
+    import requests
+    monkeypatch.setattr(requests, "post", fake_post)
+
+    store = d.TursoStore("libsql://mydb-org.turso.io", "tok")
+    assert store.endpoint == "https://mydb-org.turso.io/v2/pipeline"
+    store.set_decision("abc", {"applied": True})
+    # Auth header + pipeline structure used.
+    assert calls[-1][1]["Authorization"] == "Bearer tok"
+    assert calls[-1][2]["requests"][0]["type"] == "execute"
 
 
 def test_store_query_filters_by_score(tmp_path):
