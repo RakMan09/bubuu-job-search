@@ -209,6 +209,11 @@ _TEMPLATE = r"""<!doctype html>
   .badge.dead { background:#fde5e5; color:#b42318; }
   .badge.exp { background:#eef0ff; color:#3340b0; }
   .why { margin-top:.35rem; font-size:.82rem; color:var(--ink); opacity:.85; font-style:italic; }
+  .reasonnote { margin-top:.35rem; font-size:.8rem; color:var(--danger); }
+  .reasonbox { display:flex; flex-direction:column; gap:.4rem; min-width:200px; }
+  .reasonbox textarea { width:100%; min-height:64px; resize:vertical; border:1px solid var(--line);
+    border-radius:8px; padding:.45rem .55rem; font:inherit; font-size:.82rem; background:var(--panel); color:var(--ink); }
+  .reasonbtns { display:flex; gap:.35rem; }
   .clusters { margin-top:.4rem; display:flex; flex-wrap:wrap; gap:.25rem; }
   .cl { background:var(--chip); color:var(--chip-ink); font-size:.68rem; padding:.1rem .5rem; border-radius:99px; }
   .actions { display:flex; flex-direction:column; gap:.35rem; align-items:stretch; }
@@ -254,6 +259,7 @@ _TEMPLATE = r"""<!doctype html>
     <label class="inline"><input type="checkbox" id="showApplied" checked> Applied</label>
     <label class="inline"><input type="checkbox" id="showHidden"> Show hidden</label>
     <label class="inline"><input type="checkbox" id="savedOnly"> ★ Saved only</label>
+    <button class="btn" id="exportNI">Copy &amp; clear “not interested”</button>
     <button class="btn" id="exportBtn">Export decisions</button>
     <label class="btn" for="importFile" style="margin:0">Import<input type="file" id="importFile" accept="application/json" hidden></label>
     <button class="btn" id="resetBtn">Reset</button>
@@ -273,6 +279,7 @@ const WEEK_MS = 7 * 24 * 3600 * 1000;
 
 let decisions = load();
 let activeClusters = new Set();
+let reasonFor = null;   // id of the card currently entering a "not interested" reason
 
 function load(){
   if(API){ return window.__DECISIONS__ || {}; }        // server-provided, persisted server-side
@@ -319,6 +326,7 @@ el("resetBtn").addEventListener("click", () => {
   if(API){ fetch(API + "/decisions/reset", {method:"POST"}).catch(() => {}); } else { save(); }
   render(); renderStats();
 });
+el("exportNI").addEventListener("click", () => exportNotInterested());
 el("exportBtn").addEventListener("click", () => {
   const blob = new Blob([JSON.stringify(decisions,null,2)], {type:"application/json"});
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
@@ -349,10 +357,46 @@ el("importFile").addEventListener("change", e => {
 // -------- actions --------
 function apply(id){ const j = BY_ID[id]; setDec(id,{applied:true, appliedAt:Date.now()}); if(j && j.url) window.open(j.url,"_blank","noopener"); }
 function toggleApplied(id){ setDec(id,{applied:!dec(id).applied}); }
-function hide(id){ setDec(id,{hidden:true}); }
-function unhide(id){ setDec(id,{hidden:false}); }
+function askReason(id){ reasonFor = id; render(); const t = document.getElementById("reason-"+id); if(t) t.focus(); }
+function cancelReason(){ reasonFor = null; render(); }
+function saveReason(id){
+  const t = document.getElementById("reason-"+id);
+  const reason = t ? t.value : "";
+  reasonFor = null;
+  setDec(id, {hidden:true, reason:reason});
+}
+function unhide(id){ reasonFor = null; setDec(id,{hidden:false, reason:""}); }
 function toggleSave(id){ setDec(id,{saved:!dec(id).saved}); }
-window._act = { apply, toggleApplied, hide, unhide, toggleSave };
+
+function clearHiddenLocal(){
+  for(const id of Object.keys(decisions)){
+    if(decisions[id] && decisions[id].hidden){ decisions[id].hidden = false; decisions[id].reason = ""; }
+  }
+}
+async function copyText(text){
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch(e){
+    const blob = new Blob([text], {type:"application/json"});
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+    a.download = "not-interested-feedback.json"; a.click();
+    return false;
+  }
+}
+async function exportNotInterested(){
+  const items = JOBS.filter(j => dec(j.id).hidden).map(j => ({
+    title:j.title, company:j.company, location:j.location, region:j.region,
+    score:j.score, level:j.level, clusters:j.clusters, url:j.url,
+    reason:(dec(j.id).reason || "")
+  }));
+  if(!items.length){ alert('No "not interested" jobs yet.'); return; }
+  const text = JSON.stringify(items, null, 2);
+  const copied = await copyText(text);
+  if(API){ try { await fetch(API + "/decisions/clear-hidden", {method:"POST"}); } catch(e){} }
+  clearHiddenLocal(); save();
+  render(); renderStats();
+  alert((copied ? "Copied " : "Downloaded ") + items.length + ' "not interested" job(s) and cleared them.');
+}
+window._act = { apply, toggleApplied, askReason, saveReason, cancelReason, unhide, toggleSave };
 
 // -------- filtering + rendering --------
 function filtered(){
@@ -412,8 +456,19 @@ function card(j){
     : `<button class="btn apply" onclick="_act.apply('${j.id}')">Apply ↗</button>`;
   const hideBtn = d.hidden
     ? `<button class="btn" onclick="_act.unhide('${j.id}')">Un-hide</button>`
-    : `<button class="btn hide" onclick="_act.hide('${j.id}')">Not interested</button>`;
+    : `<button class="btn hide" onclick="_act.askReason('${j.id}')">Not interested</button>`;
   const saveBtn = `<button class="btn save ${d.saved?'on':''}" onclick="_act.toggleSave('${j.id}')">${d.saved?'★ Saved':'☆ Save'}</button>`;
+  const actionsHtml = (reasonFor === j.id)
+    ? `<div class="reasonbox">
+         <textarea id="reason-${j.id}" placeholder="Why not interested? (e.g. requires 5+ yrs, wrong city, sales role)">${esc(d.reason||"")}</textarea>
+         <div class="reasonbtns">
+           <button class="btn apply" onclick="_act.saveReason('${j.id}')">Save</button>
+           <button class="btn" onclick="_act.cancelReason()">Cancel</button>
+         </div>
+       </div>`
+    : `${applyBtn}${saveBtn}${hideBtn}`;
+  const reasonNote = (d.hidden && d.reason)
+    ? `<div class="reasonnote">Not interested: ${esc(d.reason)}</div>` : "";
   return `<div class="${cls.join(' ')}">
     <div class="scorebox"><div class="num">${j.score}</div><div class="bar"><i style="width:${j.score}%"></i></div><small>/100</small></div>
     <div class="role">
@@ -425,9 +480,10 @@ function card(j){
         <span>${esc(j.source)}</span>${j.salary?`<span class="dot"></span><span>${esc(j.salary)}</span>`:""}
       </div>
       ${why}
+      ${reasonNote}
       <div class="clusters">${clusters}</div>
     </div>
-    <div class="actions">${applyBtn}${saveBtn}${hideBtn}</div>
+    <div class="actions">${actionsHtml}</div>
   </div>`;
 }
 
