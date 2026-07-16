@@ -227,6 +227,33 @@ shares the same live state.
 For cloud hosts, bake the latest `output/jobs.json` into the deploy (re-deploy to
 refresh listings); the tunnel option avoids this since the file is already local.
 
+### Always-on free deploy (no terminal, laptop can be off)
+
+Host the dashboard 24/7 on a free platform so a helper can use it anytime:
+
+1. **Deploy to Render (free).** In Render: **New → Blueprint**, connect this repo.
+   It reads `render.yaml` + `Dockerfile` and serves the dashboard from the
+   committed `data/jobs.json`. You get a permanent URL like
+   `https://jobsearch-dashboard.onrender.com`. (Free plan sleeps when idle — the
+   first visit after a quiet spell takes ~30–60s to wake, then it's fast.)
+2. **Auto-refresh the listings (optional, no terminal ever).** The included
+   GitHub Action **“Refresh job listings”** re-runs the search on a daily
+   schedule (and on demand) using the API sources and commits `data/jobs.json`.
+   Add repo **Secrets** (`RAPIDAPI_KEY`, `JOOBLE_API_KEY`) for fuller results.
+   To have the live site pick up new data **without redeploying** (so decisions
+   aren't reset), set `JOBSEARCH_JOBS_URL` on Render to the raw URL of
+   `data/jobs.json` (see `render.yaml`).
+
+Refresh manually anytime from the repo's **Actions** tab → *Run workflow*, or
+locally with `python -m jobsearch.cli run` then commit `data/jobs.json`.
+
+**Decision durability:** free tiers use ephemeral disks, so Apply/Save marks can
+reset when the instance restarts. For guaranteed persistence, host where you can
+attach a volume/DB, or use the local-tunnel option (decisions live in your local
+`jobs.db`). JobSpy (LinkedIn/Indeed) is disabled in the cloud/CI — those portals
+block datacenter IPs — so cloud results come from the API sources; run locally
+for LinkedIn/Indeed coverage.
+
 ## Automating it (fully hands-off)
 
 Run it on a schedule; the SQLite DB remembers what you've already seen, so you
