@@ -107,6 +107,12 @@ def create_app() -> FastAPI:
             st.reset_decisions()
         return JSONResponse({"ok": True})
 
+    @app.post("/api/decisions/clear-hidden")
+    def api_clear_hidden() -> JSONResponse:
+        with store() as st:
+            cleared = st.clear_hidden()
+        return JSONResponse({"ok": True, "cleared": cleared})
+
     @app.post("/api/decisions/{job_id}")
     def api_set_decision(job_id: str, patch: dict[str, Any] = Body(default={})) -> JSONResponse:
         with store() as st:

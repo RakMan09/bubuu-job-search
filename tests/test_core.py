@@ -49,6 +49,27 @@ def test_store_upsert_counts_new_then_seen(tmp_path):
     assert (new2, seen2) == (0, 1)
 
 
+def test_decision_reason_persists_and_clear_hidden(tmp_path):
+    from jobsearch.storage import Store
+
+    db = tmp_path / "jobs.db"
+    with Store(db) as store:
+        store.set_decision("j1", {"hidden": True, "reason": "  requires 5+ yrs  "})
+        store.set_decision("j2", {"applied": True, "hidden": True, "reason": "wrong city"})
+        d = store.get_decisions()
+        assert d["j1"]["hidden"] is True
+        assert d["j1"]["reason"] == "requires 5+ yrs"  # trimmed
+
+        cleared = store.clear_hidden()
+        assert cleared == 2
+        d2 = store.get_decisions()
+        # j1 was only hidden -> row removed; j2 keeps applied but loses hidden/reason
+        assert "j1" not in d2
+        assert d2["j2"]["applied"] is True
+        assert d2["j2"]["hidden"] is False
+        assert d2["j2"]["reason"] == ""
+
+
 def test_store_query_filters_by_score(tmp_path):
     db = tmp_path / "jobs.db"
     jobs = [
