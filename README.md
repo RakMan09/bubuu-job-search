@@ -250,7 +250,15 @@ Host the dashboard 24/7 on a free platform so a helper can use it anytime:
    `data/jobs.json` (see `render.yaml`).
 
 Refresh manually anytime from the repo's **Actions** tab → *Run workflow*, or
-locally with `python -m jobsearch.cli run` then commit `data/jobs.json`.
+locally in one step:
+
+```bash
+python -m jobsearch.cli run --publish      # writes data/jobs.json too
+git add data/jobs.json && git commit -m "Refresh listings" && git push
+```
+
+`--publish` copies the run's results into the tracked `data/jobs.json` that the
+hosted site serves, so a `git push` updates the live dashboard.
 
 **Decision durability (important for an always-on site).** Render's free disk is
 ephemeral, so Apply/Save/Not-interested marks would reset when the instance

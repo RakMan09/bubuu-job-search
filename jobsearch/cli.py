@@ -123,6 +123,14 @@ def cmd_run(config: Config, args: argparse.Namespace) -> int:
         report.write_json(ranked, out_dir / "jobs.json")
     if "html" in formats:
         report.write_html(ranked, out_dir / "jobs.html", config.profile)
+
+    # --publish copies the results to the tracked data file the hosted site
+    # serves, so you can just `git add data/jobs.json && git commit && git push`.
+    if getattr(args, "publish", False):
+        publish_path = Path(config.raw.get("publish_path", "data/jobs.json"))
+        publish_path.parent.mkdir(parents=True, exist_ok=True)
+        report.write_json(ranked, publish_path)
+        log.info("Published %d jobs to %s (commit & push to update the site).", len(ranked), publish_path)
     log.info("Reports written to %s/", out_dir)
 
     if not args.no_notify:
@@ -174,6 +182,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_run = sub.add_parser("run", help="Fetch, score, store, and report jobs.")
     p_run.add_argument("--no-notify", action="store_true", help="Skip notifications.")
     p_run.add_argument("--no-verify-links", action="store_true", help="Skip link verification.")
+    p_run.add_argument("--publish", action="store_true", help="Also write data/jobs.json for the hosted site.")
     p_run.add_argument("--top", type=int, default=15, help="How many top matches to print.")
     p_run.set_defaults(func=cmd_run)
 
