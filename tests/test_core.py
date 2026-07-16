@@ -19,12 +19,25 @@ def test_all_expected_sources_are_registered():
 
     expected = {
         "remoteok", "remotive", "arbeitnow", "jobicy", "adzuna", "jsearch",
-        "jooble", "greenhouse", "lever", "ashby", "smartrecruiters",
-        "recruitee", "jobspy",
+        "jooble", "careerjet", "himalayas", "themuse", "greenhouse", "lever",
+        "ashby", "smartrecruiters", "recruitee", "jobspy",
     }
     assert expected.issubset(set(REGISTRY))
     for fn in REGISTRY.values():
         assert callable(fn)
+
+
+def test_source_readiness_reports_missing_keys():
+    from jobsearch.cli import _source_readiness
+
+    assert _source_readiness("remoteok", {})[0] is True          # keyless
+    assert _source_readiness("himalayas", {})[0] is True         # keyless
+    assert _source_readiness("jsearch", {"api_key": ""})[0] is False
+    assert _source_readiness("jsearch", {"api_key": "x"})[0] is True
+    assert _source_readiness("careerjet", {})[0] is False
+    assert _source_readiness("adzuna", {"app_id": "a", "app_key": "b"})[0] is True
+    assert _source_readiness("lever", {"companies": ["lyrahealth"]})[0] is True
+    assert _source_readiness("ashby", {"orgs": []})[0] is False
 
 
 def test_fingerprint_dedupes_across_sources():
