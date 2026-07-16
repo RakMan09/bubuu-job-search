@@ -22,18 +22,36 @@ def http_get(url: str, params: Optional[dict] = None, headers: Optional[dict] = 
     hdrs = {"User-Agent": USER_AGENT, "Accept": "application/json"}
     if headers:
         hdrs.update(headers)
+
+    def _do() -> requests.Response:
+        return requests.get(url, params=params, headers=hdrs, timeout=DEFAULT_TIMEOUT)
+
     try:
-        resp = requests.get(url, params=params, headers=hdrs, timeout=DEFAULT_TIMEOUT)
-        if resp.status_code >= 400:
-            log.warning("GET %s -> HTTP %s", url, resp.status_code)
-            return None
-        return resp
+        resp = _do()
     except requests.exceptions.SSLError as exc:
-        _warn_ssl(url, exc)
-        return None
+        # A TLS certificate failure usually means a corporate VPN/proxy. Enable
+        # the OS trust store (once) and retry — this self-heals VPN machines
+        # without affecting machines that don't need it.
+        from ..nettrust import recover_from_ssl_error
+
+        if recover_from_ssl_error():
+            log.info("Retrying %s via the OS trust store ...", url)
+            try:
+                resp = _do()
+            except Exception as exc2:
+                _warn_ssl(url, exc2)
+                return None
+        else:
+            _warn_ssl(url, exc)
+            return None
     except requests.RequestException as exc:
         log.warning("GET %s failed: %s", url, exc)
         return None
+
+    if resp.status_code >= 400:
+        log.warning("GET %s -> HTTP %s", url, resp.status_code)
+        return None
+    return resp
 
 
 _SSL_HINTED = False
@@ -45,9 +63,10 @@ def _warn_ssl(url: str, exc: Exception) -> None:
     if not _SSL_HINTED:
         _SSL_HINTED = True
         log.warning(
-            "TLS verification failed — this usually means a corporate VPN/proxy. "
-            "Fix: `pip install truststore` then set JOBSEARCH_SYSTEM_CERTS=1 so "
-            "Python trusts your OS certificates. Or disconnect the VPN."
+            "TLS verification still failing after trying the OS trust store. "
+            "Behind a corporate VPN? Ensure `truststore` is installed "
+            "(`pip install truststore`). Otherwise disconnect the VPN, or point "
+            "SSL_CERT_FILE at a bundle containing your company's root CA."
         )
 
 
