@@ -14,7 +14,9 @@ from .base import http_get, parse_date, strip_html
 
 log = logging.getLogger("jobsearch.sources.careerjet")
 
-API = "https://public.api.careerjet.net/search"
+# HTTP only — the API does not serve HTTPS (an https:// request is reset,
+# which shows up as SSL UNEXPECTED_EOF). It also requires a Referer header.
+API = "http://public.api.careerjet.net/search"
 
 
 def fetch(search: SearchConfig, source_config: dict) -> list[Job]:
@@ -26,6 +28,9 @@ def fetch(search: SearchConfig, source_config: dict) -> list[Job]:
     locations = source_config.get("locations") or ["Bangalore", "Delhi", "Noida", "Gurgaon"]
     queries = source_config.get("queries") or _default_queries(search)
     pages = int(source_config.get("pages", 1))
+    locale = source_config.get("locale_code", "en_IN")
+    referer = source_config.get("referer", "https://example.com")
+    headers = {"User-Agent": "Mozilla/5.0", "Referer": referer}
 
     jobs: list[Job] = []
     seen: set[str] = set()
@@ -38,15 +43,25 @@ def fetch(search: SearchConfig, source_config: dict) -> list[Job]:
                         "affid": affid,
                         "keywords": q,
                         "location": where,
+                        "locale_code": locale,
                         "pagesize": 50,
                         "page": page,
-                        "contracttype": "",
                         "user_ip": "11.22.33.44",
-                        "user_agent": "jobsearch-bot",
-                        "url": "https://example.com",
+                        "user_agent": "Mozilla/5.0",
+                        "url": referer,
                     },
+                    headers=headers,
                 )
                 if resp is None:
+                    # First-call failure is an auth/referer problem — the legacy
+                    # API only serves registered affiliates. Stop, don't spam.
+                    if not jobs and where == locations[0] and q == queries[0] and page == 1:
+                        log.warning(
+                            "Careerjet returned an auth error. Its legacy API needs a "
+                            "registered affiliate id and matching referer; set "
+                            "careerjet.referer to your registered site, or disable it."
+                        )
+                        return []
                     break
                 try:
                     payload = resp.json()

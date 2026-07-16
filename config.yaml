@@ -363,13 +363,16 @@ sources:
       - "sexual health counsellor"
       - "relationship counsellor"
 
-  # Careerjet — broad India aggregator. NOTE: their public API endpoint is
-  # currently unreliable (drops TLS connections), so it's disabled by default.
-  # Enable + set CAREERJET_AFFID (https://www.careerjet.com/partners/api/) to try.
+  # Careerjet — broad India aggregator (HTTP-only API). Free affiliate id:
+  # https://www.careerjet.com/partners/api/  →  export CAREERJET_AFFID
   careerjet:
-    enabled: false
+    enabled: true
     affid: "${CAREERJET_AFFID}"
     locations: ["Bangalore", "Delhi", "Noida", "Gurgaon"]
+    locale_code: "en_IN"
+    # The legacy API validates the Referer; set this to the site registered
+    # with your affiliate id if you get auth errors.
+    referer: "https://example.com"
     pages: 1
 
   # Per-company ATS boards, VERIFIED to resolve and to carry India/remote
