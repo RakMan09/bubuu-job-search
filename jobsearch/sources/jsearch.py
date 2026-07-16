@@ -49,6 +49,16 @@ def fetch(search: SearchConfig, source_config: dict) -> list[Job]:
                 headers=headers,
             )
             if resp is None:
+                # A failure on the very first call is almost always an auth /
+                # subscription problem — stop instead of spamming for every query.
+                if not jobs and location == locations[0] and q == queries[0]:
+                    log.warning(
+                        "JSearch request failed. Make sure you've SUBSCRIBED to "
+                        "JSearch on RapidAPI (free 'Basic' plan) — a key alone "
+                        "isn't enough — and that RAPIDAPI_KEY is the key shown on "
+                        "the JSearch endpoints page. Skipping JSearch."
+                    )
+                    return []
                 continue
             try:
                 payload = resp.json()

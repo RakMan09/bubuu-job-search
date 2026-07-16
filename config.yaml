@@ -363,10 +363,11 @@ sources:
       - "sexual health counsellor"
       - "relationship counsellor"
 
-  # Careerjet — broad India aggregator. Free affiliate id (instant):
-  # https://www.careerjet.com/partners/api/  →  export CAREERJET_AFFID
+  # Careerjet — broad India aggregator. NOTE: their public API endpoint is
+  # currently unreliable (drops TLS connections), so it's disabled by default.
+  # Enable + set CAREERJET_AFFID (https://www.careerjet.com/partners/api/) to try.
   careerjet:
-    enabled: true
+    enabled: false
     affid: "${CAREERJET_AFFID}"
     locations: ["Bangalore", "Delhi", "Noida", "Gurgaon"]
     pages: 1
@@ -402,7 +403,8 @@ sources:
   # "recaptcha required" and only wastes time. Use Adzuna for India coverage.
   jobspy:
     enabled: true
-    sites: ["indeed", "linkedin", "google", "glassdoor"]
+    # Glassdoor omitted: its scraper times out (~40s/query) and returns little.
+    sites: ["indeed", "linkedin", "google"]
     locations:            # each city is scraped separately (slower with more)
       - "Bangalore, India"
       - "Delhi, India"
