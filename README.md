@@ -318,23 +318,19 @@ and risk. It is skipped gracefully if the package isn't installed.
 
 ## Troubleshooting
 
-**`CERTIFICATE_VERIFY_FAILED` / SSL errors on every source** — you're behind a
-corporate VPN or proxy that inspects TLS with its own root certificate. Python
-doesn't use the OS/Keychain trust store by default, so it rejects the
-connections. Fix (Python 3.10+) — this is **opt-in**:
+**Corporate VPN / proxy (`CERTIFICATE_VERIFY_FAILED`)** — handled automatically.
+Behind a VPN that inspects TLS, Python's bundled certificates reject the
+connection. The tool detects this and, on the first certificate error,
+switches to your **OS trust store** (via `truststore`) and retries — so it
+self-heals with no configuration. Just make sure `truststore` is installed
+(it's in `requirements.txt`, Python 3.10+). Machines that don't need it are never
+touched, so this won't cause issues on a normal network.
 
-```bash
-pip install truststore
-export JOBSEARCH_SYSTEM_CERTS=1     # then run as usual
-```
-
-Python will then trust the same certificates your OS does. (Only enable it if you
-hit certificate errors — on some Python builds it's unnecessary. Alternatively,
-disconnect the VPN, or point `SSL_CERT_FILE` at a bundle with your company's CA.)
-
-**`maximum recursion depth exceeded` on every source** — you had
-`JOBSEARCH_SYSTEM_CERTS` enabled on a Python build where `truststore` conflicts
-with the SSL stack. Unset it (`unset JOBSEARCH_SYSTEM_CERTS`) and run again.
+Overrides (rarely needed):
+- `JOBSEARCH_SYSTEM_CERTS=1` — force the OS trust store on at startup.
+- `JOBSEARCH_NO_SYSTEM_CERTS=1` — disable the auto-switch entirely (e.g. if a
+  specific Python build hits `maximum recursion depth exceeded` from
+  `truststore`; then instead disconnect the VPN or set `SSL_CERT_FILE`).
 
 ## Development
 
