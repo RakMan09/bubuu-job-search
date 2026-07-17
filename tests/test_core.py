@@ -5,6 +5,30 @@ from jobsearch.models import Job
 from jobsearch.storage import Store
 
 
+def test_merge_published_unions_and_drops(tmp_path):
+    import json as _json
+    from datetime import date, timedelta
+
+    from jobsearch.cli import _merge_published
+
+    today = date.today().isoformat()
+    old = (date.today() - timedelta(days=30)).isoformat()
+    path = tmp_path / "jobs.json"
+    path.write_text(_json.dumps([
+        {"fingerprint": "A", "score": 80, "posted_at": today},   # keep (refreshed)
+        {"fingerprint": "B", "score": 70, "posted_at": old},     # drop: expired
+        {"fingerprint": "C", "score": 60, "posted_at": today},   # drop: rejected
+    ]))
+    new = [
+        {"fingerprint": "D", "score": 50, "posted_at": today},   # add
+        {"fingerprint": "A", "score": 85, "posted_at": today},   # supersede existing A
+    ]
+    merged = _merge_published(new, path, max_age_days=7, suppressed={"C"})
+    by_fp = {r["fingerprint"]: r["score"] for r in merged}
+    assert set(by_fp) == {"A", "D"}
+    assert by_fp["A"] == 85  # new copy wins
+
+
 def test_parse_date_handles_seconds_and_milliseconds():
     from jobsearch.sources.base import parse_date
 

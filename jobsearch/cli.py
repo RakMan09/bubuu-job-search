@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import os
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from . import report
@@ -53,6 +54,42 @@ def _too_old(job: Job, max_age_days: int) -> bool:
     return posted < cutoff
 
 
+def _row_expired(row: dict, max_age_days: int) -> bool:
+    if max_age_days <= 0:
+        return False
+    d = row.get("posted_at") or ""
+    if not d:
+        return False  # unknown date — don't drop
+    try:
+        posted = date.fromisoformat(str(d)[:10])
+    except ValueError:
+        return False
+    return (date.today() - posted).days > max_age_days
+
+
+def _merge_published(new_rows: list[dict], path: Path, max_age_days: int,
+                     suppressed: set[str]) -> list[dict]:
+    """Union new results with the currently-published file so a thin run never
+    wipes richer earlier results. Drops expired and not-interested roles."""
+    try:
+        existing = json.loads(path.read_text())
+    except (OSError, ValueError):
+        existing = []
+    by_fp: dict[str, dict] = {}
+    for r in existing:
+        fp = r.get("fingerprint")
+        if not fp or fp in suppressed or _row_expired(r, max_age_days):
+            continue
+        by_fp[fp] = r
+    for r in new_rows:  # fresh results win over the stored copy
+        fp = r.get("fingerprint")
+        if fp:
+            by_fp[fp] = r
+    merged = list(by_fp.values())
+    merged.sort(key=lambda r: int(r.get("score") or 0), reverse=True)
+    return merged
+
+
 def _dedupe(jobs: list[Job]) -> list[Job]:
     best: dict[str, Job] = {}
     for job in jobs:
@@ -78,6 +115,7 @@ def cmd_run(config: Config, args: argparse.Namespace) -> int:
 
     # Auto-feedback: drop roles previously marked "not interested" (by anyone,
     # on the dashboard) so they never resurface. Reads the shared decision store.
+    suppressed: set[str] = set()
     if config.raw.get("suppress_not_interested", True):
         out_dir_early = Path(config.output.get("dir", "output"))
         db_early = Path(config.output.get("db", out_dir_early / "jobs.db"))
@@ -124,13 +162,18 @@ def cmd_run(config: Config, args: argparse.Namespace) -> int:
     if "html" in formats:
         report.write_html(ranked, out_dir / "jobs.html", config.profile)
 
-    # --publish copies the results to the tracked data file the hosted site
-    # serves, so you can just `git add data/jobs.json && git commit && git push`.
+    # --publish writes the tracked data file the hosted site serves. By default
+    # it MERGES with the existing file (union by fingerprint, dropping expired
+    # and not-interested roles) so a thin run (e.g. the API-only CI refresh)
+    # never wipes richer results from a local JobSpy run. Use --replace to overwrite.
     if getattr(args, "publish", False):
         publish_path = Path(config.raw.get("publish_path", "data/jobs.json"))
         publish_path.parent.mkdir(parents=True, exist_ok=True)
-        report.write_json(ranked, publish_path)
-        log.info("Published %d jobs to %s (commit & push to update the site).", len(ranked), publish_path)
+        rows = [j.to_row() for j in ranked]
+        if not getattr(args, "replace", False):
+            rows = _merge_published(rows, publish_path, config.search.max_age_days, suppressed)
+        publish_path.write_text(json.dumps(rows, indent=2, ensure_ascii=False), encoding="utf-8")
+        log.info("Published %d jobs to %s (commit & push to update the site).", len(rows), publish_path)
     log.info("Reports written to %s/", out_dir)
 
     if not args.no_notify:
@@ -265,7 +308,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_run = sub.add_parser("run", help="Fetch, score, store, and report jobs.")
     p_run.add_argument("--no-notify", action="store_true", help="Skip notifications.")
     p_run.add_argument("--no-verify-links", action="store_true", help="Skip link verification.")
-    p_run.add_argument("--publish", action="store_true", help="Also write data/jobs.json for the hosted site.")
+    p_run.add_argument("--publish", action="store_true", help="Also write data/jobs.json for the hosted site (merges by default).")
+    p_run.add_argument("--replace", action="store_true", help="With --publish, overwrite instead of merging.")
     p_run.add_argument("--top", type=int, default=15, help="How many top matches to print.")
     p_run.set_defaults(func=cmd_run)
 
