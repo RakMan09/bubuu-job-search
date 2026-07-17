@@ -180,6 +180,22 @@ def test_delhi_ncr_cities_are_kept():
         assert keep(job, search), loc
 
 
+def test_regions_only_drops_other_cities():
+    search = _regions_search()
+    search.regions_only = True
+    # Far Indian cities match the broad "India" location but are region "Other".
+    for loc in ["Meerut, Uttar Pradesh, India", "Pune, Maharashtra, India"]:
+        job = Job(source="s", title="Counsellor", company="c", url="u", location=loc)
+        score_job(job, search)
+        assert job.region == "Other"
+        assert not keep(job, search), loc
+    # Target regions and remote still pass.
+    for loc, remote in [("Bengaluru, India", False), ("Delhi, India", False), ("India", True)]:
+        job = Job(source="s", title="Counsellor", company="c", url="u", location=loc, remote=remote)
+        score_job(job, search)
+        assert keep(job, search), loc
+
+
 @pytest.mark.parametrize("text,expected", [
     ("Minimum 3 years of experience required", 3),
     ("3-5 years of experience", 3),

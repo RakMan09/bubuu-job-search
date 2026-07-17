@@ -161,6 +161,9 @@ search:
       - "new delhi"
 
   remote_ok: true
+  # Keep only the regions defined above (+ Remote); drop jobs in other Indian
+  # cities that merely matched the broad "India" location (e.g. Meerut, Pune).
+  regions_only: true
   # Only keep jobs whose TITLE matches one of your target keywords. This drops
   # unrelated roles (VP Engineering, Data Analyst, etc.) that merely mention a
   # keyword like "wellbeing" in the job description. Set false to also allow
