@@ -316,4 +316,8 @@ def keep(job: Job, search: SearchConfig) -> bool:
         return False
     if not job.location_ok:
         return False
+    if search.regions_only and search.regions and job.region == "Other":
+        # Only keep configured regions (+ Remote); drop far-flung cities that
+        # only matched the broad "India" location (e.g. Meerut, Pune).
+        return False
     return job.score >= search.min_score

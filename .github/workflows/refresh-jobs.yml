@@ -26,19 +26,19 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run job search (API sources only)
+      - name: Run job search (API sources only) and publish
         env:
           JOBSEARCH_NO_JOBSPY: "1"
           RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
           JOOBLE_API_KEY: ${{ secrets.JOOBLE_API_KEY }}
           ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
           ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
-        run: python -m jobsearch.cli run --no-verify-links --no-notify
-
-      - name: Publish snapshot
-        run: |
-          mkdir -p data
-          cp output/jobs.json data/jobs.json
+          # Optional: set these secrets so the refresh respects "not interested".
+          TURSO_DATABASE_URL: ${{ secrets.TURSO_DATABASE_URL }}
+          TURSO_AUTH_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}
+        # --publish MERGES into data/jobs.json (union, dropping expired/rejected)
+        # so this API-only refresh never wipes richer results from a local run.
+        run: python -m jobsearch.cli run --no-verify-links --no-notify --publish
 
       - name: Commit if changed
         run: |

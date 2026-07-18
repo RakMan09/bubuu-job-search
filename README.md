@@ -281,8 +281,12 @@ python -m jobsearch.cli run --publish      # writes data/jobs.json too
 git add data/jobs.json && git commit -m "Refresh listings" && git push
 ```
 
-`--publish` copies the run's results into the tracked `data/jobs.json` that the
-hosted site serves, so a `git push` updates the live dashboard.
+`--publish` writes the run's results into the tracked `data/jobs.json` that the
+hosted site serves, so a `git push` updates the live dashboard. It **merges** by
+default — it unions with the existing file and only drops roles that have expired
+(`max_age_days`) or been marked "not interested" — so a thin run (e.g. the
+API-only CI refresh, which can't use JobSpy) never wipes richer results from a
+local run. Pass `--replace` to overwrite instead.
 
 **Decision durability (important for an always-on site).** Render's free disk is
 ephemeral, so Apply/Save/Not-interested marks would reset when the instance

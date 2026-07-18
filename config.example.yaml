@@ -40,6 +40,7 @@ search:
     Delhi: ["delhi", "new delhi"]
 
   remote_ok: true          # keep remote roles even if location doesn't match
+  regions_only: true       # keep only the regions above (+ Remote); drop other cities
 
   # Any of these in the job TITLE drops it (mislabelled sales + technical roles).
   exclude_keywords:
