@@ -37,6 +37,15 @@ python -m jobsearch.cli run       # AI ranks the shortlist; --no-ai to skip
 Default model is `gpt-4o-mini` (cheap); change `ai.model` if your account uses a
 different one. Set `ai.enabled: false` to turn it off entirely.
 
+**Semantic (embeddings) re-ranking** (`semantic:` in config) is a second optional
+OpenAI-powered step that reorders the shortlist by *meaning*-similarity to your
+target profile, so the closest fits float to the top even when the wording
+differs. It's cheaper than the chat step, cached by fingerprint, and blends into
+the score (`semantic.weight`). `--no-semantic` skips it.
+
+**Company blocklist:** add employer-name substrings to `search.exclude_companies`
+to always drop specific companies (staffing mills, edtechs, etc.).
+
 ### Which keys are empty? Run `status`
 
 ```bash
