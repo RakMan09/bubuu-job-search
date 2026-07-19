@@ -35,6 +35,7 @@ class SearchConfig:
     locations: list[str] = field(default_factory=list)
     regions: dict[str, list[str]] = field(default_factory=dict)
     exclude_keywords: list[str] = field(default_factory=list)
+    exclude_companies: list[str] = field(default_factory=list)
     remote_exclude_markers: list[str] = field(default_factory=list)
     remote_ok: bool = True
     require_title_match: bool = True
@@ -83,6 +84,7 @@ def load_config(path: str | os.PathLike[str]) -> Config:
         locations=search_raw.get("locations", []),
         regions=search_raw.get("regions", {}),
         exclude_keywords=search_raw.get("exclude_keywords", []),
+        exclude_companies=search_raw.get("exclude_companies", []),
         remote_exclude_markers=search_raw.get("remote_exclude_markers", []),
         remote_ok=search_raw.get("remote_ok", True),
         require_title_match=search_raw.get("require_title_match", True),

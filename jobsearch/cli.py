@@ -136,6 +136,44 @@ def cmd_run(config: Config, args: argparse.Namespace) -> int:
     ranked.sort(key=lambda j: (j.score, j.posted_at or datetime.min.replace(tzinfo=timezone.utc)), reverse=True)
     log.info("%d postings matched and passed the score threshold.", len(ranked))
 
+    # Optional semantic (embeddings) re-ranking: reorder by closeness to profile.
+    sem_cfg = config.raw.get("semantic", {})
+    if sem_cfg.get("enabled") and sem_cfg.get("api_key") and not args.no_semantic and ranked:
+        from . import semantic
+        from .scoring import match_level as _match_level
+
+        out_dir_sem = Path(config.output.get("dir", "output"))
+        if semantic.semantic_rerank(ranked, config.profile, sem_cfg, out_dir_sem / "semantic_cache.json"):
+            for j in ranked:
+                j.match_level = _match_level(j.score)
+            ranked.sort(key=lambda j: (j.score, j.posted_at or datetime.min.replace(tzinfo=timezone.utc)), reverse=True)
+            log.info("Re-ranked by semantic similarity to your profile.")
+
+    # Optional AI re-ranking: judge the filtered candidates against the profile.
+    ai_cfg = config.raw.get("ai", {})
+    if ai_cfg.get("enabled") and ai_cfg.get("api_key") and not args.no_ai and ranked:
+        from . import ai
+
+        out_dir_ai = Path(config.output.get("dir", "output"))
+        ran = ai.ai_rank(ranked, config.profile, ai_cfg, out_dir_ai / "ai_cache.json")
+        if ran:
+            before = len(ranked)
+            drop_low = ai_cfg.get("drop_low_fit", True)
+            kept = []
+            for j in ranked:
+                if not j.ai_relevant:
+                    continue
+                if drop_low and j.ai_fit.lower() == "low":
+                    continue
+                # Let the AI verdict drive the displayed level + rationale.
+                if j.ai_fit:
+                    j.match_level = j.ai_fit
+                if j.ai_reason:
+                    j.rationale = j.ai_reason
+                kept.append(j)
+            log.info("AI ranking kept %d of %d candidates.", len(kept), before)
+            ranked = kept
+
     verify_enabled = config.raw.get("verify_links", True) and not args.no_verify_links
     if verify_enabled and ranked:
         from . import verify
@@ -225,6 +263,12 @@ def _source_readiness(name: str, scfg: dict) -> tuple[bool, str]:
     if name in ("lever", "smartrecruiters", "recruitee"):
         n = len(scfg.get("companies", []) or [])
         return n > 0, f"{n} company(ies)" if n else "no companies configured"
+    if name == "workable":
+        n = len(scfg.get("accounts", []) or [])
+        return n > 0, f"{n} account(s)" if n else "no accounts configured"
+    if name == "rss":
+        n = len(scfg.get("feeds", []) or [])
+        return n > 0, f"{n} feed(s)" if n else "no feeds configured"
     if name == "ashby":
         n = len(scfg.get("orgs", []) or [])
         return n > 0, f"{n} org(s)" if n else "no orgs configured"
@@ -274,6 +318,15 @@ def cmd_status(config: Config, args: argparse.Namespace) -> int:
         print("  Durable cloud decisions (optional) not set: " + ", ".join(turso))
     else:
         print("  Turso (durable decisions): configured.")
+
+    ai_cfg = config.raw.get("ai", {})
+    if ai_cfg.get("enabled"):
+        if ai_cfg.get("api_key"):
+            print(f"  AI re-ranking: ready (model {ai_cfg.get('model', 'gpt-4o-mini')}).")
+        else:
+            print("  AI re-ranking: enabled but OPENAI_API_KEY is empty.")
+    else:
+        print("  AI re-ranking: disabled.")
     return 0
 
 
@@ -308,6 +361,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_run = sub.add_parser("run", help="Fetch, score, store, and report jobs.")
     p_run.add_argument("--no-notify", action="store_true", help="Skip notifications.")
     p_run.add_argument("--no-verify-links", action="store_true", help="Skip link verification.")
+    p_run.add_argument("--no-ai", action="store_true", help="Skip AI re-ranking even if configured.")
+    p_run.add_argument("--no-semantic", action="store_true", help="Skip semantic re-ranking even if configured.")
     p_run.add_argument("--publish", action="store_true", help="Also write data/jobs.json for the hosted site (merges by default).")
     p_run.add_argument("--replace", action="store_true", help="With --publish, overwrite instead of merging.")
     p_run.add_argument("--top", type=int, default=15, help="How many top matches to print.")

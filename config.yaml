@@ -253,9 +253,33 @@ search:
     - "solutions consultant"
     - "salesforce"
 
+  # Companies to always drop (substring match on the employer name) — e.g.
+  # staffing mills or edtechs you never want. Add as you spot them.
+  exclude_companies: []
+
   # Remote roles locked to these foreign markets are dropped (a big built-in
   # US-state/country list is applied automatically; this just extends it).
   remote_exclude_markers: []
+
+# Optional AI re-ranking of the keyword-filtered candidates (OpenAI). Judges
+# each posting against your profile and drops off-domain / low-fit ones, and
+# writes a tailored "why it fits" line. Cheap (runs only on the shortlist,
+# cached). Needs OPENAI_API_KEY. Set enabled: false to turn off.
+ai:
+  enabled: true
+  api_key: "${OPENAI_API_KEY}"
+  model: "gpt-4o-mini"     # cheap; change if your account uses a different model
+  batch_size: 10
+  drop_low_fit: true       # drop postings the AI rates "Low" fit
+
+# Optional semantic (embeddings) re-ranking: reorders the shortlist by meaning-
+# similarity to your target profile, so the closest fits float to the top even
+# when wording differs. Cheap + cached. Needs OPENAI_API_KEY.
+semantic:
+  enabled: true
+  api_key: "${OPENAI_API_KEY}"
+  model: "text-embedding-3-small"
+  weight: 0.4              # blend: final = 0.4*semantic + 0.6*keyword score
 
 # Verify every application link before including it; clearly-dead links
 # (404/410 or connection failures) are dropped. Set false to skip (faster).
@@ -319,6 +343,15 @@ sources:
       - "EAP"
       - "sexual health"
       - "mental health trainer"
+      - "employee experience"
+      - "employee engagement"
+      - "people success"
+      - "learning and development"
+      - "instructional designer"
+      - "life coach"
+      - "health coach"
+      - "wellbeing coach"
+      - "public health associate"
 
   # JSearch (RapidAPI) — aggregates Google for Jobs (LinkedIn, Indeed,
   # Glassdoor, ZipRecruiter, company boards). The single most comprehensive
@@ -344,6 +377,14 @@ sources:
       - "sexual health counsellor"
       - "relationship counsellor"
       - "SEL facilitator"
+      - "employee experience"
+      - "employee engagement specialist"
+      - "learning and development"
+      - "instructional designer"
+      - "life coach"
+      - "health coach"
+      - "wellbeing coach"
+      - "programme associate mental health"
 
   # Jooble — global aggregator with good India coverage. Instant free key:
   # https://jooble.org/api/about
@@ -403,6 +444,18 @@ sources:
   recruitee:             # subdomain from <company>.recruitee.com
     enabled: true
     companies: []
+  workable:              # slug from apply.workable.com/<account>
+    enabled: true
+    accounts: []
+  # Generic RSS/Atom feeds — plug in ANY job feed (NGO boards, company careers
+  # feeds, or job-alert RSS) without a scraper. Each entry is a URL or
+  # {url, label, company}. ToS-safe: you subscribe to the feed, not scrape.
+  rss:
+    enabled: true
+    feeds: []
+    # e.g.
+    #   - { url: "https://example-ngo.org/jobs.rss", label: "example-ngo" }
+    #   - "https://another-board.com/feed.xml"
 
   # Big-portal coverage. Requires: pip install python-jobspy (ToS caveat in README).
   # Naukri is intentionally omitted: JobSpy's Naukri endpoint returns HTTP 406
@@ -432,6 +485,10 @@ sources:
       - "relationship counsellor"
       - "SEL facilitator"
       - "life skills trainer"
+      # New clusters (kept modest — each adds queries x 4 cities x 3 sites):
+      - "employee experience"
+      - "learning and development"
+      - "wellbeing coach"
 
 notify:
   email:

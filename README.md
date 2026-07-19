@@ -17,8 +17,35 @@ The tool pulls from three tiers of sources:
 |------|---------|-------|-------|
 | **Keyless APIs** | RemoteOK, Remotive, Arbeitnow, Jobicy, Himalayas, The Muse | nothing | Global remote + People/HR/L&D roles; work out of the box |
 | **Free-key aggregators** | **Adzuna** (India), **JSearch** (Google-for-Jobs on RapidAPI), **Jooble**, **Careerjet** (India) | free API keys | Broadest India coverage; JSearch aggregates LinkedIn/Indeed/Glassdoor/ZipRecruiter/company boards |
-| **Company ATS boards** | Greenhouse, Lever, Ashby, SmartRecruiters, Recruitee | company tokens | Target specific employers directly |
+| **Company ATS boards** | Greenhouse, Lever, Ashby, SmartRecruiters, Recruitee, Workable | company tokens | Target specific employers directly |
+| **Generic RSS/Atom feeds** | any NGO board, company feed, or job-alert RSS | feed URLs | ToS-safe way to add sites without an API |
 | **Big-portal aggregator** | LinkedIn, Indeed, Google, Glassdoor via [JobSpy](https://github.com/speedyapply/JobSpy) | `pip install python-jobspy` | High India coverage; see ToS note below |
+
+### AI re-ranking (optional)
+
+After the keyword/rules filter narrows the pool, an optional AI step (OpenAI)
+judges each remaining posting against your profile — dropping off-domain / low-fit
+roles that keywords can't catch (e.g. edtech "academic counselor" sales jobs) and
+writing a tailored "why it fits" line. It's cheap (runs only on the shortlist,
+batched, and cached by fingerprint) and **fail-open** (an API error never drops
+your list). Configure under `ai:` in `config.yaml` and set the key:
+
+```bash
+export OPENAI_API_KEY=sk-...      # never commit this
+python -m jobsearch.cli run       # AI ranks the shortlist; --no-ai to skip
+```
+
+Default model is `gpt-4o-mini` (cheap); change `ai.model` if your account uses a
+different one. Set `ai.enabled: false` to turn it off entirely.
+
+**Semantic (embeddings) re-ranking** (`semantic:` in config) is a second optional
+OpenAI-powered step that reorders the shortlist by *meaning*-similarity to your
+target profile, so the closest fits float to the top even when the wording
+differs. It's cheaper than the chat step, cached by fingerprint, and blends into
+the score (`semantic.weight`). `--no-semantic` skips it.
+
+**Company blocklist:** add employer-name substrings to `search.exclude_companies`
+to always drop specific companies (staffing mills, edtechs, etc.).
 
 ### Which keys are empty? Run `status`
 

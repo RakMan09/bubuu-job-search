@@ -315,6 +315,15 @@ def test_excluded_title_is_dropped_even_if_it_matches():
     assert not keep(job, search)
 
 
+def test_company_blocklist_excludes():
+    search = make_search()
+    search.exclude_companies = ["EdTechMill", "Byju"]
+    job = Job(source="t", title="Counsellor", company="Byju's Learning", url="u", location="Bengaluru")
+    score_job(job, search)
+    assert job.excluded
+    assert not keep(job, search)
+
+
 def test_legit_counsellor_not_excluded():
     search = make_search()
     job = Job(source="t", title="Wellbeing Counsellor", company="School", url="u", location="Bangalore")

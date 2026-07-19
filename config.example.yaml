@@ -61,6 +61,12 @@ search:
   min_score: 45            # 0-100 scale: 45 = quality-first (Medium+ only)
   max_age_days: 7          # only recent postings; older are dropped (0 = no limit)
 
+ai:                        # optional AI re-ranking of the shortlist (OpenAI)
+  enabled: false
+  api_key: "${OPENAI_API_KEY}"
+  model: "gpt-4o-mini"
+  drop_low_fit: true
+
 verify_links: true         # drop clearly-dead links (404/410) before reporting
 suppress_not_interested: true   # never resurface roles marked "not interested"
 
