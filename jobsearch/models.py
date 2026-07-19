@@ -45,6 +45,9 @@ class Job:
     region: str = ""
     experience_years: Optional[int] = None
     link_ok: Optional[bool] = None
+    ai_fit: str = ""
+    ai_reason: str = ""
+    ai_relevant: bool = True
 
     @property
     def fingerprint(self) -> str:

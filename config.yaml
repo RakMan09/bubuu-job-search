@@ -257,6 +257,17 @@ search:
   # US-state/country list is applied automatically; this just extends it).
   remote_exclude_markers: []
 
+# Optional AI re-ranking of the keyword-filtered candidates (OpenAI). Judges
+# each posting against your profile and drops off-domain / low-fit ones, and
+# writes a tailored "why it fits" line. Cheap (runs only on the shortlist,
+# cached). Needs OPENAI_API_KEY. Set enabled: false to turn off.
+ai:
+  enabled: true
+  api_key: "${OPENAI_API_KEY}"
+  model: "gpt-4o-mini"     # cheap; change if your account uses a different model
+  batch_size: 10
+  drop_low_fit: true       # drop postings the AI rates "Low" fit
+
 # Verify every application link before including it; clearly-dead links
 # (404/410 or connection failures) are dropped. Set false to skip (faster).
 verify_links: true

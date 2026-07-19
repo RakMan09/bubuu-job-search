@@ -20,6 +20,23 @@ The tool pulls from three tiers of sources:
 | **Company ATS boards** | Greenhouse, Lever, Ashby, SmartRecruiters, Recruitee | company tokens | Target specific employers directly |
 | **Big-portal aggregator** | LinkedIn, Indeed, Google, Glassdoor via [JobSpy](https://github.com/speedyapply/JobSpy) | `pip install python-jobspy` | High India coverage; see ToS note below |
 
+### AI re-ranking (optional)
+
+After the keyword/rules filter narrows the pool, an optional AI step (OpenAI)
+judges each remaining posting against your profile — dropping off-domain / low-fit
+roles that keywords can't catch (e.g. edtech "academic counselor" sales jobs) and
+writing a tailored "why it fits" line. It's cheap (runs only on the shortlist,
+batched, and cached by fingerprint) and **fail-open** (an API error never drops
+your list). Configure under `ai:` in `config.yaml` and set the key:
+
+```bash
+export OPENAI_API_KEY=sk-...      # never commit this
+python -m jobsearch.cli run       # AI ranks the shortlist; --no-ai to skip
+```
+
+Default model is `gpt-4o-mini` (cheap); change `ai.model` if your account uses a
+different one. Set `ai.enabled: false` to turn it off entirely.
+
 ### Which keys are empty? Run `status`
 
 ```bash
