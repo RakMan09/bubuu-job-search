@@ -224,6 +224,9 @@ def score_job(job: Job, search: SearchConfig) -> Job:
 
     # Hard exclusions from config (e.g. edtech "admission counsellor" sales roles).
     job.excluded = any(_keyword_in(kw, title) for kw in search.exclude_keywords)
+    if not job.excluded and search.exclude_companies:
+        company = job.company.lower()
+        job.excluded = any(c.lower() in company for c in search.exclude_companies if c)
 
     # Technical role detection (SQL / analytics / engineering) from title+desc.
     haystack = f"{title} {desc} {combined_tags}"
