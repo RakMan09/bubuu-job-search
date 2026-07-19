@@ -48,6 +48,7 @@ class Job:
     ai_fit: str = ""
     ai_reason: str = ""
     ai_relevant: bool = True
+    semantic_score: Optional[int] = None
 
     @property
     def fingerprint(self) -> str:

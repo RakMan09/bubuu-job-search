@@ -136,6 +136,19 @@ def cmd_run(config: Config, args: argparse.Namespace) -> int:
     ranked.sort(key=lambda j: (j.score, j.posted_at or datetime.min.replace(tzinfo=timezone.utc)), reverse=True)
     log.info("%d postings matched and passed the score threshold.", len(ranked))
 
+    # Optional semantic (embeddings) re-ranking: reorder by closeness to profile.
+    sem_cfg = config.raw.get("semantic", {})
+    if sem_cfg.get("enabled") and sem_cfg.get("api_key") and not args.no_semantic and ranked:
+        from . import semantic
+        from .scoring import match_level as _match_level
+
+        out_dir_sem = Path(config.output.get("dir", "output"))
+        if semantic.semantic_rerank(ranked, config.profile, sem_cfg, out_dir_sem / "semantic_cache.json"):
+            for j in ranked:
+                j.match_level = _match_level(j.score)
+            ranked.sort(key=lambda j: (j.score, j.posted_at or datetime.min.replace(tzinfo=timezone.utc)), reverse=True)
+            log.info("Re-ranked by semantic similarity to your profile.")
+
     # Optional AI re-ranking: judge the filtered candidates against the profile.
     ai_cfg = config.raw.get("ai", {})
     if ai_cfg.get("enabled") and ai_cfg.get("api_key") and not args.no_ai and ranked:
@@ -343,6 +356,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_run.add_argument("--no-notify", action="store_true", help="Skip notifications.")
     p_run.add_argument("--no-verify-links", action="store_true", help="Skip link verification.")
     p_run.add_argument("--no-ai", action="store_true", help="Skip AI re-ranking even if configured.")
+    p_run.add_argument("--no-semantic", action="store_true", help="Skip semantic re-ranking even if configured.")
     p_run.add_argument("--publish", action="store_true", help="Also write data/jobs.json for the hosted site (merges by default).")
     p_run.add_argument("--replace", action="store_true", help="With --publish, overwrite instead of merging.")
     p_run.add_argument("--top", type=int, default=15, help="How many top matches to print.")

@@ -253,6 +253,10 @@ search:
     - "solutions consultant"
     - "salesforce"
 
+  # Companies to always drop (substring match on the employer name) — e.g.
+  # staffing mills or edtechs you never want. Add as you spot them.
+  exclude_companies: []
+
   # Remote roles locked to these foreign markets are dropped (a big built-in
   # US-state/country list is applied automatically; this just extends it).
   remote_exclude_markers: []
@@ -267,6 +271,15 @@ ai:
   model: "gpt-4o-mini"     # cheap; change if your account uses a different model
   batch_size: 10
   drop_low_fit: true       # drop postings the AI rates "Low" fit
+
+# Optional semantic (embeddings) re-ranking: reorders the shortlist by meaning-
+# similarity to your target profile, so the closest fits float to the top even
+# when wording differs. Cheap + cached. Needs OPENAI_API_KEY.
+semantic:
+  enabled: true
+  api_key: "${OPENAI_API_KEY}"
+  model: "text-embedding-3-small"
+  weight: 0.4              # blend: final = 0.4*semantic + 0.6*keyword score
 
 # Verify every application link before including it; clearly-dead links
 # (404/410 or connection failures) are dropped. Set false to skip (faster).
@@ -330,6 +343,15 @@ sources:
       - "EAP"
       - "sexual health"
       - "mental health trainer"
+      - "employee experience"
+      - "employee engagement"
+      - "people success"
+      - "learning and development"
+      - "instructional designer"
+      - "life coach"
+      - "health coach"
+      - "wellbeing coach"
+      - "public health associate"
 
   # JSearch (RapidAPI) — aggregates Google for Jobs (LinkedIn, Indeed,
   # Glassdoor, ZipRecruiter, company boards). The single most comprehensive
@@ -355,6 +377,14 @@ sources:
       - "sexual health counsellor"
       - "relationship counsellor"
       - "SEL facilitator"
+      - "employee experience"
+      - "employee engagement specialist"
+      - "learning and development"
+      - "instructional designer"
+      - "life coach"
+      - "health coach"
+      - "wellbeing coach"
+      - "programme associate mental health"
 
   # Jooble — global aggregator with good India coverage. Instant free key:
   # https://jooble.org/api/about
@@ -443,6 +473,10 @@ sources:
       - "relationship counsellor"
       - "SEL facilitator"
       - "life skills trainer"
+      # New clusters (kept modest — each adds queries x 4 cities x 3 sites):
+      - "employee experience"
+      - "learning and development"
+      - "wellbeing coach"
 
 notify:
   email:
