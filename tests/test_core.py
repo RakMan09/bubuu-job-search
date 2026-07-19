@@ -44,7 +44,7 @@ def test_all_expected_sources_are_registered():
     expected = {
         "remoteok", "remotive", "arbeitnow", "jobicy", "adzuna", "jsearch",
         "jooble", "careerjet", "himalayas", "themuse", "greenhouse", "lever",
-        "ashby", "smartrecruiters", "recruitee", "jobspy",
+        "ashby", "smartrecruiters", "recruitee", "workable", "rss", "jobspy",
     }
     assert expected.issubset(set(REGISTRY))
     for fn in REGISTRY.values():

@@ -26,8 +26,10 @@ from . import (
     recruitee,
     remoteok,
     remotive,
+    rss,
     smartrecruiters,
     themuse,
+    workable,
 )
 
 FetchFn = Callable[[SearchConfig, dict], list[Job]]
@@ -48,5 +50,7 @@ REGISTRY: dict[str, FetchFn] = {
     "ashby": ashby.fetch,
     "smartrecruiters": smartrecruiters.fetch,
     "recruitee": recruitee.fetch,
+    "workable": workable.fetch,
+    "rss": rss.fetch,
     "jobspy": jobspy_source.fetch,
 }

@@ -17,7 +17,8 @@ The tool pulls from three tiers of sources:
 |------|---------|-------|-------|
 | **Keyless APIs** | RemoteOK, Remotive, Arbeitnow, Jobicy, Himalayas, The Muse | nothing | Global remote + People/HR/L&D roles; work out of the box |
 | **Free-key aggregators** | **Adzuna** (India), **JSearch** (Google-for-Jobs on RapidAPI), **Jooble**, **Careerjet** (India) | free API keys | Broadest India coverage; JSearch aggregates LinkedIn/Indeed/Glassdoor/ZipRecruiter/company boards |
-| **Company ATS boards** | Greenhouse, Lever, Ashby, SmartRecruiters, Recruitee | company tokens | Target specific employers directly |
+| **Company ATS boards** | Greenhouse, Lever, Ashby, SmartRecruiters, Recruitee, Workable | company tokens | Target specific employers directly |
+| **Generic RSS/Atom feeds** | any NGO board, company feed, or job-alert RSS | feed URLs | ToS-safe way to add sites without an API |
 | **Big-portal aggregator** | LinkedIn, Indeed, Google, Glassdoor via [JobSpy](https://github.com/speedyapply/JobSpy) | `pip install python-jobspy` | High India coverage; see ToS note below |
 
 ### AI re-ranking (optional)

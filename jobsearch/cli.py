@@ -263,6 +263,12 @@ def _source_readiness(name: str, scfg: dict) -> tuple[bool, str]:
     if name in ("lever", "smartrecruiters", "recruitee"):
         n = len(scfg.get("companies", []) or [])
         return n > 0, f"{n} company(ies)" if n else "no companies configured"
+    if name == "workable":
+        n = len(scfg.get("accounts", []) or [])
+        return n > 0, f"{n} account(s)" if n else "no accounts configured"
+    if name == "rss":
+        n = len(scfg.get("feeds", []) or [])
+        return n > 0, f"{n} feed(s)" if n else "no feeds configured"
     if name == "ashby":
         n = len(scfg.get("orgs", []) or [])
         return n > 0, f"{n} org(s)" if n else "no orgs configured"

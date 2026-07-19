@@ -444,6 +444,18 @@ sources:
   recruitee:             # subdomain from <company>.recruitee.com
     enabled: true
     companies: []
+  workable:              # slug from apply.workable.com/<account>
+    enabled: true
+    accounts: []
+  # Generic RSS/Atom feeds — plug in ANY job feed (NGO boards, company careers
+  # feeds, or job-alert RSS) without a scraper. Each entry is a URL or
+  # {url, label, company}. ToS-safe: you subscribe to the feed, not scrape.
+  rss:
+    enabled: true
+    feeds: []
+    # e.g.
+    #   - { url: "https://example-ngo.org/jobs.rss", label: "example-ngo" }
+    #   - "https://another-board.com/feed.xml"
 
   # Big-portal coverage. Requires: pip install python-jobspy (ToS caveat in README).
   # Naukri is intentionally omitted: JobSpy's Naukri endpoint returns HTTP 406
