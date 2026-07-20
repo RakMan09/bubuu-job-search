@@ -71,10 +71,13 @@ FOREIGN_REMOTE = {
 }
 
 
-def _tokenize(text: str) -> str:
+def _tokenize(text) -> str:
     # Treat "&" as "and" so "L&D" -> "l and d" and "Learning & Development"
     # matches "learning and development". Collapse whitespace for stable matching.
-    t = text.lower().replace("&", " and ")
+    # None-safe: sources occasionally hand us None/non-str fields.
+    if not text:
+        return ""
+    t = str(text).lower().replace("&", " and ")
     t = re.sub(r"[^a-z0-9 ]+", " ", t)
     return re.sub(r"\s+", " ", t).strip()
 
@@ -172,7 +175,7 @@ def score_job(job: Job, search: SearchConfig) -> Job:
     """Score a job in-place, producing a normalized 0-100 relevance score."""
     title = _tokenize(job.title)
     desc = _tokenize(job.description)
-    combined_tags = _tokenize(" ".join(job.tags))
+    combined_tags = _tokenize(" ".join(str(t) for t in (job.tags or []) if t))
 
     title_hits = 0
     partial_hits = 0
@@ -225,7 +228,7 @@ def score_job(job: Job, search: SearchConfig) -> Job:
     # Hard exclusions from config (e.g. edtech "admission counsellor" sales roles).
     job.excluded = any(_keyword_in(kw, title) for kw in search.exclude_keywords)
     if not job.excluded and search.exclude_companies:
-        company = job.company.lower()
+        company = (job.company or "").lower()
         job.excluded = any(c.lower() in company for c in search.exclude_companies if c)
 
     # Technical role detection (SQL / analytics / engineering) from title+desc.

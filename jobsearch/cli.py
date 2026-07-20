@@ -75,8 +75,12 @@ def _merge_published(new_rows: list[dict], path: Path, max_age_days: int,
         existing = json.loads(path.read_text())
     except (OSError, ValueError):
         existing = []
+    if not isinstance(existing, list):
+        existing = []
     by_fp: dict[str, dict] = {}
     for r in existing:
+        if not isinstance(r, dict):
+            continue
         fp = r.get("fingerprint")
         if not fp or fp in suppressed or _row_expired(r, max_age_days):
             continue
@@ -105,11 +109,14 @@ def cmd_run(config: Config, args: argparse.Namespace) -> int:
 
     scored: list[Job] = []
     for job in raw:
-        if _too_old(job, config.search.max_age_days):
-            continue
-        score_job(job, config.search)
-        if keep(job, config.search):
-            scored.append(job)
+        try:
+            if _too_old(job, config.search.max_age_days):
+                continue
+            score_job(job, config.search)
+            if keep(job, config.search):
+                scored.append(job)
+        except Exception as exc:  # a single malformed posting must not stop the run
+            log.warning("Skipping a posting due to scoring error: %s", exc)
 
     ranked = _dedupe(scored)
 

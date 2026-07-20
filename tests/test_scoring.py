@@ -315,6 +315,16 @@ def test_excluded_title_is_dropped_even_if_it_matches():
     assert not keep(job, search)
 
 
+def test_scoring_handles_none_and_bad_fields():
+    search = make_search()
+    # Sources occasionally hand us None/odd fields — must not crash.
+    job = Job(source="s", title=None, company=None, url="u", location=None,
+              description=None, tags=[None, "x"])
+    score_job(job, search)  # should not raise
+    assert job.score >= 0
+    assert keep(job, search) is False  # nothing matched
+
+
 def test_company_blocklist_excludes():
     search = make_search()
     search.exclude_companies = ["EdTechMill", "Byju"]
