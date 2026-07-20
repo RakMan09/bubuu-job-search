@@ -74,6 +74,20 @@ def test_healthz(tmp_path, monkeypatch):
     assert r.json()["decision_store_ok"] is True
 
 
+def test_index_survives_malformed_jobs_file(tmp_path, monkeypatch):
+    # A corrupt/oddly-shaped jobs file must not break the page.
+    jobs_path = tmp_path / "jobs.json"
+    jobs_path.write_text('{"not": "a list"}')   # wrong shape
+    monkeypatch.setenv("JOBSEARCH_CONFIG", str(tmp_path / "none.yaml"))
+    monkeypatch.setenv("JOBSEARCH_JOBS", str(jobs_path))
+    monkeypatch.setenv("JOBSEARCH_DB", str(tmp_path / "jobs.db"))
+    from jobsearch.server import create_app
+
+    client = TestClient(create_app())
+    assert client.get("/").status_code == 200
+    assert client.get("/api/jobs").json() == []
+
+
 def test_site_stays_up_when_decision_store_fails(tmp_path, monkeypatch):
     # Simulate a Turso outage: the store raises. The page and jobs API must
     # still work; decisions just come back empty and POSTs return 503.

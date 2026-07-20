@@ -7,15 +7,23 @@ name: Refresh job listings
 
 on:
   schedule:
-    - cron: "0 */6 * * *"  # every 6 hours (00:00, 06:00, 12:00, 18:00 UTC)
+    # Twice daily: 12:00 IST and 18:00 IST (IST = UTC+5:30 -> 06:30 & 12:30 UTC).
+    # GitHub schedules are best-effort and may run a few minutes late.
+    - cron: "30 6,12 * * *"
   workflow_dispatch: {}    # manual "Run workflow" button
 
 permissions:
   contents: write
 
+# Never let two refreshes run at once (avoids push races / conflicts).
+concurrency:
+  group: refresh-jobs
+  cancel-in-progress: false
+
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 20        # don't hang forever if a source stalls
     steps:
       - uses: actions/checkout@v4
 
@@ -42,10 +50,18 @@ jobs:
         # so this API-only refresh never wipes richer results from a local run.
         run: python -m jobsearch.cli run --no-verify-links --no-notify --publish
 
+      - name: Validate output before committing
+        # Guard: only proceed if data/jobs.json is valid JSON with >= 1 job, so a
+        # broken/empty run can never overwrite the live listings.
+        run: |
+          python -c "import json,sys; d=json.load(open('data/jobs.json')); assert isinstance(d,list) and len(d)>=1, 'no jobs'; print(f'{len(d)} jobs OK')"
+
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          # Pull latest first so a concurrent local push doesn't cause a reject.
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
           git add data/jobs.json
           git diff --staged --quiet || git commit -m "chore: refresh job listings [skip ci]"
-          git push
+          git push origin "HEAD:${GITHUB_REF_NAME}" || (git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}")

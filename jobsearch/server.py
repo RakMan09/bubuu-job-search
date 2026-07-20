@@ -73,7 +73,17 @@ def _load_jobs(jobs_path: Path) -> list[dict]:
             rows = json.loads(jobs_path.read_text())
         except (ValueError, OSError):
             rows = []
-    return [report.payload_from_row(r) for r in rows]
+    if not isinstance(rows, list):
+        rows = []
+    payloads = []
+    for r in rows:
+        if not isinstance(r, dict):
+            continue
+        try:
+            payloads.append(report.payload_from_row(r))
+        except Exception:  # never let one bad row break the page
+            continue
+    return payloads
 
 
 def create_app() -> FastAPI:
