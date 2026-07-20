@@ -60,26 +60,6 @@
     "tags": ""
   },
   {
-    "fingerprint": "0dc20c943170e00af045ac54ea04860e47f50c76",
-    "source": "adzuna",
-    "title": "Affiliate EAP Counsellor (Network Partnership)",
-    "company": "Lyra Health",
-    "location": "Bangalore, Karnataka",
-    "url": "https://www.adzuna.in/details/5797279492?utm_medium=api&utm_source=0f2b6a62",
-    "salary": "",
-    "remote": null,
-    "posted_at": "2026-07-12",
-    "score": 89,
-    "match_level": "High",
-    "region": "Bangalore",
-    "min_experience": null,
-    "rationale": "Clinical / counselling role in Bangalore — aligns with a counselling-psychology background · posted 6d ago.",
-    "link_ok": true,
-    "matched_clusters": "clinical, corporate_wellness",
-    "matched_keywords": "counsellor, EAP counsellor",
-    "tags": ""
-  },
-  {
     "fingerprint": "2d91db050567fdbb1055286408926a4654d32e04",
     "source": "adzuna",
     "title": "Learning and Development Manager",
@@ -134,7 +114,7 @@
     "region": "Bangalore",
     "min_experience": null,
     "rationale": "Training & facilitation / L&D role in Bangalore — aligns with a counselling-psychology background · posted today.",
-    "link_ok": true,
+    "link_ok": null,
     "matched_clusters": "training_sel",
     "matched_keywords": "learning and development, learning & development",
     "tags": ""
@@ -154,7 +134,7 @@
     "region": "Bangalore",
     "min_experience": null,
     "rationale": "Training & facilitation / L&D role in Bangalore — aligns with a counselling-psychology background · posted today.",
-    "link_ok": true,
+    "link_ok": null,
     "matched_clusters": "training_sel",
     "matched_keywords": "learning and development, learning & development",
     "tags": ""
@@ -174,7 +154,7 @@
     "region": "Bangalore",
     "min_experience": null,
     "rationale": "Training & facilitation / L&D role in Bangalore — aligns with a counselling-psychology background · posted today.",
-    "link_ok": true,
+    "link_ok": null,
     "matched_clusters": "training_sel",
     "matched_keywords": "learning and development, learning & development",
     "tags": ""
@@ -194,7 +174,7 @@
     "region": "Bangalore",
     "min_experience": null,
     "rationale": "Training & facilitation / L&D role in Bangalore — aligns with a counselling-psychology background · posted 1d ago.",
-    "link_ok": true,
+    "link_ok": null,
     "matched_clusters": "training_sel",
     "matched_keywords": "learning and development, learning & development",
     "tags": ""
@@ -254,7 +234,7 @@
     "region": "Bangalore",
     "min_experience": null,
     "rationale": "Training & facilitation / L&D role in Bangalore — aligns with a counselling-psychology background · posted 3d ago.",
-    "link_ok": true,
+    "link_ok": null,
     "matched_clusters": "training_sel",
     "matched_keywords": "learning and development, learning & development",
     "tags": ""
@@ -374,7 +354,7 @@
     "region": "Bangalore",
     "min_experience": null,
     "rationale": "Training & facilitation / L&D role in Bangalore — aligns with a counselling-psychology background · posted 4d ago.",
-    "link_ok": true,
+    "link_ok": null,
     "matched_clusters": "training_sel",
     "matched_keywords": "learning and development, learning & development",
     "tags": ""
@@ -414,7 +394,7 @@
     "region": "Bangalore",
     "min_experience": null,
     "rationale": "Training & facilitation / L&D role in Bangalore — aligns with a counselling-psychology background · posted 5d ago.",
-    "link_ok": true,
+    "link_ok": null,
     "matched_clusters": "training_sel",
     "matched_keywords": "learning and development, learning & development",
     "tags": ""
@@ -434,7 +414,7 @@
     "region": "Bangalore",
     "min_experience": null,
     "rationale": "Training & facilitation / L&D role in Bangalore — aligns with a counselling-psychology background · posted 6d ago.",
-    "link_ok": true,
+    "link_ok": null,
     "matched_clusters": "training_sel",
     "matched_keywords": "learning and development, learning & development",
     "tags": ""
@@ -454,7 +434,7 @@
     "region": "Bangalore",
     "min_experience": null,
     "rationale": "Training & facilitation / L&D role in Bangalore — aligns with a counselling-psychology background · posted 3d ago.",
-    "link_ok": true,
+    "link_ok": null,
     "matched_clusters": "training_sel",
     "matched_keywords": "instructional designer",
     "tags": ""
@@ -654,7 +634,7 @@
     "region": "Delhi",
     "min_experience": null,
     "rationale": "Clinical / counselling role in Delhi — aligns with a counselling-psychology background · posted today.",
-    "link_ok": true,
+    "link_ok": null,
     "matched_clusters": "clinical",
     "matched_keywords": "clinical associate",
     "tags": ""
@@ -754,7 +734,7 @@
     "region": "Bangalore",
     "min_experience": null,
     "rationale": "Corporate wellness / employee wellbeing role in Koramangala — aligns with a counselling-psychology background · posted today.",
-    "link_ok": true,
+    "link_ok": null,
     "matched_clusters": "corporate_wellness",
     "matched_keywords": "people success",
     "tags": ""
@@ -774,7 +754,7 @@
     "region": "Bangalore",
     "min_experience": null,
     "rationale": "Training & facilitation / L&D role in Bangalore — aligns with a counselling-psychology background · posted today.",
-    "link_ok": true,
+    "link_ok": null,
     "matched_clusters": "training_sel",
     "matched_keywords": "learning experience designer",
     "tags": ""
@@ -785,7 +765,7 @@
     "title": "Instructional Designer",
     "company": "Knowledge Networks",
     "location": "Delhi, India",
-    "url": "https://www.adzuna.in/land/ad/5804795121?se=nKtn2syD8RGFMa6bWHzthQ&utm_medium=api&utm_source=0f2b6a62&v=7EA98BE87C4B25FFAA4778726A79F9353B91516F",
+    "url": "https://www.adzuna.in/land/ad/5804795121?se=7KDH09iD8RGF5LNal_k3gA&utm_medium=api&utm_source=0f2b6a62&v=7EA98BE87C4B25FFAA4778726A79F9353B91516F",
     "salary": "",
     "remote": null,
     "posted_at": "2026-07-17",
@@ -994,29 +974,9 @@
     "region": "Bangalore",
     "min_experience": null,
     "rationale": "Programme / policy / research role (social sector) in Bangalore — aligns with a counselling-psychology background · posted 6d ago.",
-    "link_ok": true,
+    "link_ok": null,
     "matched_clusters": "programs_policy",
     "matched_keywords": "program officer",
-    "tags": ""
-  },
-  {
-    "fingerprint": "3033be730fa5de1636c8700288c4a550918458c1",
-    "source": "adzuna",
-    "title": "Couple Therapist",
-    "company": "The Marriage Fit",
-    "location": "Bangalore, Karnataka",
-    "url": "https://www.adzuna.in/land/ad/5797599294?se=rABv_zGD8RGF5LNal_k3gA&utm_medium=api&utm_source=0f2b6a62&v=89BA7CD17D64B9D11CA209546F9CF3DFA8927ACF",
-    "salary": "",
-    "remote": null,
-    "posted_at": "2026-07-12",
-    "score": 57,
-    "match_level": "Medium",
-    "region": "Bangalore",
-    "min_experience": null,
-    "rationale": "Clinical / counselling role in Bangalore — aligns with a counselling-psychology background · posted 6d ago.",
-    "link_ok": null,
-    "matched_clusters": "clinical",
-    "matched_keywords": "therapist",
     "tags": ""
   },
   {
@@ -1034,7 +994,7 @@
     "region": "Bangalore",
     "min_experience": null,
     "rationale": "Corporate wellness / employee wellbeing role in Bangalore — aligns with a counselling-psychology background · posted 4d ago.",
-    "link_ok": true,
+    "link_ok": null,
     "matched_clusters": "corporate_wellness",
     "matched_keywords": "employee engagement",
     "tags": ""
@@ -1094,7 +1054,7 @@
     "region": "Bangalore",
     "min_experience": null,
     "rationale": "Corporate wellness / employee wellbeing role in Madivala — aligns with a counselling-psychology background · posted 5d ago.",
-    "link_ok": true,
+    "link_ok": null,
     "matched_clusters": "corporate_wellness",
     "matched_keywords": "employee engagement",
     "tags": ""
@@ -1114,7 +1074,7 @@
     "region": "Bangalore",
     "min_experience": null,
     "rationale": "Training & facilitation / L&D role in Bangalore — aligns with a counselling-psychology background · posted 6d ago.",
-    "link_ok": true,
+    "link_ok": null,
     "matched_clusters": "training_sel",
     "matched_keywords": "L&D executive",
     "tags": ""
@@ -1214,7 +1174,7 @@
     "region": "Delhi NCR",
     "min_experience": null,
     "rationale": "Programme / policy / research role (social sector) in Noida — aligns with a counselling-psychology background · posted 3d ago.",
-    "link_ok": true,
+    "link_ok": null,
     "matched_clusters": "programs_policy",
     "matched_keywords": "",
     "tags": ""
