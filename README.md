@@ -309,7 +309,11 @@ git add data/jobs.json && git commit -m "Refresh listings" && git push
 ```
 
 `--publish` writes the run's results into the tracked `data/jobs.json` that the
-hosted site serves, so a `git push` updates the live dashboard. It **merges** by
+hosted site serves, so a `git push` updates the live dashboard.
+
+**One-command refresh:** `./scripts/refresh.sh` pulls latest, runs with
+`--publish`, and commits/pushes — always pulling first so you never hit a
+`data/jobs.json` push conflict with the scheduled Action. It **merges** by
 default — it unions with the existing file and only drops roles that have expired
 (`max_age_days`) or been marked "not interested" — so a thin run (e.g. the
 API-only CI refresh, which can't use JobSpy) never wipes richer results from a
