@@ -177,6 +177,33 @@ def test_env_default_syntax(tmp_path, monkeypatch):
     assert load_config(cfg_file).source_config("adzuna")["app_id"] == "override"
 
 
+def test_jooble_bails_out_after_first_auth_failure(monkeypatch):
+    import requests
+
+    import jobsearch.sources.jooble as jooble
+    from jobsearch.config import SearchConfig
+
+    calls = []
+
+    class _Resp:
+        status_code = 403
+
+    def fake_post(url, json=None, headers=None, timeout=None):
+        calls.append(url)
+        return _Resp()
+
+    monkeypatch.setattr(requests, "post", fake_post)
+
+    search = SearchConfig(keyword_clusters={"c": ["counsellor"]}, locations=["India"])
+    jobs = jooble.fetch(search, {
+        "api_key": "bad-key",
+        "locations": ["Bangalore, India", "Delhi, India"],
+        "queries": ["counsellor", "psychologist"],
+    })
+    assert jobs == []
+    assert len(calls) == 1  # stopped instead of repeating the failure for every combo
+
+
 def test_load_config_expands_env(tmp_path, monkeypatch):
     monkeypatch.setenv("MY_KEY", "secret123")
     cfg_file = tmp_path / "c.yaml"

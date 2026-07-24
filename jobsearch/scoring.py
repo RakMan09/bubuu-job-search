@@ -71,6 +71,18 @@ FOREIGN_REMOTE = {
 }
 
 
+# Tokens that mean "country only" — a location string that reduces to just
+# these (e.g. "India") carries no city/state info, unlike a known other city
+# ("Meerut, Uttar Pradesh, India"). Common for affiliate/network-style roles
+# (e.g. Lyra Health's "Affiliate EAP Counsellor") that aren't location-locked.
+_COUNTRY_ONLY_TOKENS = {"india", "in"}
+
+
+def _is_country_only_location(loc: str) -> bool:
+    tokens = set(loc.split())
+    return bool(tokens) and tokens <= _COUNTRY_ONLY_TOKENS
+
+
 def _tokenize(text) -> str:
     # Treat "&" as "and" so "L&D" -> "l and d" and "Learning & Development"
     # matches "learning and development". Collapse whitespace for stable matching.
@@ -139,6 +151,10 @@ def region_of(job: Job, search: SearchConfig) -> str:
             return region
     if job.remote or "remote" in loc or "anywhere" in loc:
         return "Remote"
+    if location_kind(job, search) == "wanted" and _is_country_only_location(loc):
+        # No city/state given at all — could well be a target city; don't lump
+        # it in with known-other-city postings that "regions_only" filters out.
+        return "India (unspecified)"
     return "Other"
 
 

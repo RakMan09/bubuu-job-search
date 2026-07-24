@@ -213,6 +213,18 @@ search:
     - "visa counselor"
     - "it counsellor"
     - "it counselor"
+    - "investment counsellor"
+    - "investment counselor"
+    - "wealth counsellor"
+    - "wealth counselor"
+    - "credit counsellor"
+    - "credit counselor"
+    - "insurance counsellor"
+    - "insurance counselor"
+    - "banking counsellor"
+    - "banking counselor"
+    - "collections counsellor"
+    - "collections counselor"
     - "lactation"
     - "occupational therapist"
     - "speech therapist"
@@ -426,8 +438,11 @@ sources:
   # already covered by the jobspy + adzuna sources below.
   greenhouse:
     enabled: true
-    boards:
-      - "wellthy"        # Wellthy Therapeutics — has APAC/India roles
+    boards: []
+      # NOTE: the Greenhouse slug "wellthy" resolves to Wellthy (US eldercare
+      # concierge), NOT Wellthy Therapeutics (APAC/India) — confirmed via
+      # scripts/probe_ats.py, it only carries US-based roles. Removed until a
+      # correct India-relevant board is verified.
       # Optional (mostly US-remote, licence-gated; enable if you want them):
       # - "modernhealth"
       # - "talkspace"

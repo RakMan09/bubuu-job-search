@@ -196,6 +196,18 @@ def test_regions_only_drops_other_cities():
         assert keep(job, search), loc
 
 
+def test_bare_country_location_kept_when_regions_only():
+    # A posting listing only "India" (no city/state at all — common for
+    # affiliate/network-style roles) shouldn't be lumped in with known-other-
+    # city postings; it might well be in a target city.
+    search = _regions_search()
+    search.regions_only = True
+    job = Job(source="s", title="Counsellor", company="c", url="u", location="India", remote=False)
+    score_job(job, search)
+    assert job.region == "India (unspecified)"
+    assert keep(job, search)
+
+
 @pytest.mark.parametrize("text,expected", [
     ("Minimum 3 years of experience required", 3),
     ("3-5 years of experience", 3),

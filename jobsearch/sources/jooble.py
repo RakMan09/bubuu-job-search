@@ -41,6 +41,17 @@ def fetch(search: SearchConfig, source_config: dict) -> list[Job]:
                 )
                 if resp.status_code >= 400:
                     base_log.warning("Jooble POST -> HTTP %s", resp.status_code)
+                    # A failure on the very first call is almost always an
+                    # invalid/expired key — stop instead of repeating it for
+                    # every remaining location x query combination.
+                    if not jobs and location == locations[0] and q == queries[0]:
+                        log.warning(
+                            "Jooble request failed (HTTP %s) on the first call — "
+                            "JOOBLE_API_KEY is likely invalid or expired. Get a "
+                            "fresh one at https://jooble.org/api/about. Skipping Jooble.",
+                            resp.status_code,
+                        )
+                        return []
                     continue
                 payload = resp.json()
             except (requests.RequestException, ValueError) as exc:
