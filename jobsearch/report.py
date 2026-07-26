@@ -179,7 +179,8 @@ _TEMPLATE = r"""<!doctype html>
     border-radius:8px; padding:.45rem .6rem; font-size:.85rem; }
   .toolbar input[type=search] { min-width:220px; flex:1; }
   .toolbar label.inline { font-size:.82rem; color:var(--muted); display:flex; align-items:center; gap:.3rem; }
-  .chips { display:flex; flex-wrap:wrap; gap:.35rem; padding:.6rem 1.2rem 0; }
+  .chips { display:flex; flex-wrap:wrap; gap:.35rem; align-items:center; padding:.6rem 1.2rem 0; }
+  .chip-label { font-size:.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:.03em; margin-right:.15rem; }
   .filter-chip { cursor:pointer; user-select:none; border:1px solid var(--line);
     background:var(--panel); color:var(--muted); border-radius:99px;
     padding:.25rem .7rem; font-size:.78rem; }
@@ -238,7 +239,6 @@ _TEMPLATE = r"""<!doctype html>
 
   <div class="toolbar">
     <input type="search" id="q" placeholder="Search title or company…">
-    <select id="region"><option value="">All regions</option></select>
     <select id="source"><option value="">All sources</option></select>
     <select id="level">
       <option value="">All matches</option>
@@ -265,7 +265,8 @@ _TEMPLATE = r"""<!doctype html>
     <button class="btn" id="resetBtn">Reset</button>
   </div>
 
-  <div class="chips" id="clusterChips"></div>
+  <div class="chips" id="regionChips"><span class="chip-label">Region</span></div>
+  <div class="chips" id="clusterChips"><span class="chip-label">Cluster</span></div>
   <div class="list" id="list"></div>
   <div class="foot" id="foot"></div>
 
@@ -279,6 +280,7 @@ const WEEK_MS = 7 * 24 * 3600 * 1000;
 
 let decisions = load();
 let activeClusters = new Set();
+let activeRegions = new Set();
 let reasonFor = null;   // id of the card currently entering a "not interested" reason
 
 function load(){
@@ -317,7 +319,7 @@ function esc(s){ return (s||"").replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;'
 
 // -------- controls --------
 const el = id => document.getElementById(id);
-["q","region","source","level","sort","minScore","freshOnly","showApplied","showHidden","savedOnly"].forEach(id => {
+["q","source","level","sort","minScore","freshOnly","showApplied","showHidden","savedOnly"].forEach(id => {
   el(id).addEventListener("input", () => { if(id==="minScore") el("minScoreVal").textContent = el("minScore").value; render(); });
 });
 el("resetBtn").addEventListener("click", () => {
@@ -339,12 +341,19 @@ el("importFile").addEventListener("change", e => {
   r.readAsText(f);
 });
 
-// source dropdown + cluster chips
+// source dropdown + region/cluster chips (multi-select: click to toggle)
 (function initFacets(){
   const sources = [...new Set(JOBS.map(j => j.source))].sort();
   sources.forEach(s => { const o=document.createElement("option"); o.value=s; o.textContent=s; el("source").appendChild(o); });
+
   const regions = [...new Set(JOBS.map(j => j.region).filter(Boolean))].sort();
-  regions.forEach(r => { const o=document.createElement("option"); o.value=r; o.textContent=r; el("region").appendChild(o); });
+  const rbox = el("regionChips");
+  regions.forEach(r => {
+    const chip=document.createElement("span"); chip.className="filter-chip"; chip.textContent=r;
+    chip.onclick = () => { chip.classList.toggle("active"); if(activeRegions.has(r)) activeRegions.delete(r); else activeRegions.add(r); render(); };
+    rbox.appendChild(chip);
+  });
+
   const clusters = [...new Set(JOBS.flatMap(j => j.clusters))].sort();
   const box = el("clusterChips");
   clusters.forEach(c => {
@@ -401,7 +410,6 @@ window._act = { apply, toggleApplied, askReason, saveReason, cancelReason, unhid
 // -------- filtering + rendering --------
 function filtered(){
   const q = el("q").value.trim().toLowerCase();
-  const region = el("region").value;
   const src = el("source").value;
   const level = el("level").value;
   const minScore = +el("minScore").value;
@@ -418,7 +426,7 @@ function filtered(){
     if(j.score < minScore) return false;
     if(level === "High" && j.level !== "High") return false;
     if(level === "HighMed" && !(j.level === "High" || j.level === "Medium")) return false;
-    if(region && j.region !== region) return false;
+    if(activeRegions.size && !activeRegions.has(j.region)) return false;
     if(src && j.source !== src) return false;
     if(freshOnly && !isFresh(j)) return false;
     if(activeClusters.size && !j.clusters.some(c => activeClusters.has(c))) return false;
