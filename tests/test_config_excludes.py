@@ -19,6 +19,17 @@ NOISE = [
     "Admissions Counsellor",
     "Study Abroad Counsellor",
     "Assistant Vice President, Investment Counsellor",
+    # Tried reopening these broadly on request; live data showed they're
+    # overwhelmingly edtech course-sales telecalling, so reverted to excluded.
+    "Educational Counsellor (Work from Home)",
+    "Educational Counselor",
+    "Academic Counsellor",
+    "Career Counsellor",
+    "Student Counsellor",
+    "College Counsellor",
+    "Enrollment Counsellor",
+    "Course Counselor",
+    "Program Counsellor",
 ]
 KEEP = [
     "Affiliate EAP Counsellor",
@@ -41,11 +52,9 @@ KEEP = [
     "Mental Health Advisor",
     "Sex Therapist",
     # Legitimate student-mentorship counselling (NOT edtech-sales/admissions,
-    # which stays in NOISE above) reopened on request.
-    "Educational Counsellor (Work from Home)",
-    "Educational Counselor",
+    # which stays in NOISE above) reopened on request — narrowed to just this
+    # literal title after "academic/career/student counsellor" proved noisy.
     "Junior Counsellor",
-    "Career Counsellor",
     # Broad/low-priority student-support net, added on request.
     "Student Success Specialist",
     "Student Care Executive",
