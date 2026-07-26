@@ -136,6 +136,36 @@ search:
       - "emotional wellness executive"
       - "video call companion"
 
+    # Legitimate student-mentorship/profile-building counselling (NOT edtech-
+    # sales/admissions telecalling, which stays excluded — see exclude_keywords).
+    education_counselling:
+      - "junior counsellor"
+      - "junior counselor"
+      - "career counsellor"
+      - "career counselor"
+      - "academic counsellor"
+      - "academic counselor"
+      - "student counsellor"
+      - "student counselor"
+      - "education counsellor"
+      - "education counselor"
+      - "college counsellor"
+      - "college counselor"
+      - "career coach"
+
+    # Broad/low-priority net: generic student-facing or customer-support
+    # roles without an explicit psychology angle. Filter these out via the
+    # dashboard's cluster chips if they add too much noise.
+    student_success_support:
+      - "student success"
+      - "student support specialist"
+      - "student care executive"
+      - "student relations executive"
+      - "learner support specialist"
+      - "post-admission support"
+      - "customer success associate"
+      - "customer support executive"
+
   locations:
     - "Bangalore"
     - "Bengaluru"
@@ -192,20 +222,15 @@ search:
 
   # Titles that are almost always edtech-sales / admissions / banking roles
   # mislabelled with "counsellor". Any of these in the TITLE drops the job.
+  # NOTE: "academic/career/education/student counsellor" were removed from
+  # this list — legitimate student-mentorship/profile-building roles (e.g.
+  # "Junior Counsellor" at a college-prep consultancy) are now in-scope via
+  # the education_counselling cluster below. "admission"/"admissions" stay
+  # excluded since those titles are overwhelmingly aggressive edtech/
+  # study-abroad telesales, a different and still-unwanted category.
   exclude_keywords:
     - "admission"
     - "admissions"
-    - "academic counsel"
-    - "academic counsellor"
-    - "academic counselor"
-    - "education counsellor"
-    - "education counselor"
-    - "educational counsellor"
-    - "educational counselor"
-    - "career counsellor"
-    - "career counselor"
-    - "student counsellor"
-    - "student counselor"
     - "financial counsellor"
     - "financial counselor"
     - "travel counsellor"
@@ -334,6 +359,8 @@ sources:
       - "mental health advisor"
       - "sex therapist"
       - "happiness executive"
+      - "junior counsellor"
+      - "student success"
   arbeitnow:
     enabled: true
     max_pages: 3
@@ -384,6 +411,8 @@ sources:
       - "mental health advisor"
       - "sex therapist"
       - "happiness executive"
+      - "junior counsellor"
+      - "student success"
 
   # JSearch (RapidAPI) — aggregates Google for Jobs (LinkedIn, Indeed,
   # Glassdoor, ZipRecruiter, company boards). The single most comprehensive
@@ -420,6 +449,8 @@ sources:
       - "mental health advisor"
       - "sex therapist"
       - "happiness executive"
+      - "junior counsellor"
+      - "student success"
 
   # Jooble — global aggregator with good India coverage. Instant free key:
   # https://jooble.org/api/about
@@ -444,6 +475,8 @@ sources:
       - "mental health advisor"
       - "sex therapist"
       - "happiness executive"
+      - "junior counsellor"
+      - "student success"
 
   # Careerjet — broad India aggregator (HTTP-only API). Free affiliate id:
   # https://www.careerjet.com/partners/api/  →  export CAREERJET_AFFID

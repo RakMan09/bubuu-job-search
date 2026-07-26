@@ -300,6 +300,8 @@ _CLUSTER_PHRASE = {
     "programs_policy": "Programme / policy / research role (social sector)",
     "coaching": "Coaching role (behaviour / health / wellbeing)",
     "companion_wellness": "Emotional wellness / companion support role",
+    "education_counselling": "Student mentorship / education-counselling role",
+    "student_success_support": "Student-facing / customer-support role",
 }
 
 

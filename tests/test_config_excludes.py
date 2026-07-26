@@ -11,13 +11,14 @@ from jobsearch.scoring import keep, score_job
 CONFIG = Path(__file__).resolve().parent.parent / "config.yaml"
 
 NOISE = [
-    "Educational Counsellor (Work from Home)",
-    "Educational Counselor",
     "Senior Travel Counselor",
     "Financial Counsellor",
     "Trade & Fx Counsellor",
     "Debt Counsellor",
     "Admission Counsellor",
+    "Admissions Counsellor",
+    "Study Abroad Counsellor",
+    "Assistant Vice President, Investment Counsellor",
 ]
 KEEP = [
     "Affiliate EAP Counsellor",
@@ -34,6 +35,20 @@ KEEP = [
     "Public Health Associate",
     "Health Coach",
     "Wellbeing Coach",
+    # Companion / mental-health-advisor / sex-therapist roles found via real
+    # applications (getcompanion.in, iDare, RxMen-style titles) added on request.
+    "Happiness Executive",
+    "Mental Health Advisor",
+    "Sex Therapist",
+    # Legitimate student-mentorship counselling (NOT edtech-sales/admissions,
+    # which stays in NOISE above) reopened on request.
+    "Educational Counsellor (Work from Home)",
+    "Educational Counselor",
+    "Junior Counsellor",
+    "Career Counsellor",
+    # Broad/low-priority student-support net, added on request.
+    "Student Success Specialist",
+    "Student Care Executive",
 ]
 
 
