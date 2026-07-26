@@ -299,6 +299,7 @@ _CLUSTER_PHRASE = {
     "people_culture": "People / culture / employee-experience role",
     "programs_policy": "Programme / policy / research role (social sector)",
     "coaching": "Coaching role (behaviour / health / wellbeing)",
+    "companion_wellness": "Emotional wellness / companion support role",
 }
 
 

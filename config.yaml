@@ -30,6 +30,7 @@ search:
       - "counselor"
       - "psychologist"
       - "therapist"
+      - "mental health advisor"
 
     corporate_wellness:
       - "EAP counsellor"
@@ -42,6 +43,7 @@ search:
       - "employee well-being"
       - "employee engagement"
       - "wellbeing specialist"
+      - "wellbeing advisor"
       - "behavioural wellness"
       - "behavioral wellness"
       - "mental health consultant"
@@ -57,6 +59,7 @@ search:
       - "sexual health"
       - "psychosexual therapist"
       - "psychosexual"
+      - "sex therapist"
       - "sexual wellness"
       - "relationship counsellor"
       - "relationship counselor"
@@ -121,6 +124,17 @@ search:
       - "wellbeing coach"
       - "well-being coach"
       - "wellness coach"
+
+    # Chat/video "emotional support companion" apps (e.g. getcompanion.in) —
+    # distinct from clinical/EAP roles but genuinely relevant given the
+    # profile's counselling background and interest in remote/hybrid support work.
+    companion_wellness:
+      - "happiness executive"
+      - "wellness companion"
+      - "companion executive"
+      - "chat companion"
+      - "emotional wellness executive"
+      - "video call companion"
 
   locations:
     - "Bangalore"
@@ -317,6 +331,9 @@ sources:
       - "therapist"
       - "wellbeing"
       - "mental health"
+      - "mental health advisor"
+      - "sex therapist"
+      - "happiness executive"
   arbeitnow:
     enabled: true
     max_pages: 3
@@ -364,6 +381,9 @@ sources:
       - "health coach"
       - "wellbeing coach"
       - "public health associate"
+      - "mental health advisor"
+      - "sex therapist"
+      - "happiness executive"
 
   # JSearch (RapidAPI) — aggregates Google for Jobs (LinkedIn, Indeed,
   # Glassdoor, ZipRecruiter, company boards). The single most comprehensive
@@ -397,6 +417,9 @@ sources:
       - "health coach"
       - "wellbeing coach"
       - "programme associate mental health"
+      - "mental health advisor"
+      - "sex therapist"
+      - "happiness executive"
 
   # Jooble — global aggregator with good India coverage. Instant free key:
   # https://jooble.org/api/about
@@ -418,6 +441,9 @@ sources:
       - "mental health consultant"
       - "sexual health counsellor"
       - "relationship counsellor"
+      - "mental health advisor"
+      - "sex therapist"
+      - "happiness executive"
 
   # Careerjet — broad India aggregator (HTTP-only API). Free affiliate id:
   # https://www.careerjet.com/partners/api/  →  export CAREERJET_AFFID
@@ -504,6 +530,8 @@ sources:
       - "employee experience"
       - "learning and development"
       - "wellbeing coach"
+      - "mental health advisor"
+      - "happiness executive"
 
 notify:
   email:

@@ -34,6 +34,14 @@ CANDIDATES = [
     "mindhouse", "innernova", "nappnyc", "spring", "included", "includedhealth",
     "handspring", "headway", "octave", "octavehealth", "charliehealth",
     "littleotter", "brightline", "cartwheel", "daybreakhealth",
+    # AI-training / data-annotation gig platforms — pay licensed clinicians
+    # (therapists, psychologists) hourly to review/train AI on clinical
+    # scenarios. Titles look like normal clinical roles (e.g. "Recreational
+    # Therapist") but the company is the tell. Verified none carry relevant
+    # roles via their formal ATS as of the last probe; re-check periodically.
+    "outlier", "outlierai", "mercor", "scale", "scaleai", "invisible",
+    "invisibletech", "labelbox", "appen", "dataannotation", "micro1",
+    "telusinternational", "clickworker", "surge", "surgeai",
 ]
 
 ATS_URLS = {
