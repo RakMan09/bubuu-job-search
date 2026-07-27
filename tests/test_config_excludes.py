@@ -68,13 +68,13 @@ def search():
 
 @pytest.mark.parametrize("title", NOISE)
 def test_noise_titles_are_excluded(search, title):
-    job = Job(source="s", title=title, company="c", url="u", location="Bengaluru, India")
+    job = Job(source="s", title=title, company="c", url="u", location="Delhi, India")
     score_job(job, search)
     assert not keep(job, search), f"{title!r} should be excluded"
 
 
 @pytest.mark.parametrize("title", KEEP)
 def test_target_titles_are_kept(search, title):
-    job = Job(source="s", title=title, company="c", url="u", location="Bengaluru, India")
+    job = Job(source="s", title=title, company="c", url="u", location="Delhi, India")
     score_job(job, search)
     assert keep(job, search), f"{title!r} should be kept"

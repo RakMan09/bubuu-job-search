@@ -1,6 +1,6 @@
 # ---------------------------------------------------------------------------
 # Live configuration tailored to a Counselling Psychologist targeting
-# mental-health, corporate-wellness, and sexual-health roles in Bangalore.
+# mental-health, corporate-wellness, and sexual-health roles in Delhi / Delhi NCR.
 # Secrets are read from environment variables (see README).
 # ---------------------------------------------------------------------------
 
@@ -161,11 +161,9 @@ search:
       - "student relations executive"
       - "learner support specialist"
 
+  # NOTE: Bangalore/Bengaluru/Karnataka dropped for now (kept in git history —
+  # search scripts/config.yaml history to restore). Delhi / Delhi NCR only.
   locations:
-    - "Bangalore"
-    - "Bengaluru"
-    - "Karnataka"
-    - "KA"          # Karnataka abbreviation returned by Indeed India ("KA, IN")
     - "Delhi"
     - "New Delhi"
     - "Delhi NCR"
@@ -181,11 +179,6 @@ search:
   # Group each job into a region (shown/filterable in outputs). Checked in
   # order, so the more specific "Delhi NCR" is listed before "Delhi".
   regions:
-    Bangalore:
-      - "bangalore"
-      - "bengaluru"
-      - "karnataka"
-      - "ka"
     Delhi NCR:
       - "noida"
       - "greater noida"
@@ -391,7 +384,7 @@ sources:
   themuse:              # keyless; People/HR, L&D, healthcare roles by location
     enabled: true
     max_pages: 3
-    locations: ["Bangalore, India", "Delhi, India"]
+    locations: ["Delhi, India"]
 
   adzuna:
     enabled: true
@@ -403,7 +396,6 @@ sources:
     app_key: "${ADZUNA_APP_KEY:-4819e56863f9bb223b76374da67905d4}"
     country: "in"
     wheres:            # search each metro; Delhi NCR = Delhi + Noida + Gurgaon
-      - "Bangalore"
       - "Delhi"
       - "Noida"
       - "Gurgaon"
@@ -440,7 +432,6 @@ sources:
     api_key: "${RAPIDAPI_KEY}"
     country: "in"
     locations:
-      - "Bangalore, India"
       - "Delhi, India"
       - "Noida, India"
       - "Gurgaon, India"
@@ -476,7 +467,6 @@ sources:
     enabled: true
     api_key: "${JOOBLE_API_KEY}"
     locations:
-      - "Bangalore, India"
       - "Delhi, India"
       - "Noida, India"
       - "Gurgaon, India"
@@ -501,7 +491,7 @@ sources:
   careerjet:
     enabled: true
     affid: "${CAREERJET_AFFID}"
-    locations: ["Bangalore", "Delhi", "Noida", "Gurgaon"]
+    locations: ["Delhi", "Noida", "Gurgaon"]
     locale_code: "en_IN"
     # The legacy API validates the Referer; set this to the site registered
     # with your affiliate id if you get auth errors.
@@ -557,7 +547,6 @@ sources:
     # Glassdoor omitted: its scraper times out (~40s/query) and returns little.
     sites: ["indeed", "linkedin", "google"]
     locations:            # each city is scraped separately (slower with more)
-      - "Bangalore, India"
       - "Delhi, India"
       - "Noida, India"
       - "Gurgaon, India"
