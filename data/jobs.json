@@ -654,7 +654,7 @@
     "region": "Delhi NCR",
     "min_experience": null,
     "rationale": "Training & facilitation / L&D role in Noida — aligns with a counselling-psychology background · posted 1d ago.",
-    "link_ok": true,
+    "link_ok": null,
     "matched_clusters": "training_sel",
     "matched_keywords": "instructional designer",
     "tags": ""
@@ -694,7 +694,7 @@
     "region": "Delhi",
     "min_experience": 0,
     "rationale": "Clinical / counselling role in Delhi — aligns with a counselling-psychology background · posted 1d ago.",
-    "link_ok": true,
+    "link_ok": null,
     "matched_clusters": "clinical",
     "matched_keywords": "counsellor",
     "tags": ""
@@ -734,7 +734,7 @@
     "region": "Delhi NCR",
     "min_experience": 0,
     "rationale": "Corporate wellness / employee wellbeing role in Noida — aligns with a counselling-psychology background · posted today.",
-    "link_ok": true,
+    "link_ok": null,
     "matched_clusters": "corporate_wellness",
     "matched_keywords": "employee engagement",
     "tags": ""
