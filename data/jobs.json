@@ -574,7 +574,7 @@
     "region": "Delhi NCR",
     "min_experience": null,
     "rationale": "Clinical / counselling role in Gurgaon — aligns with a counselling-psychology background · posted 1d ago.",
-    "link_ok": true,
+    "link_ok": null,
     "matched_clusters": "clinical",
     "matched_keywords": "counselor",
     "tags": ""
@@ -605,7 +605,7 @@
     "title": "Sr. Academic Fashion Counsellor",
     "company": "Skillinabox",
     "location": "Noida, Ghaziabad",
-    "url": "https://www.adzuna.in/land/ad/5826829048?se=BMuyiPmP8RGhwYmbtXBwEA&utm_medium=api&utm_source=0f2b6a62&v=E22A4F8DC24344B5D717AAB5984C492106DFE9B8",
+    "url": "https://www.adzuna.in/land/ad/5826829048?se=pD-sqRWQ8RGLwZkdgahNug&utm_medium=api&utm_source=0f2b6a62&v=E22A4F8DC24344B5D717AAB5984C492106DFE9B8",
     "salary": "",
     "remote": null,
     "posted_at": "2026-08-04",
@@ -665,7 +665,7 @@
     "title": "Counselor/Sr. Counselor( UK/Australia/Europe Education )",
     "company": "Profession Makers Recruitment Consultants",
     "location": "Noida, Ghaziabad",
-    "url": "https://www.adzuna.in/land/ad/5819297226?se=BMuyiPmP8RGhwYmbtXBwEA&utm_medium=api&utm_source=0f2b6a62&v=36D49BBE2881096756AACDC5C1CF7258AF38CB36",
+    "url": "https://www.adzuna.in/land/ad/5819297226?se=pD-sqRWQ8RGLwZkdgahNug&utm_medium=api&utm_source=0f2b6a62&v=36D49BBE2881096756AACDC5C1CF7258AF38CB36",
     "salary": "",
     "remote": null,
     "posted_at": "2026-07-29",
@@ -734,7 +734,7 @@
     "region": "Delhi NCR",
     "min_experience": 0,
     "rationale": "Corporate wellness / employee wellbeing role in Noida — aligns with a counselling-psychology background · posted 4d ago.",
-    "link_ok": true,
+    "link_ok": null,
     "matched_clusters": "corporate_wellness",
     "matched_keywords": "employee engagement",
     "tags": ""
@@ -774,7 +774,7 @@
     "region": "Delhi NCR",
     "min_experience": null,
     "rationale": "Training & facilitation / L&D role in Noida — aligns with a counselling-psychology background · posted 5d ago.",
-    "link_ok": true,
+    "link_ok": null,
     "matched_clusters": "training_sel",
     "matched_keywords": "instructional designer",
     "tags": ""
@@ -794,7 +794,7 @@
     "region": "Delhi NCR",
     "min_experience": 0,
     "rationale": "Clinical / counselling role in Noida — aligns with a counselling-psychology background · posted 5d ago.",
-    "link_ok": true,
+    "link_ok": null,
     "matched_clusters": "clinical",
     "matched_keywords": "counselor",
     "tags": ""
@@ -814,7 +814,7 @@
     "region": "Delhi",
     "min_experience": 0,
     "rationale": "Clinical / counselling role in Delhi — aligns with a counselling-psychology background · posted 5d ago.",
-    "link_ok": true,
+    "link_ok": null,
     "matched_clusters": "clinical",
     "matched_keywords": "counsellor",
     "tags": ""
