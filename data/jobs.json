@@ -220,26 +220,6 @@
     "tags": ""
   },
   {
-    "fingerprint": "9f809fa94fc94a249bc707079f7f4c3f1c921135",
-    "source": "adzuna",
-    "title": "Senior Instructional Designer",
-    "company": "Infopro Learning, Inc",
-    "location": "Noida, Ghaziabad",
-    "url": "https://www.adzuna.in/land/ad/5850983246?se=bArHCYmg8RGImf7K61tauQ&utm_medium=api&utm_source=0f2b6a62&v=B3FB779437A3A23B4B0AD927D45832661FD97346",
-    "salary": "",
-    "remote": null,
-    "posted_at": "2026-08-21",
-    "score": 68,
-    "match_level": "High",
-    "region": "Delhi NCR",
-    "min_experience": null,
-    "rationale": "Training & facilitation / L&D role in Noida — aligns with a counselling-psychology background · posted 3d ago.",
-    "link_ok": null,
-    "matched_clusters": "training_sel",
-    "matched_keywords": "learning experience designer, instructional designer",
-    "tags": ""
-  },
-  {
     "fingerprint": "118807b7befae0309a5caf20cad19d7a7ffdc47c",
     "source": "adzuna",
     "title": "Instructional Designer - Gurgaon, Noida, Hyderabad",
@@ -317,6 +297,26 @@
     "link_ok": null,
     "matched_clusters": "clinical",
     "matched_keywords": "counselor",
+    "tags": ""
+  },
+  {
+    "fingerprint": "9f809fa94fc94a249bc707079f7f4c3f1c921135",
+    "source": "adzuna",
+    "title": "Senior Instructional Designer",
+    "company": "Infopro Learning, Inc",
+    "location": "Noida, Ghaziabad",
+    "url": "https://www.adzuna.in/land/ad/5850983246?se=2nnifh-h8RGNcL4yRuR26A&utm_medium=api&utm_source=0f2b6a62&v=B3FB779437A3A23B4B0AD927D45832661FD97346",
+    "salary": "",
+    "remote": null,
+    "posted_at": "2026-08-21",
+    "score": 61,
+    "match_level": "Medium",
+    "region": "Delhi NCR",
+    "min_experience": null,
+    "rationale": "Training & facilitation / L&D role in Noida — aligns with a counselling-psychology background · posted 4d ago.",
+    "link_ok": null,
+    "matched_clusters": "training_sel",
+    "matched_keywords": "learning experience designer, instructional designer",
     "tags": ""
   },
   {
