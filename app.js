@@ -15,10 +15,6 @@ const payStops = [
   ...Array.from({length: 9}, (_, i) => 300000 + i * 50000),
 ];
 const unbounded = payStops.length;
-const familyOrder = [
-  "HR & People Operations", "Recruiting & Talent Acquisition",
-  "Counselling & Wellbeing", "Learning & Employee Engagement",
-];
 let selectedRegion = regionNames[0];
 let snapshot = null;
 
@@ -220,8 +216,10 @@ function populateSelect(select, items, labelFor = value => value) {
 
 function populateRoles() {
   const family = byId("family").value;
-  const roles = new Set(snapshot.jobs.filter(job => !family || job.role_family === family).map(job => job.role));
-  populateSelect(byId("role"), Array.from(roles).sort());
+  const catalog = snapshot.role_families ?? {};
+  const configured = family ? catalog[family] ?? [] : Object.values(catalog).flat();
+  const observed = snapshot.jobs.filter(job => !family || job.role_family === family).map(job => job.role);
+  populateSelect(byId("role"), Array.from(new Set([...configured, ...observed])).sort());
 }
 
 async function start() {
@@ -237,8 +235,9 @@ async function start() {
     byId("criteria").textContent = `Five-day roles and requirements of one year or less rank highest. The take-home cutoff is above ${inr.format(snapshot.minimum_take_home)}/month, or at least ${inr.format(snapshot.six_day_minimum_take_home)}/month for six-day roles.`;
     const sources = Object.keys(snapshot.sources).map(name => sourceNames[name] ?? name);
     if (sources.length) byId("sources").textContent = `Sources in the latest scan: ${sources.join(", ")}.`;
-    const families = new Set(snapshot.jobs.map(job => job.role_family).filter(Boolean));
-    populateSelect(byId("family"), [...familyOrder, "Other roles"].filter(family => families.has(family)));
+    const families = new Set([...Object.keys(snapshot.role_families ?? {}),
+      ...snapshot.jobs.map(job => job.role_family).filter(Boolean)]);
+    populateSelect(byId("family"), Array.from(families));
     populateSelect(byId("source"), Array.from(new Set(snapshot.jobs.map(job => job.source))).sort(), name => sourceNames[name] ?? name);
     populateRoles();
     renderRegions();

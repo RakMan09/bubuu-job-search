@@ -1707,5 +1707,35 @@
       ],
       "last_seen": "2026-12-10"
     }
-  ]
+  ],
+  "role_families": {
+    "HR & People Operations": [
+      "HR Executive",
+      "Human Resources Executive",
+      "HR Generalist",
+      "HR Associate",
+      "HR Operations Executive",
+      "HR Coordinator",
+      "People Operations Associate",
+      "HR Intern"
+    ],
+    "Recruiting & Talent Acquisition": [
+      "HR Recruiter",
+      "Talent Acquisition Associate",
+      "Talent Acquisition Specialist",
+      "Recruitment Executive",
+      "Talent Acquisition Executive",
+      "Recruitment Coordinator",
+      "Recruiter",
+      "Talent Acquisition Partner",
+      "Campus Recruiter"
+    ],
+    "Counselling & Wellbeing": [
+      "EAP Counsellor"
+    ],
+    "Learning & Employee Engagement": [
+      "Learning & Development Executive",
+      "Employee Engagement Executive"
+    ]
+  }
 }
