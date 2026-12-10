@@ -1,4 +1,4 @@
-"""Guards the live config.yaml against noise-title regressions."""
+"""Guards the legacy counselling profile against noise-title regressions."""
 
 from pathlib import Path
 
@@ -8,7 +8,7 @@ from jobsearch.config import load_config
 from jobsearch.models import Job
 from jobsearch.scoring import keep, score_job
 
-CONFIG = Path(__file__).resolve().parent.parent / "config.yaml"
+CONFIG = Path(__file__).resolve().parent.parent / "config.counselling.yaml"
 
 NOISE = [
     "Senior Travel Counselor",

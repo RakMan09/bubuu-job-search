@@ -99,5 +99,5 @@ def _salary(item: dict) -> str:
     lo, hi = item.get("job_min_salary"), item.get("job_max_salary")
     cur = item.get("job_salary_currency", "") or ""
     if lo and hi:
-        return f"{cur} {int(lo):,} - {int(hi):,}".strip()
+        return f"{cur} {int(lo):,} - {int(hi):,} {item.get('job_salary_period') or ''}".strip()
     return ""

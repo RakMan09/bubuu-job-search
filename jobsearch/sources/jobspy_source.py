@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import logging
 import os
+from collections import Counter
 
 from ..config import SearchConfig
 from ..models import Job
@@ -54,30 +55,46 @@ def fetch(search: SearchConfig, source_config: dict) -> list[Job]:
     log.info("jobspy: %d queries across %d cities x %d sites (this is the slow part)...",
              total, len(locations), len(sites))
 
+    max_errors = source_config.get("max_consecutive_errors", 0)
+    errors: Counter[str] = Counter()
     jobs: list[Job] = []
     seen: set[str] = set()
     for i, (location, term) in enumerate(combos, 1):
+        active_sites = [site for site in sites if not max_errors or errors[site] < max_errors]
+        if not active_sites:
+            log.warning("No JobSpy boards remain available for this scan.")
+            break
         pct = int(i * 100 / total) if total else 100
         log.info("jobspy %d/%d (%d%%): searching %r in %s ...", i, total, pct, term, location)
         try:
             df = scrape_jobs(
-                site_name=sites,
+                site_name=active_sites,
                 search_term=term,
                 location=location,
+                google_search_term=f"{term} jobs in {location}, India",
                 results_wanted=results_wanted,
                 hours_old=hours_old,
                 country_indeed=country_indeed,
-                linkedin_fetch_description=fetch_desc,
+                fetch_description=fetch_desc,
             )
         except Exception as exc:  # jobspy raises a variety of network/parse errors
             log.warning("  jobspy %d/%d failed (%r @ %r): %s", i, total, term, location, exc)
             continue
+        for site in active_sites:
+            error = (getattr(df, "attrs", {}).get("errors") or {}).get(site)
+            if error:
+                errors[site] += 1
+                log.warning("%s search failed: %s", site, error)
+                if max_errors and errors[site] == max_errors:
+                    log.warning("Skipping %s for the rest of this scan.", site)
+            else:
+                errors[site] = 0
         if df is None or len(df) == 0:
             continue
         added = 0
         for _, row in df.iterrows():
             job = _row_to_job(row)
-            if not job or job.url in seen:
+            if not job or not job.url or job.url in seen:
                 continue
             seen.add(job.url)
             jobs.append(job)
@@ -129,9 +146,19 @@ def _row_to_job(row) -> Job | None:
 
 
 def _salary(row) -> str:
+    if _get(row, "salary_source") == "estimated":
+        return ""
     lo = _get(row, "min_amount", None)
     hi = _get(row, "max_amount", None)
-    cur = _get(row, "currency", "")
-    if lo and hi:
-        return f"{cur} {lo} - {hi}".strip()
+    currency = _get(row, "currency", "")
+    interval = _get(row, "interval", "")
+    if currency == "INR" and 0 < (hi or lo or 0) < 100 and str(interval) in {"yearly", "monthly"}:
+        return ""  # Some feeds return small INR figures with an unspecified multiplier.
+    if lo and hi and lo != hi:
+        return f"{currency} {lo:g} - {hi:g} {interval}".strip()
+    if lo:
+        prefix = "From " if hi is None else ""
+        return f"{prefix}{currency} {lo:g} {interval}".strip()
+    if hi:
+        return f"Up to {currency} {hi:g} {interval}".strip()
     return ""

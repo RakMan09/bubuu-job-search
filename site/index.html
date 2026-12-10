@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="HR, recruiting and people operations jobs in Delhi NCR, ranked by workweek and take-home pay.">
+  <title>Delhi NCR HR Jobs</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <p class="eyebrow">Job search / Delhi NCR</p>
+      <h1>Find your next HR role.</h1>
+      <p class="intro">HR, recruiting, people operations, employee counselling, and learning and development roles across Delhi NCR.</p>
+      <p id="updated" class="updated" aria-live="polite">Loading latest listings…</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <form id="filters" aria-label="Filter job listings">
+      <div id="regions" class="regions" role="group" aria-label="Location"></div>
+      <div class="filter-fields">
+        <label>Search listings <input id="query" type="search" placeholder="Role, company, or area"></label>
+        <label>Workweek <select id="schedule"><option value="">Any schedule</option><option value="5">Five days</option><option value="6">Six days</option><option value="unknown">Unspecified</option></select></label>
+        <label class="check"><input id="confirmed" type="checkbox"> Confirmed take-home only</label>
+      </div>
+    </form>
+    <div class="results-heading">
+      <h2>Openings</h2>
+      <p id="count" role="status"></p>
+    </div>
+    <p id="criteria" class="criteria"></p>
+    <div id="list" class="jobs"></div>
+    <p id="empty" class="empty" hidden></p>
+  </main>
+  <footer class="wrap"><p id="sources"></p></footer>
+</body>
+</html>

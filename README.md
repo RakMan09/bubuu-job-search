@@ -1,4 +1,55 @@
-# Automated Job Search
+# Delhi NCR HR Jobs
+
+The primary profile searches the 20 HR, recruiting, people operations, EAP and learning and development titles in [config.yaml](config.yaml), with related titles mapped to the same role. Results are grouped into Delhi, Noida, Gurgaon and Nearby NCR. A listing needs a Delhi NCR location in the listing itself. The search looks back seven days when a posting date is available.
+
+[Open the public dashboard](https://rakman09.github.io/delhi-ncr-hr-jobs/)
+
+## Run on your Mac
+
+From this repository:
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-hr.txt
+gh auth login
+gh auth setup-git
+```
+
+Run once and publish, or start the recurring search:
+
+```bash
+./scripts/refresh.sh --once
+./scripts/refresh.sh --hours 3
+```
+
+Run either command on its own. The recurring command starts immediately and normally starts the next scan three hours later. Use `--hours 2` for every two hours. Keep the terminal open and the Mac awake. Press **Ctrl+C** to stop. The public site continues to serve its last published snapshot. If a scan fails or gets zero raw postings it preserves the previous snapshot; the recurring runner retries on its next cycle.
+
+Run locally without pushing and preview the dashboard:
+
+```bash
+./scripts/refresh.sh --once --local
+.venv/bin/python -m http.server 8765 --bind 127.0.0.1 --directory output/hr/site
+```
+
+Open [the local preview](http://127.0.0.1:8765). To rebuild the preview from your most recent local snapshot without another scan, run `./scripts/refresh.sh --preview`.
+
+## How listings are ranked
+
+- A stated monthly take-home lower bound must be strictly above ₹35,000. An advertised range capped at ₹35,000 or less is also excluded. Gross, CTC and undisclosed pay remain unverified. Use **Confirmed take-home only** to hide those listings. Amounts stated per year are divided by 12 where the currency and period are clear.
+- Five-day roles come first, followed by listings with unspecified or variable schedules. Six-day roles are included only when stated minimum take-home is at least ₹50,000. Both amounts are configurable.
+- Each card links to the original listing and shows its location, pay and workweek evidence, and stated experience or brief requirement excerpts when available. Missing details are labelled. The publisher omits credentials, local settings and decision data.
+
+## Source coverage
+
+The direct-board adapter searches LinkedIn, Indeed, Naukri, Google Jobs and Glassdoor. Optional API access uses `ADZUNA_APP_ID` and `ADZUNA_APP_KEY`, `RAPIDAPI_KEY` for JSearch, `JOOBLE_API_KEY`, or `CAREERJET_AFFID`. Set them in the terminal environment when available. RSS/Atom feeds can be added in `config.yaml`. Sources can rate-limit or omit fields, and some require permission or an API subscription. Use each source through access that permits automated retrieval and publication.
+
+Only the static dashboard and public listing snapshot go to the `gh-pages` branch of [delhi-ncr-hr-jobs](https://github.com/RakMan09/delhi-ncr-hr-jobs). The private source repository stays separate. Override the publishing Git URL with `HR_PAGES_REMOTE` or `--remote`. For another Pages repository, select **Settings → Pages → Deploy from a branch → gh-pages → / (root)** after the first push.
+
+## Previous counselling workflow
+
+The previous profile is available with `python -m jobsearch.cli -c config.counselling.yaml run`. The workflow for the previous dashboard is manual. The remaining notes describe that legacy profile and server. Use `-c config.counselling.yaml` before the legacy subcommand in the examples below.
+
+### Legacy search and server dashboard
 
 A configurable, multi-source job aggregator that searches many portals at once,
 scores each posting against your target roles, de-duplicates across sites, stores

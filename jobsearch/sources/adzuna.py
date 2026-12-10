@@ -83,7 +83,9 @@ def _default_queries(search: SearchConfig) -> list[str]:
 
 
 def _salary(item: dict) -> str:
+    if str(item.get("salary_is_predicted", "")).lower() in {"1", "true"}:
+        return ""
     lo, hi = item.get("salary_min"), item.get("salary_max")
     if lo and hi:
-        return f"INR {int(lo):,} - {int(hi):,}"
+        return f"INR {int(lo):,} - {int(hi):,} per year"
     return ""

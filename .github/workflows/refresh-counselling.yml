@@ -1,4 +1,4 @@
-name: Refresh job listings
+name: Refresh legacy counselling listings
 
 # Regenerates data/jobs.json on a schedule (and on demand) using the API-based
 # sources, then commits it. A deployed dashboard that reads data/jobs.json
@@ -6,11 +6,7 @@ name: Refresh job listings
 # terminal needed. JobSpy (LinkedIn/Indeed scraping) is disabled in CI.
 
 on:
-  schedule:
-    # Twice daily: 12:00 IST and 18:00 IST (IST = UTC+5:30 -> 06:30 & 12:30 UTC).
-    # GitHub schedules are best-effort and may run a few minutes late.
-    - cron: "30 6,12 * * *"
-  workflow_dispatch: {}    # manual "Run workflow" button
+  workflow_dispatch: {}
 
 permissions:
   contents: write
@@ -48,7 +44,7 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         # --publish MERGES into data/jobs.json (union, dropping expired/rejected)
         # so this API-only refresh never wipes richer results from a local run.
-        run: python -m jobsearch.cli run --no-verify-links --no-notify --publish
+        run: python -m jobsearch.cli -c config.counselling.yaml run --no-verify-links --no-notify --publish
 
       - name: Validate output before committing
         # Guard: only proceed if data/jobs.json is valid JSON with >= 1 job, so a

@@ -94,10 +94,15 @@ def load_config(path: str | os.PathLike[str]) -> Config:
         max_age_days=search_raw.get("max_age_days", 45),
     )
 
+    sources = data.get("sources", {})
+    if data.get("hr") and "jobspy" in sources:
+        jobspy = sources["jobspy"]
+        jobspy.setdefault("queries", list(search.keyword_clusters) + jobspy.get("related_queries", []))
+
     return Config(
         profile=data.get("profile", {}),
         search=search,
-        sources=data.get("sources", {}),
+        sources=sources,
         output=data.get("output", {"dir": "output", "formats": ["csv", "json", "html"]}),
         notify=data.get("notify", {}),
         raw=data,

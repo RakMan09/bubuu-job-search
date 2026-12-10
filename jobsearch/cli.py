@@ -107,6 +107,11 @@ def cmd_run(config: Config, args: argparse.Namespace) -> int:
     raw = _fetch_all(config)
     log.info("Collected %d raw postings from all sources.", len(raw))
 
+    if config.raw.get("hr"):
+        from .hr import snapshot
+
+        return 0 if snapshot(raw, config) else 1
+
     scored: list[Job] = []
     for job in raw:
         try:
@@ -365,7 +370,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("-v", "--verbose", action="store_true", help="Verbose logging.")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_run = sub.add_parser("run", help="Fetch, score, store, and report jobs.")
+    p_run = sub.add_parser("run", help="Fetch and rank jobs using the selected profile.")
     p_run.add_argument("--no-notify", action="store_true", help="Skip notifications.")
     p_run.add_argument("--no-verify-links", action="store_true", help="Skip link verification.")
     p_run.add_argument("--no-ai", action="store_true", help="Skip AI re-ranking even if configured.")

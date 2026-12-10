@@ -1,0 +1,587 @@
+# ---------------------------------------------------------------------------
+# Live configuration tailored to a Counselling Psychologist targeting
+# mental-health, corporate-wellness, and sexual-health roles in Delhi / Delhi NCR.
+# Secrets are read from environment variables (see README).
+# ---------------------------------------------------------------------------
+
+profile:
+  name: "Counselling Psychologist"
+  headline: "Counselling Psychologist · IFS-trained · Sexual Health"
+  notes: >
+    MSc Counselling Psychology (Christ University). 500+ hrs individual,
+    50+ hrs group counselling. IFS-certified. Experienced in sexual health
+    (Rxmen). Online sessions for adolescents, young adults, professionals.
+
+search:
+  keyword_clusters:
+    clinical:
+      - "counselling psychologist"
+      - "counseling psychologist"
+      - "associate psychologist"
+      - "clinical associate"
+      - "clinical psychologist"
+      - "psychotherapist"
+      - "psychotherapy"
+      - "mental health therapist"
+      - "behavioural health therapist"
+      - "behavioral health therapist"
+      - "wellness psychologist"
+      - "counsellor"
+      - "counselor"
+      - "psychologist"
+      - "therapist"
+      - "mental health advisor"
+
+    corporate_wellness:
+      - "EAP counsellor"
+      - "EAP counselor"
+      - "employee assistance program"
+      - "workplace wellness"
+      - "corporate wellness"
+      - "employee wellness"
+      - "employee wellbeing"
+      - "employee well-being"
+      - "employee engagement"
+      - "wellbeing specialist"
+      - "wellbeing advisor"
+      - "behavioural wellness"
+      - "behavioral wellness"
+      - "mental health consultant"
+      - "wellness consultant"
+      - "people success"
+      - "employee experience"
+      - "wellbeing program manager"
+      - "wellbeing program"
+
+    sexual_health:
+      - "sexual health counsellor"
+      - "sexual health counselor"
+      - "sexual health"
+      - "psychosexual therapist"
+      - "psychosexual"
+      - "sex therapist"
+      - "sexual wellness"
+      - "relationship counsellor"
+      - "relationship counselor"
+
+    training_sel:
+      - "mental health trainer"
+      - "soft skills trainer"
+      - "life skills trainer"
+      - "behavioural trainer"
+      - "behavioral trainer"
+      - "SEL facilitator"
+      - "social emotional learning"
+      - "learning and development"
+      - "learning & development"
+      - "L&D associate"
+      - "L&D executive"
+      - "learning and development executive"
+      - "learning and development associate"
+      - "training coordinator"
+      - "learning experience designer"
+      - "instructional designer"
+      - "corporate trainer"
+      - "leadership development associate"
+
+    people_culture:
+      - "culture associate"
+      - "employee experience associate"
+      - "employee experience specialist"
+      - "people experience specialist"
+      - "people success associate"
+      - "people success specialist"
+      - "organization development associate"
+      - "organizational development associate"
+      - "organizational development executive"
+      - "organisation development associate"
+      - "organisational development executive"
+      - "employee relations executive"
+      - "employee engagement specialist"
+      - "employee engagement associate"
+      - "member success"
+
+    programs_policy:
+      - "policy associate"
+      - "research associate"
+      - "programme associate"
+      - "program associate"
+      - "programme officer"
+      - "program officer"
+      - "monitoring and evaluation associate"
+      - "monitoring & evaluation associate"
+      - "behaviour change communication associate"
+      - "behavior change communication associate"
+      - "mental health programme coordinator"
+      - "mental health program coordinator"
+      - "public health associate"
+
+    coaching:
+      - "behaviour coach"
+      - "behavior coach"
+      - "health coach"
+      - "life coach"
+      - "wellbeing coach"
+      - "well-being coach"
+      - "wellness coach"
+      - "career coach"
+
+    # Chat/video "emotional support companion" apps (e.g. getcompanion.in) —
+    # distinct from clinical/EAP roles but genuinely relevant given the
+    # profile's counselling background and interest in remote/hybrid support work.
+    companion_wellness:
+      - "happiness executive"
+      - "wellness companion"
+      - "companion executive"
+      - "chat companion"
+      - "emotional wellness executive"
+      - "video call companion"
+
+    # Legitimate student-mentorship/profile-building counselling (NOT edtech-
+    # sales/admissions telecalling, which stays excluded — see exclude_keywords).
+    # NOTE: kept to just "junior counsellor" (the literal title that prompted
+    # this). A first attempt also included "academic/career/student/education/
+    # college counsellor" — live data showed that flooded results with edtech
+    # course-sales telecalling (Brightchamps, Simpliaxis, Henry Harvin,
+    # Imarticus, overseas-education recruiters, ...), so those stay excluded.
+    education_counselling:
+      - "junior counsellor"
+      - "junior counselor"
+
+    # Broad/low-priority net: generic STUDENT-facing support roles without an
+    # explicit psychology angle. NOTE: "customer success associate" /
+    # "customer support executive" were removed — live data showed they
+    # matched totally unrelated BPO/generic customer-service roles (Laundryheap,
+    # Teleperformance). "post-admission support" also removed: it always
+    # self-excludes via the "admission" exclude keyword, so it could never fire.
+    student_success_support:
+      - "student success"
+      - "student support specialist"
+      - "student care executive"
+      - "student relations executive"
+      - "learner support specialist"
+
+  # NOTE: Bangalore/Bengaluru/Karnataka dropped for now (kept in git history —
+  # search scripts/config.yaml history to restore). Delhi / Delhi NCR only.
+  locations:
+    - "Delhi"
+    - "New Delhi"
+    - "Delhi NCR"
+    - "NCR"
+    - "Noida"
+    - "Greater Noida"
+    - "Gurugram"
+    - "Gurgaon"
+    - "Ghaziabad"
+    - "Faridabad"
+    - "India"
+
+  # Group each job into a region (shown/filterable in outputs). Checked in
+  # order, so the more specific "Delhi NCR" is listed before "Delhi".
+  regions:
+    Delhi NCR:
+      - "noida"
+      - "greater noida"
+      - "gurugram"
+      - "gurgaon"
+      - "ghaziabad"
+      - "faridabad"
+      - "delhi ncr"
+      - "ncr"
+    Delhi:
+      - "delhi"
+      - "new delhi"
+
+  remote_ok: true
+  # Keep only the regions defined above (+ Remote); drop jobs in other Indian
+  # cities that merely matched the broad "India" location (e.g. Meerut, Pune).
+  regions_only: true
+  # Only keep jobs whose TITLE matches one of your target keywords. This drops
+  # unrelated roles (VP Engineering, Data Analyst, etc.) that merely mention a
+  # keyword like "wellbeing" in the job description. Set false to also allow
+  # strong description-only matches.
+  require_title_match: true
+  # Drop postings that require MORE than this many years of experience (parsed
+  # from the job description). Roles that don't state experience, or that say
+  # fresher/entry-level/"2+ years", are kept. Set to null to disable.
+  max_experience_years: 2
+  min_score: 45          # 0-100 scale; 45 = quality-first (Medium+ matches only)
+  max_age_days: 7        # only recent postings; older ones are dropped
+
+  # Titles that are almost always edtech-sales / admissions / banking roles
+  # mislabelled with "counsellor". Any of these in the TITLE drops the job.
+  # NOTE: a "Junior Counsellor" title (college-prep mentorship) is in-scope
+  # via the education_counselling cluster above, but "academic/career/
+  # student/education/college counsellor" were tried and reverted — live
+  # data showed they're overwhelmingly edtech course-sales telecalling
+  # (Brightchamps, Simpliaxis, Henry Harvin, Imarticus, overseas-education
+  # recruiters, ...), not genuine mentorship roles like Career Lane's.
+  exclude_keywords:
+    - "admission"
+    - "admissions"
+    - "academic counsel"
+    - "academic counsellor"
+    - "academic counselor"
+    - "education counsellor"
+    - "education counselor"
+    - "educational counsellor"
+    - "educational counselor"
+    - "career counsellor"
+    - "career counselor"
+    - "student counsellor"
+    - "student counselor"
+    - "college counsellor"
+    - "college counselor"
+    - "enrollment counsellor"
+    - "enrollment counselor"
+    - "enrolment counsellor"
+    - "enrolment counselor"
+    - "course counsellor"
+    - "course counselor"
+    - "program counsellor"
+    - "program counselor"
+    - "programme counsellor"
+    - "programme counselor"
+    - "financial counsellor"
+    - "financial counselor"
+    - "travel counsellor"
+    - "travel counselor"
+    - "trade counsellor"
+    - "trade counselor"
+    - "fx counsellor"
+    - "fx counselor"
+    - "forex"
+    - "debt counsellor"
+    - "debt counselor"
+    - "loan counsellor"
+    - "loan counselor"
+    - "placement counsellor"
+    - "placement counselor"
+    - "sales counsellor"
+    - "sales counselor"
+    - "visa counsellor"
+    - "visa counselor"
+    - "it counsellor"
+    - "it counselor"
+    - "investment counsellor"
+    - "investment counselor"
+    - "wealth counsellor"
+    - "wealth counselor"
+    - "credit counsellor"
+    - "credit counselor"
+    - "insurance counsellor"
+    - "insurance counselor"
+    - "banking counsellor"
+    - "banking counselor"
+    - "collections counsellor"
+    - "collections counselor"
+    - "lactation"
+    - "occupational therapist"
+    - "speech therapist"
+    - "physiotherapist"
+    - "physical therapist"
+    - "dietitian"
+    - "dietician"
+    - "study abroad"
+    - "overseas education"
+    - "immigration"
+    - "visa consultant"
+    - "ielts"
+    - "pre sales"
+    - "presales"
+    - "inside sales"
+    - "business development"
+    - "sales executive"
+    - "telecaller"
+    - "telecalling"
+    - "relationship manager"
+    - "loan"
+    - "voice process"
+    # Technical / data / engineering roles outside a psychology background:
+    - "data analyst"
+    - "business analyst"
+    - "financial analyst"
+    - "research analyst"
+    - "data scientist"
+    - "data engineer"
+    - "software"
+    - "developer"
+    - "engineer"
+    - "sql"
+    - "programmer"
+    - "devops"
+    - "full stack"
+    - "technical consultant"
+    - "solutions consultant"
+    - "salesforce"
+
+  # Companies to always drop (substring match on the employer name) — e.g.
+  # staffing mills or edtechs you never want. Add as you spot them.
+  exclude_companies: []
+
+  # Remote roles locked to these foreign markets are dropped (a big built-in
+  # US-state/country list is applied automatically; this just extends it).
+  remote_exclude_markers: []
+
+# Optional AI re-ranking of the keyword-filtered candidates (OpenAI). Judges
+# each posting against your profile and drops off-domain / low-fit ones, and
+# writes a tailored "why it fits" line. Cheap (runs only on the shortlist,
+# cached). Needs OPENAI_API_KEY. Set enabled: false to turn off.
+ai:
+  enabled: true
+  api_key: "${OPENAI_API_KEY}"
+  model: "gpt-4o-mini"     # cheap; change if your account uses a different model
+  batch_size: 10
+  drop_low_fit: true       # drop postings the AI rates "Low" fit
+
+# Optional semantic (embeddings) re-ranking: reorders the shortlist by meaning-
+# similarity to your target profile, so the closest fits float to the top even
+# when wording differs. Cheap + cached. Needs OPENAI_API_KEY.
+semantic:
+  enabled: true
+  api_key: "${OPENAI_API_KEY}"
+  model: "text-embedding-3-small"
+  weight: 0.4              # blend: final = 0.4*semantic + 0.6*keyword score
+
+# Verify every application link before including it; clearly-dead links
+# (404/410 or connection failures) are dropped. Set false to skip (faster).
+verify_links: true
+
+# Auto-feedback: never resurface roles marked "not interested" on the dashboard
+# (recorded when you click "Copy & clear"). Reads the shared decision store.
+suppress_not_interested: true
+
+output:
+  dir: "output"
+  db: "output/jobs.db"
+  formats: ["csv", "json", "html"]
+
+sources:
+  remoteok:
+    enabled: true
+  remotive:
+    enabled: true
+    queries:
+      - "counsellor"
+      - "psychologist"
+      - "therapist"
+      - "wellbeing"
+      - "mental health"
+      - "mental health advisor"
+      - "sex therapist"
+      - "happiness executive"
+      - "junior counsellor"
+      - "student success"
+  arbeitnow:
+    enabled: true
+    max_pages: 3
+  jobicy:
+    enabled: true
+    count: 50
+  himalayas:            # keyless global remote-jobs aggregator
+    enabled: true
+    limit: 100
+  themuse:              # keyless; People/HR, L&D, healthcare roles by location
+    enabled: true
+    max_pages: 3
+    locations: ["Delhi, India"]
+
+  adzuna:
+    enabled: true
+    # Shared keys committed so anyone cloning can use Adzuna out of the box.
+    # Override with your own by exporting ADZUNA_APP_ID / ADZUNA_APP_KEY.
+    # NOTE: these are public and rate-limited/shared — get your own free keys
+    # at https://developer.adzuna.com if you hit limits.
+    app_id: "${ADZUNA_APP_ID:-0f2b6a62}"
+    app_key: "${ADZUNA_APP_KEY:-4819e56863f9bb223b76374da67905d4}"
+    country: "in"
+    wheres:            # search each metro; Delhi NCR = Delhi + Noida + Gurgaon
+      - "Delhi"
+      - "Noida"
+      - "Gurgaon"
+    max_pages: 3
+    queries:
+      - "counsellor"
+      - "psychologist"
+      - "psychotherapist"
+      - "employee wellbeing"
+      - "corporate wellness"
+      - "EAP"
+      - "sexual health"
+      - "mental health trainer"
+      - "employee experience"
+      - "employee engagement"
+      - "people success"
+      - "learning and development"
+      - "instructional designer"
+      - "life coach"
+      - "health coach"
+      - "wellbeing coach"
+      - "public health associate"
+      - "mental health advisor"
+      - "sex therapist"
+      - "happiness executive"
+      - "junior counsellor"
+      - "student success"
+
+  # JSearch (RapidAPI) — aggregates Google for Jobs (LinkedIn, Indeed,
+  # Glassdoor, ZipRecruiter, company boards). The single most comprehensive
+  # source. Free tier: https://rapidapi.com/letscrape-6bRBa3QguO5/api/jsearch
+  jsearch:
+    enabled: true
+    api_key: "${RAPIDAPI_KEY}"
+    country: "in"
+    locations:
+      - "Delhi, India"
+      - "Noida, India"
+      - "Gurgaon, India"
+    num_pages: 1
+    queries:
+      - "counselling psychologist"
+      - "counsellor"
+      - "psychotherapist"
+      - "EAP counsellor"
+      - "employee wellbeing"
+      - "corporate wellness"
+      - "mental health consultant"
+      - "sexual health counsellor"
+      - "relationship counsellor"
+      - "SEL facilitator"
+      - "employee experience"
+      - "employee engagement specialist"
+      - "learning and development"
+      - "instructional designer"
+      - "life coach"
+      - "health coach"
+      - "wellbeing coach"
+      - "programme associate mental health"
+      - "mental health advisor"
+      - "sex therapist"
+      - "happiness executive"
+      - "junior counsellor"
+      - "student success"
+
+  # Jooble — global aggregator with good India coverage. Instant free key:
+  # https://jooble.org/api/about
+  jooble:
+    enabled: true
+    api_key: "${JOOBLE_API_KEY}"
+    locations:
+      - "Delhi, India"
+      - "Noida, India"
+      - "Gurgaon, India"
+    queries:
+      - "counselling psychologist"
+      - "counsellor"
+      - "psychotherapist"
+      - "EAP counsellor"
+      - "employee wellbeing"
+      - "corporate wellness"
+      - "mental health consultant"
+      - "sexual health counsellor"
+      - "relationship counsellor"
+      - "mental health advisor"
+      - "sex therapist"
+      - "happiness executive"
+      - "junior counsellor"
+      - "student success"
+
+  # Careerjet — broad India aggregator (HTTP-only API). Free affiliate id:
+  # https://www.careerjet.com/partners/api/  →  export CAREERJET_AFFID
+  careerjet:
+    enabled: true
+    affid: "${CAREERJET_AFFID}"
+    locations: ["Delhi", "Noida", "Gurgaon"]
+    locale_code: "en_IN"
+    # The legacy API validates the Referer; set this to the site registered
+    # with your affiliate id if you get auth errors.
+    referer: "https://example.com"
+    pages: 1
+
+  # Per-company ATS boards, VERIFIED to resolve and to carry India/remote
+  # roles (probed with scripts/probe_ats.py). Add more after verifying.
+  # NOTE: most India-native startups (Amaha, YourDost, Intellect, Lissun,
+  # Rocket Health, Kaha Mind, Allo Health) do NOT use these ATSs — they are
+  # already covered by the jobspy + adzuna sources below.
+  greenhouse:
+    enabled: true
+    boards: []
+      # NOTE: the Greenhouse slug "wellthy" resolves to Wellthy (US eldercare
+      # concierge), NOT Wellthy Therapeutics (APAC/India) — confirmed via
+      # scripts/probe_ats.py, it only carries US-based roles. Removed until a
+      # correct India-relevant board is verified.
+      # Optional (mostly US-remote, licence-gated; enable if you want them):
+      # - "modernhealth"
+      # - "talkspace"
+  lever:
+    enabled: true
+    companies:
+      - "lyrahealth"     # Lyra Health — real Bengaluru/India "EAP Counsellor" roles
+  ashby:
+    enabled: true
+    orgs: []             # add slugs after verifying jobs.ashbyhq.com/<org>
+  smartrecruiters:       # slug from jobs.smartrecruiters.com/<company>
+    enabled: true
+    companies: []
+  recruitee:             # subdomain from <company>.recruitee.com
+    enabled: true
+    companies: []
+  workable:              # slug from apply.workable.com/<account>
+    enabled: true
+    accounts: []
+  # Generic RSS/Atom feeds — plug in ANY job feed (NGO boards, company careers
+  # feeds, or job-alert RSS) without a scraper. Each entry is a URL or
+  # {url, label, company}. ToS-safe: you subscribe to the feed, not scrape.
+  rss:
+    enabled: true
+    feeds: []
+    # e.g.
+    #   - { url: "https://example-ngo.org/jobs.rss", label: "example-ngo" }
+    #   - "https://another-board.com/feed.xml"
+
+  # Big-portal coverage. Requires: pip install python-jobspy (ToS caveat in README).
+  # Naukri is intentionally omitted: JobSpy's Naukri endpoint returns HTTP 406
+  # "recaptcha required" and only wastes time. Use Adzuna for India coverage.
+  jobspy:
+    enabled: true
+    # Glassdoor omitted: its scraper times out (~40s/query) and returns little.
+    sites: ["indeed", "linkedin", "google"]
+    locations:            # each city is scraped separately (slower with more)
+      - "Delhi, India"
+      - "Noida, India"
+      - "Gurgaon, India"
+    results_wanted: 30
+    country_indeed: "india"
+    linkedin_fetch_description: true
+    queries:
+      - "counselling psychologist"
+      - "counsellor"
+      - "psychotherapist"
+      - "EAP counsellor"
+      - "employee wellbeing"
+      - "corporate wellness"
+      - "mental health consultant"
+      - "sexual health counsellor"
+      - "psychosexual therapist"
+      - "relationship counsellor"
+      - "SEL facilitator"
+      - "life skills trainer"
+      # New clusters (kept modest — each adds queries x 4 cities x 3 sites):
+      - "employee experience"
+      - "learning and development"
+      - "wellbeing coach"
+      - "mental health advisor"
+      - "happiness executive"
+
+notify:
+  email:
+    enabled: false
+    smtp_host: "${SMTP_HOST}"
+    smtp_port: 587
+    smtp_user: "${SMTP_USER}"
+    smtp_password: "${SMTP_PASSWORD}"
+    from: "${SMTP_USER}"
+    to: ["${NOTIFY_EMAIL}"]
+  slack:
+    enabled: false
+    webhook_url: "${SLACK_WEBHOOK_URL}"
