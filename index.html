@@ -62,6 +62,7 @@
         </fieldset>
       </div>
       <div class="filter-actions">
+        <label class="group-toggle"><input id="group-by-family" type="checkbox" checked> Group by role family</label>
         <button type="reset" class="reset">Reset filters</button>
       </div>
     </form>
@@ -69,7 +70,7 @@
       <div><h2>Openings</h2><p id="count" role="status"></p></div>
       <label>Sort by
         <select id="sort" form="filters">
-          <option value="fit">Best match</option>
+          <option value="fit">Match score</option>
           <option value="experience">Lowest experience</option>
           <option value="pay">Highest stated pay</option>
           <option value="recent">Most recent</option>
