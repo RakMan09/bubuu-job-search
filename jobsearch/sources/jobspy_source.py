@@ -155,10 +155,10 @@ def _salary(row) -> str:
     if currency == "INR" and 0 < (hi or lo or 0) < 100 and str(interval) in {"yearly", "monthly"}:
         return ""  # Some feeds return small INR figures with an unspecified multiplier.
     if lo and hi and lo != hi:
-        return f"{currency} {lo:g} - {hi:g} {interval}".strip()
+        return f"{currency} {lo:,.2f} - {hi:,.2f} {interval}".strip()
     if lo:
         prefix = "From " if hi is None else ""
-        return f"{prefix}{currency} {lo:g} {interval}".strip()
+        return f"{prefix}{currency} {lo:,.2f} {interval}".strip()
     if hi:
-        return f"Up to {currency} {hi:g} {interval}".strip()
+        return f"Up to {currency} {hi:,.2f} {interval}".strip()
     return ""

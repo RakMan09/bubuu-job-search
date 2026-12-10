@@ -70,6 +70,10 @@ def monthly_salary(text: str) -> dict | None:
         period = (period or "").lower()
         low_unit, high_unit = (low_unit or "").lower(), (high_unit or "").lower()
         unit = high_unit or low_unit
+        if unit.startswith(("lakh", "lac", "lpa")) and any(
+            Decimal(value.replace(",", "")) >= 1000 for value in (low, high) if value
+        ):
+            continue  # The posting combines a full rupee amount with a lakh multiplier.
         yearly = re.search(r"annum|year|lpa|annually", period) or unit.startswith(("lakh", "lac", "lpa"))
         if (
             not (yearly or "month" in period or re.fullmatch(r"[ /p.]*m(?:o)?", period))

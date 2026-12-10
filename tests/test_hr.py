@@ -56,7 +56,7 @@ def test_monthly_inr(value, basis, low, high):
 
 @pytest.mark.parametrize("value", [
     "Expected salary", "₹40,000", "USD 45,000 per year", "₹10,000 per week",
-    "Estimated salary INR 50,000 monthly", "CTC INR 50k per month and INR 39k in hand",
+    "CTC: Up to ₹3,00,000 LPA", "Estimated salary INR 50,000 monthly", "CTC INR 50k per month and INR 39k in hand",
 ])
 def test_ambiguous_or_non_monthly_salary(value):
     assert monthly_salary(value) is None
