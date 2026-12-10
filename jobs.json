@@ -11,6 +11,32 @@
   },
   "jobs": [
     {
+      "title": "Walk-in || US IT Recruiter",
+      "company": "Sysmind",
+      "role": "Recruiter",
+      "title_match": "Target title",
+      "region": "Noida",
+      "location": "Noida, India",
+      "url": "https://www.naukri.com/job-listings-us-it-recruiter-sysmind-noida-1-to-5-years-101226026582",
+      "source": "naukri",
+      "posted_at": "2026-12-10",
+      "pay": {
+        "basis": "advertised",
+        "min": 41666.67,
+        "max": 83333.33
+      },
+      "pay_text": "INR 500000 - 1,000,000 yearly",
+      "pay_confirmed": false,
+      "working_days": 5,
+      "schedule": "5 Days a Week",
+      "experience": 1,
+      "expectations": [
+        "**Senior US IT Technical Recruiter | US Staffing | Technical Recruitment**",
+        "**Experience: 1-5 Years**"
+      ],
+      "last_seen": "2026-12-10"
+    },
+    {
       "title": "US Recruiter",
       "company": "Ecliptic Insight Ventures",
       "role": "Recruiter",
@@ -33,28 +59,6 @@
       "expectations": [
         "not US It recruiter only we are hiring US RecruiterJob Description – US Recruiter",
         "**Position:** US Recruiter"
-      ],
-      "last_seen": "2026-12-10"
-    },
-    {
-      "title": "Walk-in || US IT Recruiter",
-      "company": "Sysmind",
-      "role": "Recruiter",
-      "title_match": "Target title",
-      "region": "Noida",
-      "location": "Noida, India",
-      "url": "https://www.naukri.com/job-listings-us-it-recruiter-sysmind-noida-1-to-5-years-101226026582",
-      "source": "naukri",
-      "posted_at": "2026-12-10",
-      "pay": null,
-      "pay_text": "INR 500000 - 1e+06 yearly",
-      "pay_confirmed": false,
-      "working_days": 5,
-      "schedule": "5 Days a Week",
-      "experience": 1,
-      "expectations": [
-        "**Senior US IT Technical Recruiter | US Staffing | Technical Recruitment**",
-        "**Experience: 1-5 Years**"
       ],
       "last_seen": "2026-12-10"
     },
@@ -193,6 +197,58 @@
       "schedule": "",
       "experience": 0,
       "expectations": [],
+      "last_seen": "2026-12-10"
+    },
+    {
+      "title": "Recruiter",
+      "company": "Navan",
+      "role": "Recruiter",
+      "title_match": "Target title",
+      "region": "Gurgaon",
+      "location": "Gurgaon, India",
+      "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349579772",
+      "source": "glassdoor",
+      "posted_at": "2026-12-09",
+      "pay": {
+        "basis": "advertised",
+        "min": 70833.33,
+        "max": 83333.33
+      },
+      "pay_text": "INR 850000 - 1,000,000 yearly",
+      "pay_confirmed": false,
+      "working_days": null,
+      "schedule": "",
+      "experience": null,
+      "expectations": [
+        "We are seeking an exceptional Recruiter to source, attract, and hire top talent across technical and non-technical roles.",
+        "You'll manage full-cycle recruitment, with a strong focus on customer service and high-volume hiring."
+      ],
+      "last_seen": "2026-12-10"
+    },
+    {
+      "title": "Technical Recruiter",
+      "company": "SDG Corporation",
+      "role": "Recruiter",
+      "title_match": "Target title",
+      "region": "Noida",
+      "location": "Noida, India",
+      "url": "https://www.naukri.com/job-listings-technical-recruiter-sdg-corporation-noida-5-to-8-years-161126004310",
+      "source": "naukri",
+      "posted_at": "2026-12-09",
+      "pay": {
+        "basis": "advertised",
+        "min": 66666.67,
+        "max": 91666.67
+      },
+      "pay_text": "INR 800000 - 1,100,000 yearly",
+      "pay_confirmed": false,
+      "working_days": null,
+      "schedule": "",
+      "experience": null,
+      "expectations": [
+        "* Strong experience in end-to-end technology hiring especially for product development environment.",
+        "* Understanding the requirements as regards the job profile and specifications of the company."
+      ],
       "last_seen": "2026-12-10"
     },
     {
@@ -898,11 +954,7 @@
       "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010350141280",
       "source": "glassdoor",
       "posted_at": "2026-12-10",
-      "pay": {
-        "basis": "advertised",
-        "min": null,
-        "max": 2500000000.0
-      },
+      "pay": null,
       "pay_text": "**CTC:** Up to ₹3,00,000 LPA",
       "pay_confirmed": false,
       "working_days": null,
@@ -1001,28 +1053,6 @@
       "schedule": "",
       "experience": null,
       "expectations": [],
-      "last_seen": "2026-12-10"
-    },
-    {
-      "title": "Technical Recruiter",
-      "company": "SDG Corporation",
-      "role": "Recruiter",
-      "title_match": "Target title",
-      "region": "Noida",
-      "location": "Noida, India",
-      "url": "https://www.naukri.com/job-listings-technical-recruiter-sdg-corporation-noida-5-to-8-years-161126004310",
-      "source": "naukri",
-      "posted_at": "2026-12-09",
-      "pay": null,
-      "pay_text": "INR 800000 - 1.1e+06 yearly",
-      "pay_confirmed": false,
-      "working_days": null,
-      "schedule": "",
-      "experience": null,
-      "expectations": [
-        "* Strong experience in end-to-end technology hiring especially for product development environment.",
-        "* Understanding the requirements as regards the job profile and specifications of the company."
-      ],
       "last_seen": "2026-12-10"
     },
     {
@@ -1176,28 +1206,6 @@
       "expectations": [
         "We empower portfolio managers to build their teams and strategies independently while providing the economies of scale that come from a large, global organization.",
         "Our Business Support teams are essential to building and maintaining the platform that powers everything we do — combining market access, data, compute, and research infrastructure with risk management, compliance, and a"
-      ],
-      "last_seen": "2026-12-10"
-    },
-    {
-      "title": "Recruiter",
-      "company": "Navan",
-      "role": "Recruiter",
-      "title_match": "Target title",
-      "region": "Gurgaon",
-      "location": "Gurgaon, India",
-      "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349579772",
-      "source": "glassdoor",
-      "posted_at": "2026-12-09",
-      "pay": null,
-      "pay_text": "INR 850000 - 1e+06 yearly",
-      "pay_confirmed": false,
-      "working_days": null,
-      "schedule": "",
-      "experience": null,
-      "expectations": [
-        "We are seeking an exceptional Recruiter to source, attract, and hire top talent across technical and non-technical roles.",
-        "You'll manage full-cycle recruitment, with a strong focus on customer service and high-volume hiring."
       ],
       "last_seen": "2026-12-10"
     },
