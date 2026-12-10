@@ -302,6 +302,8 @@ def normalize_feed(data: dict, config: Config) -> dict:
             continue
         row["role_family"] = family_for(row["role"], config)
         row.setdefault("evidence", legacy_evidence(row))
+        if row["source"] == "adzuna":
+            row["adzuna_attribution"] = True
         row.update(score_job(row, target_pay))
         normalized.append(row)
     return {
@@ -337,6 +339,8 @@ def preserve_details(row: dict, old: dict, config: Config) -> dict | None:
     def copy_evidence(field):
         if field in other_evidence:
             row["evidence"][field] = other_evidence[field]
+            if old.get("adzuna_attribution") or old["source"] == "adzuna":
+                row["adzuna_attribution"] = True
 
     if pay_quality(old) > pay_quality(row):
         row.update({field: old[field] for field in ("pay", "pay_text", "pay_confirmed")})
@@ -347,8 +351,10 @@ def preserve_details(row: dict, old: dict, config: Config) -> dict | None:
     if row["experience"] is None:
         row.update({field: old[field] for field in ("experience", "experience_max", "experience_open", "experience_band")})
         copy_evidence("experience")
-    if not row["expectations"]:
+    if not row["expectations"] and old["expectations"]:
         row["expectations"] = old["expectations"]
+        if old.get("adzuna_attribution") or old["source"] == "adzuna":
+            row["adzuna_attribution"] = True
     if not acceptable_workweek(row["working_days"], row["pay"], row["pay_confirmed"], config):
         return None
     row.update(score_job(row, config.raw["hr"].get("score_target_pay", 40000)))
@@ -404,6 +410,7 @@ def evaluate(job: Job, config: Config) -> dict | None:
         "location": job.location,
         "url": job.url,
         "source": job.source.removeprefix("jobspy:"),
+        "adzuna_attribution": job.source == "adzuna",
         "employer_watch": job.employer_watch,
         "employment_type": job.employment_type,
         "evidence": listing_evidence(job, lines, evidence or job.salary, schedule, requirement),

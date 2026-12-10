@@ -95,7 +95,7 @@ sources:
     max_pages: 1
     queries: &api_queries [HR Executive, HR Recruiter, Talent Acquisition, HR Generalist, Recruitment, HR Operations, HR Intern, Human Resources, People Operations, EAP Counsellor, Learning and Development, Employee Engagement]
   jsearch:
-    enabled: true
+    enabled: false
     direct_api_key: "${JSEARCH_API_KEY}"
     api_key: "${RAPIDAPI_KEY}"
     country: in

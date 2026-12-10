@@ -60,7 +60,9 @@ For shortlisted official postings, the runner reads [JobPosting metadata](https:
 
 ### Compare aggregators
 
-The runner already supports Careerjet, JSearch, Jooble, and Adzuna. JSearch accepts an OpenWeb Ninja key in `JSEARCH_API_KEY` or a RapidAPI key in `RAPIDAPI_KEY`. Keep credentials in the local environment.
+Jooble and Adzuna run on every normal refresh when `JOOBLE_API_KEY`, `ADZUNA_APP_ID`, and `ADZUNA_APP_KEY` are exported in the Terminal that starts the runner. If the runner is already open, stop it with **Ctrl+C** and restart it from that Terminal. The public dashboard includes a linked Adzuna attribution on each listing that uses its data.
+
+JSearch is paused in the main search configuration. Its pilot still accepts an OpenWeb Ninja key in `JSEARCH_API_KEY` or a RapidAPI key in `RAPIDAPI_KEY` when explicitly selected. Keep credentials in the local environment.
 
 ```bash
 .venv/bin/python -m jobsearch.aggregator_pilot --locations Delhi Gurgaon Noida --queries 'HR Recruiter' 'EAP Counsellor' 'Talent Acquisition Associate'
