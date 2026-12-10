@@ -18,6 +18,12 @@ const unbounded = payStops.length;
 let selectedRegion = regionNames[0];
 let snapshot = null;
 
+function sourceName(source) {
+  const [provider, board] = source.split(":");
+  const platforms = {lever: "Lever", workable: "Workable", greenhouse: "Greenhouse", ashby: "Ashby"};
+  return sourceNames[source] ?? (board && platforms[provider] ? `${platforms[provider]} · ${board}` : source);
+}
+
 function element(tag, content, className) {
   const node = document.createElement(tag);
   if (content) node.textContent = content;
@@ -66,6 +72,73 @@ function fact(label, value, note) {
   return cell;
 }
 
+const evidenceNames = {
+  pay: "Pay", workweek: "Workweek", experience: "Experience", location: "Location",
+  work_mode: "Work arrangement", posted_at: "Posting date", employment_type: "Employment type",
+};
+
+function jobDetails(job) {
+  const entries = Object.entries(job.evidence ?? {});
+  if (!entries.length && !job.expectations?.length) return null;
+  const details = element("details", "", "job-evidence");
+  details.append(element("summary", entries.length ? "Job details and evidence" : "Job details"));
+  if (entries.length) {
+    const fields = element("dl", "", "evidence-fields");
+    for (const [field, record] of entries) {
+      fields.append(element("dt", evidenceNames[field] ?? field));
+      const value = element("dd", record.text);
+      const link = element("a", record.kind);
+      if (/^https?:\/\//i.test(record.url)) {
+        link.href = record.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.setAttribute("aria-label", `${evidenceNames[field] ?? field} evidence for ${job.title}`);
+        value.append(link);
+      }
+      fields.append(value);
+    }
+    details.append(fields);
+  }
+  if (job.expectations?.length) {
+    const excerpts = element("ul");
+    for (const item of job.expectations) excerpts.append(element("li", item));
+    details.append(excerpts);
+  }
+  return details;
+}
+
+function renderEmployers(entries) {
+  if (!entries?.length) return;
+  byId("employer-watchlist").hidden = false;
+  const auto = entries.filter(entry => entry.provider).length;
+  byId("employer-summary").textContent = `Employer watchlist · ${auto} automatic · ${entries.length - auto} manual`;
+  const groups = new Map();
+  for (const entry of entries) {
+    if (!groups.has(entry.category)) groups.set(entry.category, []);
+    groups.get(entry.category).push(entry);
+  }
+  byId("employer-groups").replaceChildren(...Array.from(groups, ([category, employers]) => {
+    const section = element("section", "", "employer-group");
+    const list = element("ul");
+    for (const employer of employers) {
+      const row = element("li");
+      const link = element("a", employer.name);
+      if (/^https?:\/\//i.test(employer.url)) {
+        link.href = employer.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      }
+      const status = employer.status === "manual" ? "Manual" : employer.status === "checked"
+        ? `Automatic · ${employer.matches || 0} matching ${employer.matches === 1 ? "job" : "jobs"}`
+        : "Automatic · feed returned no data";
+      row.append(link, element("small", status));
+      list.append(row);
+    }
+    section.append(element("h3", category), list);
+    return section;
+  }));
+}
+
 function jobRow(job) {
   const row = element("article", "", "job-row");
   const info = element("div", "", "job-info");
@@ -74,13 +147,11 @@ function jobRow(job) {
   if (job.region === "Location Unspecified") location = "Location unspecified";
   if (job.region === "Remote" && !/remote/i.test(location)) location = `Remote · ${location}`;
   info.append(element("p", [job.company, location].filter(Boolean).join(" · "), "location"));
-  if (job.expectations?.length) {
-    const details = element("details");
-    const list = element("ul");
-    for (const item of job.expectations) list.append(element("li", item));
-    details.append(element("summary", "Job details"), list);
-    info.append(details);
+  if (job.employer_watch || job.employment_type) {
+    info.append(element("small", [job.employer_watch ? "Employer feed" : "", job.employment_type].filter(Boolean).join(" · ")));
   }
+  const details = jobDetails(job);
+  if (details) info.append(details);
   const score = element("details", "", "job-score");
   const breakdown = job.score_breakdown;
   if (breakdown) {
@@ -97,7 +168,7 @@ function jobRow(job) {
     link.setAttribute("aria-label", `View original listing for ${job.title}`);
     action.append(link);
   }
-  action.append(element("small", [sourceNames[job.source] ?? job.source, job.posted_at].filter(Boolean).join(" · ")));
+  action.append(element("small", [sourceName(job.source), job.posted_at].filter(Boolean).join(" · ")));
   row.append(
     info,
     score,
@@ -154,14 +225,14 @@ function updatePayLabels(event) {
 
 function filteredJobs() {
   const query = byId("query").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const filters = Object.fromEntries(["family", "role", "experience", "schedule", "pay-type", "source"]
+  const filters = Object.fromEntries(["family", "role", "experience", "schedule", "pay-type", "source", "direct"]
     .map(key => [key, byId(key).value]));
   const bounds = payBounds();
   const payRangeActive = bounds.min > 0 || bounds.max < Infinity;
   return snapshot.jobs.filter(job => {
     const schedule = job.working_days?.toString() ?? (job.schedule ? "variable" : "unknown");
     const experience = job.experience_band ?? "unknown";
-    const source = sourceNames[job.source] ?? job.source;
+    const source = sourceName(job.source);
     const text = [job.title, job.company, job.location, job.region, job.role, job.role_family, source,
       ...(job.expectations ?? [])].join(" ").toLowerCase();
     const payType = job.pay_confirmed ? "confirmed" : job.pay ? "advertised" : "unknown";
@@ -171,6 +242,7 @@ function filteredJobs() {
       (!filters.experience || experience === filters.experience) &&
       (!filters.schedule || schedule === filters.schedule) &&
       (!filters.source || job.source === filters.source) &&
+      (!filters.direct || Boolean(job.employer_watch)) &&
       (!filters["pay-type"] || payType === filters["pay-type"]) &&
       (!payRangeActive || (job.pay && (job.pay.min ?? 0) <= bounds.max && (job.pay.max ?? Infinity) >= bounds.min)) &&
       query.every(term => text.includes(term));
@@ -242,12 +314,13 @@ async function start() {
     }).format(new Date(snapshot.updated_at));
     byId("updated").textContent = updated ? `Last refreshed ${updated} IST` : "Waiting for the first scan";
     byId("criteria").textContent = `The score gives up to 40 points for pay, 25 for workweek, 20 for experience, and 15 for location. The monthly pay target is ${inr.format(snapshot.score_target_pay ?? 40000)}. The take-home cutoff is above ${inr.format(snapshot.minimum_take_home)}, or at least ${inr.format(snapshot.six_day_minimum_take_home)} for six-day roles.`;
-    const sources = Object.keys(snapshot.sources).map(name => sourceNames[name] ?? name);
+    const sources = Object.keys(snapshot.sources).map(name => sourceName(name));
     if (sources.length) byId("sources").textContent = `Sources in the latest scan: ${sources.join(", ")}.`;
     const families = new Set([...Object.keys(snapshot.role_families ?? {}),
       ...snapshot.jobs.map(job => job.role_family).filter(Boolean)]);
     populateSelect(byId("family"), Array.from(families));
-    populateSelect(byId("source"), Array.from(new Set(snapshot.jobs.map(job => job.source))).sort(), name => sourceNames[name] ?? name);
+    populateSelect(byId("source"), Array.from(new Set(snapshot.jobs.map(job => job.source))).sort(), name => sourceName(name));
+    renderEmployers(snapshot.employer_watchlist);
     populateRoles();
     renderRegions();
     render();

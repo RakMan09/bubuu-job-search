@@ -17,6 +17,11 @@
     </div>
   </header>
   <main class="wrap">
+    <details id="employer-watchlist" class="employer-watchlist" hidden>
+      <summary id="employer-summary">Employer watchlist</summary>
+      <p>Automatic feeds add eligible openings to the dashboard. Manual entries link to the employer’s own listings.</p>
+      <div id="employer-groups"></div>
+    </details>
     <form id="filters" aria-label="Filter job listings">
       <div id="regions" class="regions" role="group" aria-label="Location"></div>
       <div class="filter-fields">
@@ -53,6 +58,9 @@
           </select>
         </label>
         <label>Source <select id="source"><option value="">All sources</option></select></label>
+        <label>Employer feed
+          <select id="direct"><option value="">Any employer</option><option value="direct">Watchlist feeds only</option></select>
+        </label>
         <fieldset class="pay-range">
           <legend>Monthly pay range</legend>
           <label for="pay-min">Minimum <output id="pay-min-label" for="pay-min"></output></label>

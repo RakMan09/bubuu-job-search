@@ -75,3 +75,15 @@ footer { padding-block: 1.1rem 2rem; font-size: .9rem; }
   .job-action { display: flex; align-items: baseline; flex-wrap: wrap; gap: .35rem .8rem; }
   .mobile-label { position: static; width: auto; height: auto; clip-path: none; display: block; font-size: .85rem; font-weight: 600; color: var(--muted); margin-bottom: .2rem; }
 }
+
+.employer-watchlist { margin-top: 1.2rem; border: 1px solid var(--border); background: white; border-radius: .65rem; padding: .85rem 1rem; }
+.employer-watchlist p { color: var(--muted); margin: .65rem 0; }
+#employer-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .9rem; }
+.employer-group h3 { font-size: .92rem; margin: .3rem 0; }
+.employer-group ul { margin: .25rem 0; padding-left: 0; list-style: none; }
+.employer-group li { margin: .4rem 0; }
+.employer-group a, .evidence-fields a { color: var(--green); text-underline-offset: .15rem; }
+.evidence-fields { display: grid; gap: .2rem; margin: .45rem 0; }
+.evidence-fields dt { font-weight: 700; }
+.evidence-fields dd { margin: 0 0 .3rem; }
+.evidence-fields a { display: block; font-size: .82rem; }

@@ -1,13 +1,177 @@
 {
-  "updated_at": "2026-12-10T22:25:38+00:00",
+  "updated_at": "2026-12-10T23:07:34+00:00",
   "minimum_take_home": 35000,
   "six_day_minimum_take_home": 50000,
   "sources": {
-    "glassdoor": 95,
-    "indeed": 80,
-    "linkedin": 29,
-    "naukri": 96
+    "careerjet": 45,
+    "lever:lyrahealth": 1,
+    "lever:paytm": 9,
+    "lever:paytmpayments": 6,
+    "workable:intellecthq": 1
   },
+  "employer_watchlist": [
+    {
+      "name": "Lyra Health",
+      "url": "https://jobs.lever.co/lyrahealth?location=India",
+      "category": "EAP & wellbeing",
+      "provider": "lever",
+      "status": "checked",
+      "checked_at": "2026-12-10T23:07:19+00:00",
+      "listings": 394,
+      "matches": 0
+    },
+    {
+      "name": "Intellect",
+      "url": "https://apply.workable.com/intellecthq/",
+      "category": "EAP & wellbeing",
+      "provider": "workable",
+      "status": "checked",
+      "checked_at": "2026-12-10T23:07:19+00:00",
+      "listings": 401,
+      "matches": 0
+    },
+    {
+      "name": "1to1help",
+      "url": "https://www.1to1help.com/careers",
+      "category": "EAP & wellbeing",
+      "provider": null,
+      "status": "manual",
+      "checked_at": null,
+      "listings": 0,
+      "matches": 0
+    },
+    {
+      "name": "Amaha",
+      "url": "https://www.amahahealth.com/careers/",
+      "category": "EAP & wellbeing",
+      "provider": null,
+      "status": "manual",
+      "checked_at": null,
+      "listings": 0,
+      "matches": 0
+    },
+    {
+      "name": "YourDOST",
+      "url": "https://yourdost.com/jobs",
+      "category": "EAP & wellbeing",
+      "provider": null,
+      "status": "manual",
+      "checked_at": null,
+      "listings": 0,
+      "matches": 0
+    },
+    {
+      "name": "EAP India",
+      "url": "https://www.eap-india.com/associates/",
+      "category": "EAP & wellbeing",
+      "provider": null,
+      "status": "manual",
+      "checked_at": null,
+      "listings": 0,
+      "matches": 0
+    },
+    {
+      "name": "Max Healthcare",
+      "url": "https://www.maxhealthcare.in/career",
+      "category": "Healthcare",
+      "provider": null,
+      "status": "manual",
+      "checked_at": null,
+      "listings": 0,
+      "matches": 0
+    },
+    {
+      "name": "Fortis Healthcare",
+      "url": "https://fa-ermg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs",
+      "category": "Healthcare",
+      "provider": null,
+      "status": "manual",
+      "checked_at": null,
+      "listings": 0,
+      "matches": 0
+    },
+    {
+      "name": "Randstad India",
+      "url": "https://www.randstad.in/jobs/",
+      "category": "Staffing",
+      "provider": null,
+      "status": "manual",
+      "checked_at": null,
+      "listings": 0,
+      "matches": 0
+    },
+    {
+      "name": "Adecco India",
+      "url": "https://www.adecco.com/en-in",
+      "category": "Staffing",
+      "provider": null,
+      "status": "manual",
+      "checked_at": null,
+      "listings": 0,
+      "matches": 0
+    },
+    {
+      "name": "Paytm",
+      "url": "https://jobs.lever.co/paytm",
+      "category": "NCR employers",
+      "provider": "lever",
+      "status": "checked",
+      "checked_at": "2026-12-10T23:07:19+00:00",
+      "listings": 189,
+      "matches": 2
+    },
+    {
+      "name": "Paytm Payments Services",
+      "url": "https://jobs.lever.co/paytmpayments",
+      "category": "NCR employers",
+      "provider": "lever",
+      "status": "checked",
+      "checked_at": "2026-12-10T23:07:19+00:00",
+      "listings": 1203,
+      "matches": 0
+    },
+    {
+      "name": "Innovaccer",
+      "url": "https://innovaccer.com/careers/jobs",
+      "category": "NCR employers",
+      "provider": null,
+      "status": "manual",
+      "checked_at": null,
+      "listings": 0,
+      "matches": 0
+    },
+    {
+      "name": "Urban Company",
+      "url": "https://careers.urbancompany.com/",
+      "category": "NCR employers",
+      "provider": null,
+      "status": "manual",
+      "checked_at": null,
+      "listings": 0,
+      "matches": 0
+    },
+    {
+      "name": "Gartner Gurgaon",
+      "url": "https://jobs.gartner.com/locations/gurgaon/",
+      "category": "NCR employers",
+      "provider": null,
+      "status": "manual",
+      "checked_at": null,
+      "listings": 0,
+      "matches": 0
+    },
+    {
+      "name": "ZS India",
+      "url": "https://www.zs.com/careers/where-we-work/india",
+      "category": "NCR employers",
+      "provider": null,
+      "status": "manual",
+      "checked_at": null,
+      "listings": 0,
+      "matches": 0
+    }
+  ],
+  "score_target_pay": 40000,
   "jobs": [
     {
       "title": "Walk-in || US IT Recruiter",
@@ -44,6 +208,28 @@
         "workweek": 25,
         "experience": 20,
         "location": 6
+      },
+      "evidence": {
+        "pay": {
+          "kind": "Saved listing field",
+          "text": "INR 500,000.00 - 1,000,000.00 yearly",
+          "url": "https://www.naukri.com/job-listings-us-it-recruiter-sysmind-noida-1-to-5-years-101226026582"
+        },
+        "workweek": {
+          "kind": "Saved listing field",
+          "text": "5 Days a Week",
+          "url": "https://www.naukri.com/job-listings-us-it-recruiter-sysmind-noida-1-to-5-years-101226026582"
+        },
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Noida, India",
+          "url": "https://www.naukri.com/job-listings-us-it-recruiter-sysmind-noida-1-to-5-years-101226026582"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-10",
+          "url": "https://www.naukri.com/job-listings-us-it-recruiter-sysmind-noida-1-to-5-years-101226026582"
+        }
       }
     },
     {
@@ -81,6 +267,28 @@
         "workweek": 25,
         "experience": 20,
         "location": 3
+      },
+      "evidence": {
+        "pay": {
+          "kind": "Saved listing field",
+          "text": "INR 30000 - 60000 monthly",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349377338"
+        },
+        "workweek": {
+          "kind": "Saved listing field",
+          "text": "5 Days a Week",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349377338"
+        },
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Ghaziabad, India",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349377338"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-09",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349377338"
+        }
       }
     },
     {
@@ -114,6 +322,23 @@
         "workweek": 25,
         "experience": 20,
         "location": 9
+      },
+      "evidence": {
+        "workweek": {
+          "kind": "Saved listing field",
+          "text": "Working Days - 5 Days",
+          "url": "https://www.naukri.com/job-listings-hr-executive-recruiter-smartcall-infotech-gurugram-1-to-2-years-091226025447"
+        },
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Gurugram(Hero Honda Chowk), India",
+          "url": "https://www.naukri.com/job-listings-hr-executive-recruiter-smartcall-infotech-gurugram-1-to-2-years-091226025447"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-09",
+          "url": "https://www.naukri.com/job-listings-hr-executive-recruiter-smartcall-infotech-gurugram-1-to-2-years-091226025447"
+        }
       }
     },
     {
@@ -148,6 +373,23 @@
         "workweek": 8,
         "experience": 20,
         "location": 3
+      },
+      "evidence": {
+        "pay": {
+          "kind": "Saved listing field",
+          "text": "INR 550000 - 750000 yearly",
+          "url": "https://www.naukri.com/job-listings-hr-executive-payroll-f-f-consulting-services-delhi-ncr-1-to-3-years-101226931928"
+        },
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Delhi / NCR(Sector 26), India",
+          "url": "https://www.naukri.com/job-listings-hr-executive-payroll-f-f-consulting-services-delhi-ncr-1-to-3-years-101226931928"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-10",
+          "url": "https://www.naukri.com/job-listings-hr-executive-payroll-f-f-consulting-services-delhi-ncr-1-to-3-years-101226931928"
+        }
       }
     },
     {
@@ -185,6 +427,23 @@
         "workweek": 8,
         "experience": 20,
         "location": 6
+      },
+      "evidence": {
+        "pay": {
+          "kind": "Saved listing field",
+          "text": "INR 400,000.00 - 700,000.00 yearly",
+          "url": "https://www.naukri.com/job-listings-it-recruiter-tgh-software-solutions-noida-hyderabad-1-to-4-years-101226039067"
+        },
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Noida(Sector 62), Hyderabad(Raidurgam), India",
+          "url": "https://www.naukri.com/job-listings-it-recruiter-tgh-software-solutions-noida-hyderabad-1-to-4-years-101226039067"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-10",
+          "url": "https://www.naukri.com/job-listings-it-recruiter-tgh-software-solutions-noida-hyderabad-1-to-4-years-101226039067"
+        }
       }
     },
     {
@@ -222,6 +481,23 @@
         "workweek": 8,
         "experience": 20,
         "location": 12
+      },
+      "evidence": {
+        "pay": {
+          "kind": "Saved listing field",
+          "text": "INR 250000 - 600000 yearly",
+          "url": "https://www.naukri.com/job-listings-hr-executive-and-recruiter-slay-pilates-new-delhi-0-to-3-years-101226034118"
+        },
+        "location": {
+          "kind": "Saved listing field",
+          "text": "New Delhi(Green Park Extension), India",
+          "url": "https://www.naukri.com/job-listings-hr-executive-and-recruiter-slay-pilates-new-delhi-0-to-3-years-101226034118"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-10",
+          "url": "https://www.naukri.com/job-listings-hr-executive-and-recruiter-slay-pilates-new-delhi-0-to-3-years-101226034118"
+        }
       }
     },
     {
@@ -259,6 +535,23 @@
         "workweek": 8,
         "experience": 20,
         "location": 6
+      },
+      "evidence": {
+        "pay": {
+          "kind": "Saved listing field",
+          "text": "INR 30000 - 38000 monthly",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010350446634"
+        },
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Noida, India",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010350446634"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-10",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010350446634"
+        }
       }
     },
     {
@@ -293,6 +586,23 @@
         "workweek": 8,
         "experience": 20,
         "location": 9
+      },
+      "evidence": {
+        "pay": {
+          "kind": "Saved listing field",
+          "text": "INR 300,000.00 - 500,000.00 yearly",
+          "url": "https://www.naukri.com/job-listings-talent-acquisition-assistant-executive-atl-battery-technology-gurugram-sohna-1-to-2-years-101226010758"
+        },
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Gurugram, Sohna, India",
+          "url": "https://www.naukri.com/job-listings-talent-acquisition-assistant-executive-atl-battery-technology-gurugram-sohna-1-to-2-years-101226010758"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-10",
+          "url": "https://www.naukri.com/job-listings-talent-acquisition-assistant-executive-atl-battery-technology-gurugram-sohna-1-to-2-years-101226010758"
+        }
       }
     },
     {
@@ -326,6 +636,23 @@
         "workweek": 25,
         "experience": 20,
         "location": 3
+      },
+      "evidence": {
+        "workweek": {
+          "kind": "Saved listing field",
+          "text": "5 Days Working",
+          "url": "https://www.naukri.com/job-listings-hr-recruiter-xz-services-faridabad-0-to-2-years-041226027974"
+        },
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Faridabad, India",
+          "url": "https://www.naukri.com/job-listings-hr-recruiter-xz-services-faridabad-0-to-2-years-041226027974"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-04",
+          "url": "https://www.naukri.com/job-listings-hr-recruiter-xz-services-faridabad-0-to-2-years-041226027974"
+        }
       }
     },
     {
@@ -363,6 +690,23 @@
         "workweek": 8,
         "experience": 20,
         "location": 6
+      },
+      "evidence": {
+        "pay": {
+          "kind": "Saved listing field",
+          "text": "INR 350000 - 850000 yearly",
+          "url": "https://www.naukri.com/job-listings-us-it-recruiter-primus-global-technologies-noida-bengaluru-greater-noida-1-to-6-years-141126000353"
+        },
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Noida, Bengaluru, Greater Noida, India",
+          "url": "https://www.naukri.com/job-listings-us-it-recruiter-primus-global-technologies-noida-bengaluru-greater-noida-1-to-6-years-141126000353"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-09",
+          "url": "https://www.naukri.com/job-listings-us-it-recruiter-primus-global-technologies-noida-bengaluru-greater-noida-1-to-6-years-141126000353"
+        }
       }
     },
     {
@@ -400,6 +744,23 @@
         "workweek": 8,
         "experience": 4,
         "location": 6
+      },
+      "evidence": {
+        "pay": {
+          "kind": "Saved listing field",
+          "text": "INR 600000 - 700000 monthly",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349156335"
+        },
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Noida, India",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349156335"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-09",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349156335"
+        }
       }
     },
     {
@@ -437,6 +798,23 @@
         "workweek": 8,
         "experience": 20,
         "location": 9
+      },
+      "evidence": {
+        "pay": {
+          "kind": "Saved listing field",
+          "text": "INR 200000 - 450000 yearly",
+          "url": "https://www.naukri.com/job-listings-recruiter-specialist-compass-group-gurugram-1-to-3-years-101226017769"
+        },
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Gurugram, India",
+          "url": "https://www.naukri.com/job-listings-recruiter-specialist-compass-group-gurugram-1-to-3-years-101226017769"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-10",
+          "url": "https://www.naukri.com/job-listings-recruiter-specialist-compass-group-gurugram-1-to-3-years-101226017769"
+        }
       }
     },
     {
@@ -474,6 +852,23 @@
         "workweek": 8,
         "experience": 20,
         "location": 9
+      },
+      "evidence": {
+        "pay": {
+          "kind": "Saved listing field",
+          "text": "INR 15,000.00 - 40,000.00 monthly",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349148291"
+        },
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Gurgaon, India",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349148291"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-09",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349148291"
+        }
       }
     },
     {
@@ -511,6 +906,23 @@
         "workweek": 8,
         "experience": 4,
         "location": 9
+      },
+      "evidence": {
+        "pay": {
+          "kind": "Saved listing field",
+          "text": "INR 850000 - 1,000,000 yearly",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349579772"
+        },
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Gurgaon, India",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349579772"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-09",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349579772"
+        }
       }
     },
     {
@@ -544,6 +956,18 @@
         "workweek": 8,
         "experience": 20,
         "location": 15
+      },
+      "evidence": {
+        "location": {
+          "kind": "Saved listing field",
+          "text": "India",
+          "url": "https://www.naukri.com/job-listings-sourcing-recruiter-fresher-neervision-tech-hyderabad-0-to-1-years-101226023067"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-10",
+          "url": "https://www.naukri.com/job-listings-sourcing-recruiter-fresher-neervision-tech-hyderabad-0-to-1-years-101226023067"
+        }
       }
     },
     {
@@ -577,6 +1001,13 @@
         "workweek": 8,
         "experience": 20,
         "location": 15
+      },
+      "evidence": {
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-08",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010348000907"
+        }
       }
     },
     {
@@ -610,6 +1041,18 @@
         "workweek": 8,
         "experience": 20,
         "location": 15
+      },
+      "evidence": {
+        "location": {
+          "kind": "Saved listing field",
+          "text": "India",
+          "url": "https://www.naukri.com/job-listings-talent-acquisition-intern-work-from-home-apply-now-oxygent-consulting-services-noida-0-to-2-years-070526013498"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-10",
+          "url": "https://www.naukri.com/job-listings-talent-acquisition-intern-work-from-home-apply-now-oxygent-consulting-services-noida-0-to-2-years-070526013498"
+        }
       }
     },
     {
@@ -643,6 +1086,18 @@
         "workweek": 8,
         "experience": 20,
         "location": 12
+      },
+      "evidence": {
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Delhi, India",
+          "url": "https://www.linkedin.com/jobs/view/4499480196"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-08",
+          "url": "https://www.linkedin.com/jobs/view/4499480196"
+        }
       }
     },
     {
@@ -676,6 +1131,18 @@
         "workweek": 8,
         "experience": 20,
         "location": 12
+      },
+      "evidence": {
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Delhi, India",
+          "url": "https://www.linkedin.com/jobs/view/4497713785"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-04",
+          "url": "https://www.linkedin.com/jobs/view/4497713785"
+        }
       }
     },
     {
@@ -713,7 +1180,91 @@
         "workweek": 8,
         "experience": 20,
         "location": 6
+      },
+      "evidence": {
+        "pay": {
+          "kind": "Saved listing field",
+          "text": "INR 100000 - 500000 yearly",
+          "url": "https://www.naukri.com/job-listings-it-recruiter-accenture-client-experience-mandatory-bsl-placement-services-noida-1-to-5-years-101026014835"
+        },
+        "workweek": {
+          "kind": "Saved listing field",
+          "text": "Variable schedule",
+          "url": "https://www.naukri.com/job-listings-it-recruiter-accenture-client-experience-mandatory-bsl-placement-services-noida-1-to-5-years-101026014835"
+        },
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Noida(Sector 3), India",
+          "url": "https://www.naukri.com/job-listings-it-recruiter-accenture-client-experience-mandatory-bsl-placement-services-noida-1-to-5-years-101026014835"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-09",
+          "url": "https://www.naukri.com/job-listings-it-recruiter-accenture-client-experience-mandatory-bsl-placement-services-noida-1-to-5-years-101026014835"
+        }
       }
+    },
+    {
+      "title": "Talent Acquisition Intern",
+      "company": "Paytm",
+      "role": "HR Intern",
+      "role_family": "HR & People Operations",
+      "title_match": "Related title",
+      "region": "Gurgaon",
+      "location": "Gurugram, Haryana",
+      "url": "https://jobs.lever.co/paytm/7da888f0-9a71-4941-a0c9-db906eb89447",
+      "source": "lever:paytm",
+      "employer_watch": "Paytm",
+      "employment_type": "Intern",
+      "evidence": {
+        "location": {
+          "kind": "Employer structured data",
+          "text": "Gurugram, Haryana",
+          "url": "https://jobs.lever.co/paytm/7da888f0-9a71-4941-a0c9-db906eb89447"
+        },
+        "workweek": {
+          "kind": "Posting text",
+          "text": "5 days a week",
+          "url": "https://jobs.lever.co/paytm/7da888f0-9a71-4941-a0c9-db906eb89447"
+        },
+        "posted_at": {
+          "kind": "Employer structured data",
+          "text": "2026-12-01",
+          "url": "https://jobs.lever.co/paytm/7da888f0-9a71-4941-a0c9-db906eb89447"
+        },
+        "employment_type": {
+          "kind": "Employer structured data",
+          "text": "Intern",
+          "url": "https://jobs.lever.co/paytm/7da888f0-9a71-4941-a0c9-db906eb89447"
+        },
+        "work_mode": {
+          "kind": "Employer structured data",
+          "text": "Onsite",
+          "url": "https://jobs.lever.co/paytm/7da888f0-9a71-4941-a0c9-db906eb89447"
+        }
+      },
+      "posted_at": "2026-12-01",
+      "pay": null,
+      "pay_text": "",
+      "pay_confirmed": false,
+      "working_days": 5,
+      "schedule": "5 days a week",
+      "experience": null,
+      "experience_max": null,
+      "experience_open": false,
+      "experience_band": "unknown",
+      "expectations": [
+        "Join Paytm's Talent Acquisition team and get hands-on exposure to end-to-end recruitment for non-IT roles such as sales, operations, risk, finance and support functions.",
+        "Source candidates through job portals (Naukri, LinkedIn), databases and referrals"
+      ],
+      "score": 38,
+      "score_breakdown": {
+        "pay": 0,
+        "workweek": 25,
+        "experience": 4,
+        "location": 9
+      },
+      "last_seen": "2026-12-10"
     },
     {
       "title": "HR Recruiter",
@@ -750,6 +1301,23 @@
         "workweek": 8,
         "experience": 20,
         "location": 0
+      },
+      "evidence": {
+        "pay": {
+          "kind": "Saved listing field",
+          "text": "INR 20,400.00 - 40,000.00 monthly",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349027223"
+        },
+        "location": {
+          "kind": "Saved listing field",
+          "text": "India",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349027223"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-09",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349027223"
+        }
       }
     },
     {
@@ -787,6 +1355,23 @@
         "workweek": 8,
         "experience": 20,
         "location": 0
+      },
+      "evidence": {
+        "pay": {
+          "kind": "Saved listing field",
+          "text": "INR 20,000.00 - 40,000.00 monthly",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349121185"
+        },
+        "location": {
+          "kind": "Saved listing field",
+          "text": "India",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349121185"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-09",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349121185"
+        }
       }
     },
     {
@@ -820,6 +1405,23 @@
         "workweek": 8,
         "experience": 20,
         "location": 9
+      },
+      "evidence": {
+        "pay": {
+          "kind": "Saved listing field",
+          "text": "**CTC:** Up to ₹3,00,000 LPA",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010350141280"
+        },
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Gurgaon, India",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010350141280"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-10",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010350141280"
+        }
       }
     },
     {
@@ -853,6 +1455,18 @@
         "workweek": 8,
         "experience": 20,
         "location": 9
+      },
+      "evidence": {
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Gurugram(Cyber City), India",
+          "url": "https://www.naukri.com/job-listings-talent-acquisition-specialist-dyninno-gurugram-1-to-4-years-081226054878"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-08",
+          "url": "https://www.naukri.com/job-listings-talent-acquisition-specialist-dyninno-gurugram-1-to-4-years-081226054878"
+        }
       }
     },
     {
@@ -886,6 +1500,18 @@
         "workweek": 8,
         "experience": 20,
         "location": 9
+      },
+      "evidence": {
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Gurugram, India",
+          "url": "https://www.naukri.com/job-listings-talent-acquisition-consultant-compass-group-gurugram-1-to-5-years-101126010900"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-09",
+          "url": "https://www.naukri.com/job-listings-talent-acquisition-consultant-compass-group-gurugram-1-to-5-years-101126010900"
+        }
       }
     },
     {
@@ -916,6 +1542,18 @@
         "workweek": 8,
         "experience": 20,
         "location": 9
+      },
+      "evidence": {
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Gurugram, India",
+          "url": "https://www.naukri.com/job-listings-executive-talent-acquisition-domestic-teleperformance-global-business-private-limited-gurugram-1-to-2-years-091226946156"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-09",
+          "url": "https://www.naukri.com/job-listings-executive-talent-acquisition-domestic-teleperformance-global-business-private-limited-gurugram-1-to-2-years-091226946156"
+        }
       }
     },
     {
@@ -946,6 +1584,18 @@
         "workweek": 8,
         "experience": 20,
         "location": 9
+      },
+      "evidence": {
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Gurugram, India",
+          "url": "https://www.naukri.com/job-listings-executive-talent-acquisition-international-teleperformance-global-business-private-limited-gurugram-0-to-4-years-091226944292"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-09",
+          "url": "https://www.naukri.com/job-listings-executive-talent-acquisition-international-teleperformance-global-business-private-limited-gurugram-0-to-4-years-091226944292"
+        }
       }
     },
     {
@@ -976,6 +1626,18 @@
         "workweek": 8,
         "experience": 20,
         "location": 9
+      },
+      "evidence": {
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Gurugram, India",
+          "url": "https://www.naukri.com/job-listings-executive-talent-acquisition-teleperformance-global-business-private-limited-gurugram-0-to-3-years-091226943659"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-09",
+          "url": "https://www.naukri.com/job-listings-executive-talent-acquisition-teleperformance-global-business-private-limited-gurugram-0-to-3-years-091226943659"
+        }
       }
     },
     {
@@ -1009,6 +1671,18 @@
         "workweek": 8,
         "experience": 20,
         "location": 9
+      },
+      "evidence": {
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Gurugram, India",
+          "url": "https://www.naukri.com/job-listings-human-resources-intern-varaha-systems-inc-gurugram-0-to-1-years-081226504017"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-08",
+          "url": "https://www.naukri.com/job-listings-human-resources-intern-varaha-systems-inc-gurugram-0-to-1-years-081226504017"
+        }
       }
     },
     {
@@ -1046,6 +1720,18 @@
         "workweek": 8,
         "experience": 8,
         "location": 15
+      },
+      "evidence": {
+        "pay": {
+          "kind": "Saved listing field",
+          "text": "INR 10,000.00 - 36,000.00 monthly",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010350767050"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-10",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010350767050"
+        }
       }
     },
     {
@@ -1083,6 +1769,23 @@
         "workweek": 8,
         "experience": 8,
         "location": 15
+      },
+      "evidence": {
+        "pay": {
+          "kind": "Saved listing field",
+          "text": "INR 10,000.00 - 36,000.00 monthly",
+          "url": "https://in.indeed.com/viewjob?jk=87a54bbd05ae4d67"
+        },
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Remote, India",
+          "url": "https://in.indeed.com/viewjob?jk=87a54bbd05ae4d67"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-10",
+          "url": "https://in.indeed.com/viewjob?jk=87a54bbd05ae4d67"
+        }
       }
     },
     {
@@ -1120,17 +1823,54 @@
         "workweek": 8,
         "experience": 4,
         "location": 6
+      },
+      "evidence": {
+        "pay": {
+          "kind": "Saved listing field",
+          "text": "Rs.35000 - 40000 per month",
+          "url": "https://jobviewtrack.com/v2/_izaNtflLfcftROPdtrckSOiyXkY58JKop5Nlh98tWnF07IJEyM2ZBD8y3Nu2TNPJk5uSF25FVsYCIr9AWFcBxf6r-vzKvaoerGuHIxIrkMMLFfm42ibjxKtLSsDeQMbAmOcw07CMUPTqRvprRJrsIwV3KvotZ_AoEy5Cau-0Bk6D6hOpSVDQP29ackXPRz0YsNqxLwr618giMHgm7mc-g"
+        },
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Noida, Uttar Pradesh",
+          "url": "https://jobviewtrack.com/v2/_izaNtflLfcftROPdtrckSOiyXkY58JKop5Nlh98tWnF07IJEyM2ZBD8y3Nu2TNPJk5uSF25FVsYCIr9AWFcBxf6r-vzKvaoerGuHIxIrkMMLFfm42ibjxKtLSsDeQMbAmOcw07CMUPTqRvprRJrsIwV3KvotZ_AoEy5Cau-0Bk6D6hOpSVDQP29ackXPRz0YsNqxLwr618giMHgm7mc-g"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-09",
+          "url": "https://jobviewtrack.com/v2/_izaNtflLfcftROPdtrckSOiyXkY58JKop5Nlh98tWnF07IJEyM2ZBD8y3Nu2TNPJk5uSF25FVsYCIr9AWFcBxf6r-vzKvaoerGuHIxIrkMMLFfm42ibjxKtLSsDeQMbAmOcw07CMUPTqRvprRJrsIwV3KvotZ_AoEy5Cau-0Bk6D6hOpSVDQP29ackXPRz0YsNqxLwr618giMHgm7mc-g"
+        }
       }
     },
     {
       "title": "Fresher - Tech Recruiter Only B.Tech",
       "company": "CSO HR Services Pvt. Ltd.",
       "role": "Recruiter",
+      "role_family": "Recruiting & Talent Acquisition",
       "title_match": "Target title",
       "region": "Noida",
       "location": "Noida, Uttar Pradesh",
-      "url": "https://jobviewtrack.com/v2/mAyrFzyvM-TAeV7nyGxavH-jBYZT6Hepaj1P2Dg6nhpOTkQLZ_OqpzOswKT7HtsC5ooeYBsXJOOoJeLFG0GvqJpHI-uuDxMikxp-r8F9wOgWPdzXu1Zv0OXqh-67Oi5psFkQVC9ukKfe-9NtxdVCM5R3yELV9K_ABoyYP1_FDtvpePJ91Lb-k9Yb975bDRZRoyEdpvjC4ajTtWhOYdix-Q",
+      "url": "https://jobviewtrack.com/v2/SUKSYj0WPB6CviJTUv-VqW-KtWfbptdq-h361YfJOk0A-cGQ3jcrPMS0uF8aSlB3j4jGO7minoM7O_x_1CbdfY9nl9mhjeuzHeLlmzsWUu2lHSZztr-w3BG5RT0s5vIUe7UYAoHPQ5U5fhBDhsr63ZfqMHONRj5bCnMJ8-D_pMIdn-AO8asWpX__atABE1TExzUv1K7jAVengYwB2nu0aw",
       "source": "careerjet",
+      "employer_watch": "",
+      "employment_type": "",
+      "evidence": {
+        "location": {
+          "kind": "Listing field",
+          "text": "Noida, Uttar Pradesh",
+          "url": "https://jobviewtrack.com/v2/SUKSYj0WPB6CviJTUv-VqW-KtWfbptdq-h361YfJOk0A-cGQ3jcrPMS0uF8aSlB3j4jGO7minoM7O_x_1CbdfY9nl9mhjeuzHeLlmzsWUu2lHSZztr-w3BG5RT0s5vIUe7UYAoHPQ5U5fhBDhsr63ZfqMHONRj5bCnMJ8-D_pMIdn-AO8asWpX__atABE1TExzUv1K7jAVengYwB2nu0aw"
+        },
+        "posted_at": {
+          "kind": "Listing field",
+          "text": "2026-12-09",
+          "url": "https://jobviewtrack.com/v2/SUKSYj0WPB6CviJTUv-VqW-KtWfbptdq-h361YfJOk0A-cGQ3jcrPMS0uF8aSlB3j4jGO7minoM7O_x_1CbdfY9nl9mhjeuzHeLlmzsWUu2lHSZztr-w3BG5RT0s5vIUe7UYAoHPQ5U5fhBDhsr63ZfqMHONRj5bCnMJ8-D_pMIdn-AO8asWpX__atABE1TExzUv1K7jAVengYwB2nu0aw"
+        },
+        "experience": {
+          "kind": "Posting text",
+          "text": "to deadlines Good to Have Internship or project experience in HR , recruitment or sales Familiarity with LinkedIn Recruiter ...Job Description: Recruiter (Talent Acquisition) Experience: 0-1 year (freshers welcome) Educa",
+          "url": "https://jobviewtrack.com/v2/SUKSYj0WPB6CviJTUv-VqW-KtWfbptdq-h361YfJOk0A-cGQ3jcrPMS0uF8aSlB3j4jGO7minoM7O_x_1CbdfY9nl9mhjeuzHeLlmzsWUu2lHSZztr-w3BG5RT0s5vIUe7UYAoHPQ5U5fhBDhsr63ZfqMHONRj5bCnMJ8-D_pMIdn-AO8asWpX__atABE1TExzUv1K7jAVengYwB2nu0aw"
+        }
+      },
       "posted_at": "2026-12-09",
       "pay": null,
       "pay_text": "",
@@ -1138,22 +1878,20 @@
       "working_days": null,
       "schedule": "",
       "experience": 0.0,
-      "expectations": [
-        "Job Description: Recruiter ( Talent Acquisition ) Experience: 0-1 year (freshers welcome) Education: B.Tech / B...",
-        "We are looking for an enthusiastic, tech-savvy Recruiter to join our Talent Acquisition team."
-      ],
-      "last_seen": "2026-12-10",
       "experience_max": 1.0,
       "experience_open": false,
       "experience_band": "under-one",
-      "role_family": "Recruiting & Talent Acquisition",
+      "expectations": [
+        "to deadlines Good to Have Internship or project experience in HR , recruitment or sales Familiarity with LinkedIn Recruiter ...Job Description: Recruiter (Talent Acquisition) Experience: 0-1 year (freshers welcome) Educa"
+      ],
       "score": 34,
       "score_breakdown": {
         "pay": 0,
         "workweek": 8,
         "experience": 20,
         "location": 6
-      }
+      },
+      "last_seen": "2026-12-10"
     },
     {
       "title": "Recruiter",
@@ -1186,6 +1924,18 @@
         "workweek": 8,
         "experience": 20,
         "location": 6
+      },
+      "evidence": {
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Noida(Sector 3), India",
+          "url": "https://www.naukri.com/job-listings-recruiter-brajbhoomi-reality-private-limited-noida-1-to-5-years-091226027381"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-09",
+          "url": "https://www.naukri.com/job-listings-recruiter-brajbhoomi-reality-private-limited-noida-1-to-5-years-091226027381"
+        }
       }
     },
     {
@@ -1219,6 +1969,18 @@
         "workweek": 8,
         "experience": 20,
         "location": 6
+      },
+      "evidence": {
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Noida, India",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349144638"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-09",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349144638"
+        }
       }
     },
     {
@@ -1252,6 +2014,18 @@
         "workweek": 8,
         "experience": 20,
         "location": 6
+      },
+      "evidence": {
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Noida, India",
+          "url": "https://www.naukri.com/job-listings-it-recruiter-spectrum-talent-management-noida-1-to-3-years-081226049584"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-08",
+          "url": "https://www.naukri.com/job-listings-it-recruiter-spectrum-talent-management-noida-1-to-3-years-081226049584"
+        }
       }
     },
     {
@@ -1285,6 +2059,18 @@
         "workweek": 8,
         "experience": 20,
         "location": 6
+      },
+      "evidence": {
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Noida, India",
+          "url": "https://www.naukri.com/job-listings-it-recruiter-spectrum-talent-management-noida-1-to-2-years-081226025642"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-08",
+          "url": "https://www.naukri.com/job-listings-it-recruiter-spectrum-talent-management-noida-1-to-2-years-081226025642"
+        }
       }
     },
     {
@@ -1318,6 +2104,18 @@
         "workweek": 8,
         "experience": 20,
         "location": 6
+      },
+      "evidence": {
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Noida, India",
+          "url": "https://www.naukri.com/job-listings-hr-intern-tech-q-ware-technologies-private-limited-noida-0-to-1-years-041226501769"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-04",
+          "url": "https://www.naukri.com/job-listings-hr-intern-tech-q-ware-technologies-private-limited-noida-0-to-1-years-041226501769"
+        }
       }
     },
     {
@@ -1355,17 +2153,49 @@
         "workweek": 8,
         "experience": 4,
         "location": 15
+      },
+      "evidence": {
+        "pay": {
+          "kind": "Saved listing field",
+          "text": "From INR 5,000.00 monthly",
+          "url": "https://in.indeed.com/viewjob?jk=0f4ee7ecead979a0"
+        },
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Remote, India",
+          "url": "https://in.indeed.com/viewjob?jk=0f4ee7ecead979a0"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-06",
+          "url": "https://in.indeed.com/viewjob?jk=0f4ee7ecead979a0"
+        }
       }
     },
     {
       "title": "Remote IT Recruiter",
       "company": "Sequoia Connect",
       "role": "Recruiter",
+      "role_family": "Recruiting & Talent Acquisition",
       "title_match": "Target title",
       "region": "Remote",
       "location": "New Delhi",
-      "url": "https://jobviewtrack.com/v2/Xw3YSfyJcbHM1fAA0Fn-gLeXNzXRABeuWFXpo-dqJ5eL24QPNCY35-khxaKVjweHOcEXLz2cy0Pt1MNWE7Xd3NVK5VHktT-WFdJO5EACflbiZ-RAMKA3imkMGIy5qgiT5KzGcIr8IKr2de9SoREn5iKWmf_6mO_kXLpXwZRS_p_UOJFRZJUKaX0O8AqL3s_EC_RRlDcG5Eux8wU_4-7EQw",
+      "url": "https://jobviewtrack.com/v2/8TQCO-XvOEZC8ocC1qF_VDoeXWul5pdgSE736gg0m2VQYWCpoHFKyja7gY2B4F7hlvf1uLohZWjIsozz5cKORy1vnAX7aclr5FNUZJ9utniIwxTYhYtkB6QsDpt9niSl0OhQzJdfErvCIJOx1A7mXSk6SB_ZG_7JxfWEzm52ETlqApdu0qXy3QuSS7z0g4q9nYQbSDD4sFRLOLcCZKK67Q",
       "source": "careerjet",
+      "employer_watch": "",
+      "employment_type": "",
+      "evidence": {
+        "location": {
+          "kind": "Listing field",
+          "text": "New Delhi",
+          "url": "https://jobviewtrack.com/v2/8TQCO-XvOEZC8ocC1qF_VDoeXWul5pdgSE736gg0m2VQYWCpoHFKyja7gY2B4F7hlvf1uLohZWjIsozz5cKORy1vnAX7aclr5FNUZJ9utniIwxTYhYtkB6QsDpt9niSl0OhQzJdfErvCIJOx1A7mXSk6SB_ZG_7JxfWEzm52ETlqApdu0qXy3QuSS7z0g4q9nYQbSDD4sFRLOLcCZKK67Q"
+        },
+        "posted_at": {
+          "kind": "Listing field",
+          "text": "2026-12-09",
+          "url": "https://jobviewtrack.com/v2/8TQCO-XvOEZC8ocC1qF_VDoeXWul5pdgSE736gg0m2VQYWCpoHFKyja7gY2B4F7hlvf1uLohZWjIsozz5cKORy1vnAX7aclr5FNUZJ9utniIwxTYhYtkB6QsDpt9niSl0OhQzJdfErvCIJOx1A7mXSk6SB_ZG_7JxfWEzm52ETlqApdu0qXy3QuSS7z0g4q9nYQbSDD4sFRLOLcCZKK67Q"
+        }
+      },
       "posted_at": "2026-12-09",
       "pay": null,
       "pay_text": "",
@@ -1373,22 +2203,21 @@
       "working_days": null,
       "schedule": "",
       "experience": null,
+      "experience_max": null,
+      "experience_open": false,
+      "experience_band": "unknown",
       "expectations": [
         "and we are looking for a full-scale recruiter to help continue with this growth.",
         "The People Operations Team is looking for a Technical Recruiter ... on developing a strong candidate experience Developing sourcing strategies along with the HR Manager Updating and managing..."
       ],
-      "last_seen": "2026-12-10",
-      "experience_max": null,
-      "experience_open": false,
-      "experience_band": "unknown",
-      "role_family": "Recruiting & Talent Acquisition",
       "score": 27,
       "score_breakdown": {
         "pay": 0,
         "workweek": 8,
         "experience": 4,
         "location": 15
-      }
+      },
+      "last_seen": "2026-12-10"
     },
     {
       "title": "Recruiting Coordinator, Talent Acquisition",
@@ -1421,6 +2250,18 @@
         "workweek": 8,
         "experience": 4,
         "location": 15
+      },
+      "evidence": {
+        "location": {
+          "kind": "Saved listing field",
+          "text": "India",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010350370087"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-10",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010350370087"
+        }
       }
     },
     {
@@ -1454,6 +2295,18 @@
         "workweek": 8,
         "experience": 4,
         "location": 12
+      },
+      "evidence": {
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Delhi, India",
+          "url": "https://www.linkedin.com/jobs/view/4496883004"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-08",
+          "url": "https://www.linkedin.com/jobs/view/4496883004"
+        }
       }
     },
     {
@@ -1487,6 +2340,18 @@
         "workweek": 8,
         "experience": 4,
         "location": 12
+      },
+      "evidence": {
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Delhi, India",
+          "url": "https://www.linkedin.com/jobs/view/4498998592"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-07",
+          "url": "https://www.linkedin.com/jobs/view/4498998592"
+        }
       }
     },
     {
@@ -1520,6 +2385,18 @@
         "workweek": 8,
         "experience": 4,
         "location": 12
+      },
+      "evidence": {
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Delhi",
+          "url": "https://jobviewtrack.com/v2/ChWU3rJTiqmA8bouDfzwgKUOOpOIhD9l9We7qE0oWU0YJEk46ipu7waSz4Shstma7DMETjeYpRUJ4GwinB4nvIvv6viKK0JDtHUoYMCNx5jKMlVtqVXEK9yz4H4ezelDOlqpmaTisSvki5Q7AYw6YzJe6aqYqG5WGC2nWn4dHaQpmEPJ0g58cneI8I2E2txtgfT9FEcdazs59N5uM2d1NA"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-06",
+          "url": "https://jobviewtrack.com/v2/ChWU3rJTiqmA8bouDfzwgKUOOpOIhD9l9We7qE0oWU0YJEk46ipu7waSz4Shstma7DMETjeYpRUJ4GwinB4nvIvv6viKK0JDtHUoYMCNx5jKMlVtqVXEK9yz4H4ezelDOlqpmaTisSvki5Q7AYw6YzJe6aqYqG5WGC2nWn4dHaQpmEPJ0g58cneI8I2E2txtgfT9FEcdazs59N5uM2d1NA"
+        }
       }
     },
     {
@@ -1552,6 +2429,18 @@
         "workweek": 8,
         "experience": 4,
         "location": 12
+      },
+      "evidence": {
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Delhi",
+          "url": "https://jobviewtrack.com/v2/oeZ0NvdS9JSgtatYFA315Dn0-gr5qnV539d2rrPhEoNu0r-7Tf-Q-M3-u4iFiWN9WxuaVxp4FjVnUfEyTVaFa5K5hWsxQXVQ0vh4KwRdiVCAUIDlmyTzHQB-xVBVKWg3pOIJUGh3oGFX1nUncSCXV8MCh0Y8BXyIfnsFVLxgmhduVCdlTJs0vd76HOKnv38rd2ajr1_B9olgNsrPNrvu1Q"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-03",
+          "url": "https://jobviewtrack.com/v2/oeZ0NvdS9JSgtatYFA315Dn0-gr5qnV539d2rrPhEoNu0r-7Tf-Q-M3-u4iFiWN9WxuaVxp4FjVnUfEyTVaFa5K5hWsxQXVQ0vh4KwRdiVCAUIDlmyTzHQB-xVBVKWg3pOIJUGh3oGFX1nUncSCXV8MCh0Y8BXyIfnsFVLxgmhduVCdlTJs0vd76HOKnv38rd2ajr1_B9olgNsrPNrvu1Q"
+        }
       }
     },
     {
@@ -1582,6 +2471,18 @@
         "workweek": 8,
         "experience": 4,
         "location": 12
+      },
+      "evidence": {
+        "location": {
+          "kind": "Saved listing field",
+          "text": "New Delhi",
+          "url": "https://jobviewtrack.com/v2/bq3OIv_MSqOR931ZJGGzWq-0TOwAfhgwy90uGA8ZX78guETNcToeeGar6AMD6P27Z9BxRkg-roIqQyDV6IDXJV4ZsXtui4t4SqyFp4xvwC6nQ2WgNR1b2x6JcCLVNA0OQzZtIdlPkDlk0C8hogNS_FWIApEJ72cxlxMtX3OvlrvgrUtVsT4mYChvPV6SPvUq6IYJZaJ7Md4Cktjlvq-7Jw"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-10",
+          "url": "https://jobviewtrack.com/v2/bq3OIv_MSqOR931ZJGGzWq-0TOwAfhgwy90uGA8ZX78guETNcToeeGar6AMD6P27Z9BxRkg-roIqQyDV6IDXJV4ZsXtui4t4SqyFp4xvwC6nQ2WgNR1b2x6JcCLVNA0OQzZtIdlPkDlk0C8hogNS_FWIApEJ72cxlxMtX3OvlrvgrUtVsT4mYChvPV6SPvUq6IYJZaJ7Md4Cktjlvq-7Jw"
+        }
       }
     },
     {
@@ -1612,6 +2513,18 @@
         "workweek": 8,
         "experience": 4,
         "location": 12
+      },
+      "evidence": {
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Delhi, Delhi, India",
+          "url": "https://www.linkedin.com/jobs/view/4498783401"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-10",
+          "url": "https://www.linkedin.com/jobs/view/4498783401"
+        }
       }
     },
     {
@@ -1642,6 +2555,18 @@
         "workweek": 8,
         "experience": 4,
         "location": 12
+      },
+      "evidence": {
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Delhi, India",
+          "url": "https://www.linkedin.com/jobs/view/4389897249"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-09",
+          "url": "https://www.linkedin.com/jobs/view/4389897249"
+        }
       }
     },
     {
@@ -1675,6 +2600,18 @@
         "workweek": 8,
         "experience": 4,
         "location": 12
+      },
+      "evidence": {
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Delhi, India",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010346817603"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-07",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010346817603"
+        }
       }
     },
     {
@@ -1708,6 +2645,18 @@
         "workweek": 8,
         "experience": 4,
         "location": 9
+      },
+      "evidence": {
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Gurgaon, Haryana",
+          "url": "https://jobviewtrack.com/v2/ayaxMH5RLt_hjFkAE_bC5dqzd5OrXMOF_rgt9S__OtMyaTtUpUdaocLZo1hOsloqlfRruRnfE5ntToux6N82-5A_8SpHn3IlaFs0-pEKsNy4eoTUn4rtiT4eg-G3HgVajfWz7-updeNjnU3teujuP3R7qzCI7ZRaaB5nyxnB4F8iTJ5mSklz01lHjkT6GnwgJIsegidJniHT1xdOhXzTfA"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-10",
+          "url": "https://jobviewtrack.com/v2/ayaxMH5RLt_hjFkAE_bC5dqzd5OrXMOF_rgt9S__OtMyaTtUpUdaocLZo1hOsloqlfRruRnfE5ntToux6N82-5A_8SpHn3IlaFs0-pEKsNy4eoTUn4rtiT4eg-G3HgVajfWz7-updeNjnU3teujuP3R7qzCI7ZRaaB5nyxnB4F8iTJ5mSklz01lHjkT6GnwgJIsegidJniHT1xdOhXzTfA"
+        }
       }
     },
     {
@@ -1738,6 +2687,18 @@
         "workweek": 8,
         "experience": 4,
         "location": 9
+      },
+      "evidence": {
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Gurugram, Haryana, India",
+          "url": "https://www.linkedin.com/jobs/view/4498702852"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-10",
+          "url": "https://www.linkedin.com/jobs/view/4498702852"
+        }
       }
     },
     {
@@ -1771,6 +2732,18 @@
         "workweek": 8,
         "experience": 4,
         "location": 9
+      },
+      "evidence": {
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Gurgaon, India",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349547809"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-09",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349547809"
+        }
       }
     },
     {
@@ -1801,6 +2774,18 @@
         "workweek": 8,
         "experience": 4,
         "location": 9
+      },
+      "evidence": {
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Gurgaon, Haryana",
+          "url": "https://jobviewtrack.com/v2/urj0AqVQ2qn33tGtNr34-nD1HLYD-lxqcJDhkSBMo1L-QyYMXz-ITvtokpEDLu96KLrvgJCL7lMNqIUbbddOTq3-JXbd3dre86VCavac9d62W7tVvN_mPKJmVlFH6vW8DS15Z4Kjm0Gkt_lJSipj0p52bONGfbwQkXt40wLeaj-RTojrrneduh7tDtSE6ZIB_IINNH4tbFNauLzKdKDDgg"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-05",
+          "url": "https://jobviewtrack.com/v2/urj0AqVQ2qn33tGtNr34-nD1HLYD-lxqcJDhkSBMo1L-QyYMXz-ITvtokpEDLu96KLrvgJCL7lMNqIUbbddOTq3-JXbd3dre86VCavac9d62W7tVvN_mPKJmVlFH6vW8DS15Z4Kjm0Gkt_lJSipj0p52bONGfbwQkXt40wLeaj-RTojrrneduh7tDtSE6ZIB_IINNH4tbFNauLzKdKDDgg"
+        }
       }
     },
     {
@@ -1831,6 +2816,18 @@
         "workweek": 8,
         "experience": 4,
         "location": 9
+      },
+      "evidence": {
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Gurugram, Haryana, India",
+          "url": "https://www.linkedin.com/jobs/view/4498507842"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-04",
+          "url": "https://www.linkedin.com/jobs/view/4498507842"
+        }
       }
     },
     {
@@ -1864,6 +2861,18 @@
         "workweek": 8,
         "experience": 4,
         "location": 9
+      },
+      "evidence": {
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Gurgaon, Haryana",
+          "url": "https://jobviewtrack.com/v2/WwLWPMnnBBwbnS9Lg1WOuSTd4AflBxowOWJy_-LU7IrQFqqbPk90cR1WwvAVthRcbVRbF8EzyOJG-uDI4SBmtJpmKlfAmpeMqpaPkg4G0Xv9MAPIOAruNUIiAW4q2YwQsjeS9iwxO447fCwtnmrrdL2zpif9irQvODiv57pQ6MxDFemFVNWBIDQfXn_RsejVaY_xPdOj-2wqXMRNPmKr0A"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-09",
+          "url": "https://jobviewtrack.com/v2/WwLWPMnnBBwbnS9Lg1WOuSTd4AflBxowOWJy_-LU7IrQFqqbPk90cR1WwvAVthRcbVRbF8EzyOJG-uDI4SBmtJpmKlfAmpeMqpaPkg4G0Xv9MAPIOAruNUIiAW4q2YwQsjeS9iwxO447fCwtnmrrdL2zpif9irQvODiv57pQ6MxDFemFVNWBIDQfXn_RsejVaY_xPdOj-2wqXMRNPmKr0A"
+        }
       }
     },
     {
@@ -1897,6 +2906,18 @@
         "workweek": 8,
         "experience": 8,
         "location": 3
+      },
+      "evidence": {
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Delhi / NCR, India",
+          "url": "https://www.naukri.com/job-listings-learning-and-development-coordinator-team-computers-delhi-ncr-0-to-2-years-101226023361"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-10",
+          "url": "https://www.naukri.com/job-listings-learning-and-development-coordinator-team-computers-delhi-ncr-0-to-2-years-101226023361"
+        }
       }
     },
     {
@@ -1930,17 +2951,44 @@
         "workweek": 8,
         "experience": 4,
         "location": 6
+      },
+      "evidence": {
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Noida, India",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349220838"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-09",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349220838"
+        }
       }
     },
     {
       "title": "HR Recruiter",
       "company": "Training Basket",
       "role": "HR Recruiter",
+      "role_family": "Recruiting & Talent Acquisition",
       "title_match": "Target title",
       "region": "Noida",
       "location": "Noida, Uttar Pradesh",
-      "url": "https://jobviewtrack.com/v2/Vn2qAvqTdD-_GAh9em8Uuzw9eNQ9cAvQa0zaMJBvLipOHP5tP2pzxUQTswbMuVhIHQe83zdpU32DHEKnhZz5VDxwZGeYc7bQAoVvEmSwoz2f-v_CqwNkAjMF5CUvPIEuqt1yezYsSX9uu9xP6iCWRwocvDCRXxlFmNtQl1OKi7I_musnSs_kl3KIMch4utdlSLE3M0zITVew7OZWAYRxUQ",
+      "url": "https://jobviewtrack.com/v2/JsOFUwvjaHLpUQzRO3mhxzicyzV_U43caByQr0X0mzHORNodoamXFybVEV9qWHGfKYLHaD87OC8iHMgdDH9lbysSXULxYMxUoqyLHn6w2RuDm9eHpyEAbYDsdpai02LW05VFHbSmXQjP12nhLPxut41a7rXMdp02Jmtid5ZHC6zzzk196sEadgXbknZkkBPGNMJbw6osR6--OB0gU0vZlQ",
       "source": "careerjet",
+      "employer_watch": "",
+      "employment_type": "",
+      "evidence": {
+        "location": {
+          "kind": "Listing field",
+          "text": "Noida, Uttar Pradesh",
+          "url": "https://jobviewtrack.com/v2/JsOFUwvjaHLpUQzRO3mhxzicyzV_U43caByQr0X0mzHORNodoamXFybVEV9qWHGfKYLHaD87OC8iHMgdDH9lbysSXULxYMxUoqyLHn6w2RuDm9eHpyEAbYDsdpai02LW05VFHbSmXQjP12nhLPxut41a7rXMdp02Jmtid5ZHC6zzzk196sEadgXbknZkkBPGNMJbw6osR6--OB0gU0vZlQ"
+        },
+        "posted_at": {
+          "kind": "Listing field",
+          "text": "2026-12-04",
+          "url": "https://jobviewtrack.com/v2/JsOFUwvjaHLpUQzRO3mhxzicyzV_U43caByQr0X0mzHORNodoamXFybVEV9qWHGfKYLHaD87OC8iHMgdDH9lbysSXULxYMxUoqyLHn6w2RuDm9eHpyEAbYDsdpai02LW05VFHbSmXQjP12nhLPxut41a7rXMdp02Jmtid5ZHC6zzzk196sEadgXbknZkkBPGNMJbw6osR6--OB0gU0vZlQ"
+        }
+      },
       "posted_at": "2026-12-04",
       "pay": null,
       "pay_text": "",
@@ -1948,22 +2996,21 @@
       "working_days": null,
       "schedule": "",
       "experience": null,
+      "experience_max": null,
+      "experience_open": false,
+      "experience_band": "unknown",
       "expectations": [
         "Conduct initial HR screening calls and telephonic interviews.",
         "Coordinate and schedule interviews between candidates..."
       ],
-      "last_seen": "2026-12-10",
-      "experience_max": null,
-      "experience_open": false,
-      "experience_band": "unknown",
-      "role_family": "Recruiting & Talent Acquisition",
       "score": 18,
       "score_breakdown": {
         "pay": 0,
         "workweek": 8,
         "experience": 4,
         "location": 6
-      }
+      },
+      "last_seen": "2026-12-10"
     },
     {
       "title": "Learning & Development Specialist",
@@ -1996,7 +3043,71 @@
         "workweek": 8,
         "experience": 4,
         "location": 6
+      },
+      "evidence": {
+        "location": {
+          "kind": "Saved listing field",
+          "text": "Noida, Uttar Pradesh",
+          "url": "https://jobviewtrack.com/v2/6w2bDt-O5-HW1WARRnfLKKqh8CfAZFUXu8rwa1d1aJrbnUSMdkHF8htlEWhUvuBqtquUPs8v76kh_8k2EtwnVO1B05MIvLG_bGioeVUm2RrHl_OcLeotrbKl3qvZY5uY2LH44ZJu6meVhUW2nnewO8gwqyrdOPddSsbydcXb6-wvEAFgZHahU56aTZc-GsD1HWE5hTpixid6c2eVLC3rMA"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-04",
+          "url": "https://jobviewtrack.com/v2/6w2bDt-O5-HW1WARRnfLKKqh8CfAZFUXu8rwa1d1aJrbnUSMdkHF8htlEWhUvuBqtquUPs8v76kh_8k2EtwnVO1B05MIvLG_bGioeVUm2RrHl_OcLeotrbKl3qvZY5uY2LH44ZJu6meVhUW2nnewO8gwqyrdOPddSsbydcXb6-wvEAFgZHahU56aTZc-GsD1HWE5hTpixid6c2eVLC3rMA"
+        }
       }
+    },
+    {
+      "title": "Talent Acquisition Intern- Product  hiring",
+      "company": "Paytm",
+      "role": "HR Intern",
+      "role_family": "HR & People Operations",
+      "title_match": "Related title",
+      "region": "Noida",
+      "location": "Noida, Uttar Pradesh",
+      "url": "https://jobs.lever.co/paytm/088a2cf3-101d-4ce8-91a7-880551d9cfd1",
+      "source": "lever:paytm",
+      "employer_watch": "Paytm",
+      "employment_type": "",
+      "evidence": {
+        "location": {
+          "kind": "Employer structured data",
+          "text": "Noida, Uttar Pradesh",
+          "url": "https://jobs.lever.co/paytm/088a2cf3-101d-4ce8-91a7-880551d9cfd1"
+        },
+        "posted_at": {
+          "kind": "Employer structured data",
+          "text": "2026-11-25",
+          "url": "https://jobs.lever.co/paytm/088a2cf3-101d-4ce8-91a7-880551d9cfd1"
+        },
+        "work_mode": {
+          "kind": "Employer structured data",
+          "text": "Onsite",
+          "url": "https://jobs.lever.co/paytm/088a2cf3-101d-4ce8-91a7-880551d9cfd1"
+        }
+      },
+      "posted_at": "2026-11-25",
+      "pay": null,
+      "pay_text": "",
+      "pay_confirmed": false,
+      "working_days": null,
+      "schedule": "",
+      "experience": null,
+      "experience_max": null,
+      "experience_open": false,
+      "experience_band": "unknown",
+      "expectations": [
+        "Our Product teams build the experiences that power payments, commerce, and financial services at scale.",
+        "We are looking for a driven and curious Talent Acquisition Intern to support end-to-end hiring for our Product function."
+      ],
+      "score": 18,
+      "score_breakdown": {
+        "pay": 0,
+        "workweek": 8,
+        "experience": 4,
+        "location": 6
+      },
+      "last_seen": "2026-12-10"
     },
     {
       "title": "People Operations Specialist",
@@ -2029,6 +3140,18 @@
         "workweek": 8,
         "experience": 4,
         "location": 0
+      },
+      "evidence": {
+        "location": {
+          "kind": "Saved listing field",
+          "text": "India",
+          "url": "https://www.linkedin.com/jobs/view/4490591899"
+        },
+        "posted_at": {
+          "kind": "Saved listing field",
+          "text": "2026-12-04",
+          "url": "https://www.linkedin.com/jobs/view/4490591899"
+        }
       }
     }
   ],
@@ -2061,6 +3184,5 @@
       "Learning & Development Executive",
       "Employee Engagement Executive"
     ]
-  },
-  "score_target_pay": 40000
+  }
 }
