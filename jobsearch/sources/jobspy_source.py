@@ -51,6 +51,8 @@ def fetch(search: SearchConfig, source_config: dict) -> list[Job]:
     queries = source_config.get("queries") or _default_queries(search)
 
     combos = [(loc, term) for loc in locations for term in queries]
+    remote_queries = source_config.get("remote_queries", [])
+    combos = [(source_config.get("remote_location", "India"), term) for term in remote_queries] + combos
     total = len(combos)
     log.info("jobspy: %d queries across %d cities x %d sites (this is the slow part)...",
              total, len(locations), len(sites))
@@ -71,7 +73,7 @@ def fetch(search: SearchConfig, source_config: dict) -> list[Job]:
                 site_name=active_sites,
                 search_term=term,
                 location=location,
-                google_search_term=f"{term} jobs in {location}, India",
+                google_search_term=f"{term} jobs in {location}" + ("" if location == "India" else ", India"),
                 results_wanted=results_wanted,
                 hours_old=hours_old,
                 country_indeed=country_indeed,
@@ -141,6 +143,7 @@ def _row_to_job(row) -> Job | None:
         description=strip_html(str(_get(row, "description"))),
         posted_at=parse_date(_get(row, "date_posted", None)),
         salary=_salary(row),
+        reported_experience=str(_get(row, "experience_range")),
         remote=bool(is_remote) if is_remote in (True, False) else None,
     )
 

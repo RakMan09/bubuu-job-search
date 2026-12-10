@@ -16,8 +16,9 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from .config import Config
+from .hr_experience import Requirement, allows_candidate, band, requirement_from, requires_other_background
 from .models import Job
-from .scoring import min_required_experience
+from .scoring import FOREIGN_REMOTE
 
 log = logging.getLogger("jobsearch.hr")
 
@@ -32,18 +33,25 @@ SALARY = re.compile(
 NET = re.compile(r"\b(?:take[ -]?home|in[ -]?hand|net (?:pay|salary)|after (?:tax(?:es)?|deductions))\b", re.I)
 PAY = re.compile(r"\b(?:salary|stipend|gross|ctc|compensation|pay)\b|₹|\binr\b|\brs\.", re.I)
 ESTIMATE = re.compile(r"\b(?:estimated|predicted|not disclosed|negotiable only)\b", re.I)
+WEEKDAY_COUNT = {"four": 4, "five": 5, "six": 6, "seven": 7, "thu": 4, "fri": 5, "sat": 6, "sun": 7}
 WEEK = re.compile(
-    r"\b([56]|five|six)[ -]*days?\s*(?:a week|per week|/\s*week|work(?:ing|week)?\b)"
-    r"|\b(?:working days|work days|workweek)\s*[:–-]?\s*([56]|five|six)\s*days?\b"
-    r"|\bmon(?:day)?\s*(?:to|[-–—])\s*(fri(?:day)?|sat(?:urday)?)\b"
-    r"|\bworking days\s*[:–-]\s*([56]|five|six)\b", re.I,
+    r"\b([4-7]|four|five|six|seven)[ -]*days?\s*(?:a week|per week|/\s*week|work(?:ing|week)?\b)"
+    r"|\b(?:working days|work days|workweek)\s*[:–-]?\s*([4-7]|four|five|six|seven)\s*days?\b"
+    r"|\bmon(?:day)?\s*(?:to|[-–—])\s*(thu(?:rsday)?|fri(?:day)?|sat(?:urday)?|sun(?:day)?)\b"
+    r"|\bworking days\s*[:–-]\s*([4-7]|four|five|six|seven)\b", re.I,
 )
 EXPECTATION = re.compile(
     r"\b(?:responsib|qualif|requir|experience|degree|skills?|manage|conduct|assist|coordinate|"
     r"source|screen|handle|support|maintain|counsel|onboarding|recruit|training)\w*\b", re.I,
 )
 CONTACT = re.compile(r"\b[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}\b|(?<!\d)(?:\+?91[ -]?)?[6-9]\d{4}[ -]?\d{5}(?!\d)")
-REMOTE_ONLY = re.compile(r"\b(?:fully remote|100% remote|remote only|work from anywhere|pan india)\b", re.I)
+REMOTE_LOCATION = re.compile(r"\b(?:remote|work from (?:home|anywhere)|wfh|worldwide)\b", re.I)
+REMOTE_TITLE = re.compile(r"\b(?:remote|work from home|wfh)\b", re.I)
+REMOTE_DESCRIPTION = re.compile(r"\b(?:fully remote|100% remote|remote only|work from anywhere|work location\s*[:–-]\s*(?:remote|work from home)|work mode\s*[:–-]\s*remote)\b", re.I)
+HYBRID = re.compile(r"\b(?:hybrid|on[ -]?site|in[ -]office)\b", re.I)
+NO_LOCATION = {"", "in", "india", "pan india", "all india", "not specified", "unspecified", "not disclosed", "n a", "na", "unknown", "location unspecified"}
+FOREIGN_RESTRICTION = re.compile(r"\b(?:us only|uk only|(?:must|need to) (?:be based|reside|live) in (?:the )?(?:us|usa|uk|united states|united kingdom|canada|europe|australia))\b", re.I)
+
 
 
 def words(value: str) -> str:
@@ -113,7 +121,7 @@ def workweek(description: str) -> tuple[int | None, str]:
             return None, "Variable schedule"
         for match in WEEK.finditer(line):
             token = next(group for group in match.groups() if group).lower()
-            days = 5 if token.startswith(("5", "fi", "fr")) else 6
+            days = int(token) if token.isdigit() else WEEKDAY_COUNT.get(token, WEEKDAY_COUNT.get(token[:3]))
             evidence[days] = CONTACT.sub("[contact omitted]", match.group(0))
     if len(evidence) != 1:
         return None, "Conflicting schedule" if evidence else ""
@@ -132,14 +140,74 @@ def title_match(title: str, roles: dict[str, list[str]]) -> tuple[str, str]:
     return role, alias
 
 
-def region_for(location: str, regions: dict[str, list[str]]) -> str:
-    if not location or REMOTE_ONLY.search(location) or words(location) in {"remote", "india", "remote india"}:
-        return ""
-    normalized = words(location)
-    for region, aliases in regions.items():
-        if any(re.search(rf"\b{re.escape(words(alias))}\b", normalized) for alias in aliases):
+def region_for(job: Job, config: Config) -> str:
+    location = words(job.location)
+    title = words(job.title)
+    local_mode = HYBRID.search(job.location) or HYBRID.search(job.title)
+    if not local_mode and config.search.remote_ok and (
+        job.remote is True or REMOTE_LOCATION.search(job.location) or REMOTE_TITLE.search(job.title)
+        or REMOTE_DESCRIPTION.search(job.description)
+    ):
+        foreign = FOREIGN_REMOTE | {"us", "uk", "australia", "dubai", "united arab emirates", "singapore"}
+        if FOREIGN_RESTRICTION.search(job.description) or any(
+            re.search(rf"\b{re.escape(words(marker))}\b", location) for marker in foreign
+        ):
+            return ""
+        return "Remote"
+    for region, aliases in config.search.regions.items():
+        if any(re.search(rf"\b{re.escape(words(alias))}\b", location) for alias in aliases):
             return region
+    if location in NO_LOCATION:
+        # A title can name a city even if the board did not populate its location field.
+        for region, aliases in config.search.regions.items():
+            if any(re.search(rf"\b{re.escape(words(alias))}\b", title) for alias in aliases):
+                return region
+        return "Location Unspecified"
     return ""
+
+
+def family_for(role: str, config: Config) -> str:
+    return next((family for family, roles in config.raw["hr"].get("role_families", {}).items() if role in roles), "Other roles")
+
+
+def experience_fields(requirement: Requirement | None) -> dict:
+    minimum = requirement.minimum if requirement else None
+    return {
+        "experience": minimum,
+        "experience_max": requirement.maximum if requirement else None,
+        "experience_open": requirement.open_ended if requirement else False,
+        "experience_band": band(minimum),
+    }
+
+
+def normalize_feed(data: dict, config: Config) -> dict:
+    """Apply current eligibility and labels to both new and previously saved rows."""
+    normalized = []
+    for existing in data["jobs"]:
+        row = dict(existing)
+        lines = row.get("expectations", [])
+        if "experience_band" not in row:
+            requirement = requirement_from("", lines, row.get("url", ""))
+            # Old snapshots only retained snippets and the previously parsed
+            # minimum. Keep that minimum when no stronger evidence survives.
+            previous_minimum = row.get("experience")
+            if requirement is None and previous_minimum is not None:
+                requirement = Requirement(previous_minimum, open_ended=bool(previous_minimum))
+            row.update(experience_fields(requirement))
+            if row.get("region") not in {"Remote", "Location Unspecified"}:
+                region = region_for(Job(row["source"], row["title"], row["company"], row["url"], row["location"]), config)
+                if not region:
+                    continue
+                row["region"] = region
+        if not allows_candidate(row["experience"], row["experience_max"]) or requires_other_background(lines):
+            continue
+        row["role_family"] = family_for(row["role"], config)
+        normalized.append(row)
+    return {
+        **data,
+        "role_families": config.raw["hr"].get("role_families", {}),
+        "jobs": sorted(normalized, key=rank, reverse=True),
+    }
 
 
 def evaluate(job: Job, config: Config) -> dict | None:
@@ -147,7 +215,7 @@ def evaluate(job: Job, config: Config) -> dict | None:
     if any(re.search(rf"\b{re.escape(words(excluded))}\b", title) for excluded in config.search.exclude_keywords):
         return None
     role, alias = title_match(job.title, config.search.keyword_clusters)
-    region = region_for(job.location, config.search.regions)
+    region = region_for(job, config)
     url = urlsplit(job.url)
     if not role or not region or url.scheme not in {"https", "http"} or not url.hostname or url.username:
         return None
@@ -155,6 +223,10 @@ def evaluate(job: Job, config: Config) -> dict | None:
     # Prefer an explicitly stated net amount. Keep structured and gross
     # figures as advertised only, even when their normalized value is high.
     lines = clauses(job.description)
+    requirement = requirement_from(job.reported_experience, lines, job.url)
+    experience = experience_fields(requirement)
+    if not allows_candidate(experience["experience"], experience["experience_max"]) or requires_other_background(lines):
+        return None
     pay = [(item, data) for item in [job.salary, *lines] if (data := monthly_salary(item))]
     evidence, amount = min(
         pay,
@@ -169,7 +241,7 @@ def evaluate(job: Job, config: Config) -> dict | None:
         return None
     confirmed = bool(take_home and amount["min"] is not None and amount["min"] > minimum)
     days, schedule = workweek(job.description)
-    if days == 6 and not (confirmed and amount["min"] >= int(config.raw["hr"]["six_day_minimum_take_home"])):
+    if days == 7 or days == 6 and not (confirmed and amount["min"] >= int(config.raw["hr"]["six_day_minimum_take_home"])):
         return None
 
     snippets = [
@@ -180,6 +252,7 @@ def evaluate(job: Job, config: Config) -> dict | None:
         "title": job.title,
         "company": job.company,
         "role": role,
+        "role_family": family_for(role, config),
         "title_match": "Target title" if words(alias) == words(role) else "Related title",
         "region": region,
         "location": job.location,
@@ -191,14 +264,15 @@ def evaluate(job: Job, config: Config) -> dict | None:
         "pay_confirmed": confirmed,
         "working_days": days,
         "schedule": schedule,
-        "experience": min_required_experience(job.description),
+        **experience,
         "expectations": list(dict.fromkeys(snippets))[:2],
     }
 
 
 def rank(row: dict) -> tuple:
     return (
-        {5: 2, None: 1, 6: 0}[row["working_days"]],
+        {5: 3, 4: 2, None: 1, 6: 0}[row["working_days"]],
+        {"under-one": 3, "one": 3, "one-to-two": 2, "unknown": 1}[row.get("experience_band", "unknown")],
         row["pay_confirmed"],
         (row["pay"] or {}).get("min") or 0,
         row["title_match"] == "Target title",
@@ -220,7 +294,7 @@ def snapshot(raw: list[Job], config: Config) -> Path | None:
     now = datetime.now(timezone.utc)
     cutoff = now.date() - timedelta(days=config.search.max_age_days)
     path = Path(config.raw["hr"]["snapshot"])
-    prior = json.loads(path.read_text())["jobs"] if path.exists() else []
+    prior = normalize_feed(json.loads(path.read_text()), config)["jobs"] if path.exists() else []
     rows = {}
     seen_urls = {job.url for job in raw if job.url}
     for row in prior:
@@ -229,6 +303,7 @@ def snapshot(raw: list[Job], config: Config) -> Path | None:
             and date.fromisoformat(row["last_seen"]) >= cutoff
         ):
             rows[identity(row)] = row
+
     def quality(row: dict) -> tuple:
         return row["pay_confirmed"], row["working_days"] is not None, len(row["expectations"]), rank(row)
 

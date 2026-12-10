@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from jobsearch.config import load_config
-from jobsearch.hr import evaluate, monthly_salary, snapshot, workweek
+from jobsearch.hr import evaluate, monthly_salary, normalize_feed, snapshot, workweek
 from jobsearch.models import Job
 
 CONFIG = Path(__file__).resolve().parents[1] / "config.yaml"
@@ -26,7 +26,10 @@ def posting(title="HR Recruiter", location="Delhi", description="", salary="", c
     ("New Delhi, India", "Delhi"), ("Greater Noida, Delhi NCR", "Noida"),
     ("Gurugram, Haryana, India", "Gurgaon"), ("Ghaziabad, Delhi NCR", "Nearby NCR"),
     ("Delhi NCR", "Nearby NCR"), ("Faridabad, Haryana", "Nearby NCR"),
-    ("Remote, India", None), ("Pune, India", None), ("India", None), ("", None),
+    ("Remote, India", "Remote"), ("Pune, India", None),
+    ("India", "Location Unspecified"), ("", "Location Unspecified"),
+    ("Not specified", "Location Unspecified"), ("Remote, Canada", None),
+    ("Hybrid, Noida", "Noida"), ("Remote, Gurugram", "Remote"),
 ])
 def test_location(config, name, area):
     row = evaluate(posting(location=name), config)
@@ -39,6 +42,7 @@ def test_all_requested_roles_and_aliases(config):
         assert evaluate(posting(title=title), config)["role"] == title
     assert evaluate(posting(title="Senior Talent Acquisition Coordinator"), config)["role"] == "Recruitment Coordinator"
     assert evaluate(posting(title="EAP Counselor"), config)["role"] == "EAP Counsellor"
+    assert evaluate(posting(title="EAP Counselor"), config)["role_family"] == "Counselling & Wellbeing"
     assert evaluate(posting(title="Software Engineer", description="Work with the HR Recruiter"), config) is None
 
 
@@ -90,3 +94,60 @@ def test_snapshot_rank_and_preserve_on_failure(config):
     assert [job["company"] for job in data["jobs"]] == ["Confirmed", "Five", "Unknown", "Six"]
     assert snapshot([], config) is None
     assert json.loads(path.read_text()) == data
+
+
+@pytest.mark.parametrize("statement,expected", [
+    ("Freshers welcome", (0, None, "under-one")),
+    ("Experience: 6 months to 1 year", (.5, 1, "under-one")),
+    ("1+ years of experience", (1, None, "one")),
+    ("Experience: 1–3 years", (1, 3, "one")),
+    ("Experience: 1.5 years", (1.5, None, "one-to-two")),
+    ("Minimum 2 years of experience", (2, None, "one-to-two")),
+    ("Experience: 2 to 5 years", None),
+    ("2-4 years of experience required", None),
+    ("At least 3 years of experience", None),
+    ("Experience: two to five years", None),
+    ("More than two years of experience", None),
+    ("At least one year of experience", (1, None, "one")),
+    ("Preferred experience: 3 years", (None, None, "unknown")),
+    ("Our company has 25 years of experience", (None, None, "unknown")),
+    ("Freshers welcome. At least 3 years of experience required", None),
+])
+def test_experience_eligibility(config, statement, expected):
+    row = evaluate(posting(description=statement), config)
+    assert (row and (row["experience"], row["experience_max"], row["experience_band"])) == expected
+
+
+def test_transferable_background(config):
+    assert evaluate(posting(description="Must have 1 year of experience in recruitment."), config) is None
+    assert evaluate(posting(description="Must have 1 year of experience in recruitment or psychology."), config)
+    assert evaluate(posting(description="1 year of experience in recruitment preferred."), config)
+
+
+def test_structured_experience_and_legacy_snapshots(config):
+    job = posting()
+    job.reported_experience = "2-4 Yrs"
+    assert evaluate(job, config) is None
+    old = evaluate(posting(title="Remote HR Recruiter"), config)
+    old.pop("experience_band")
+    old.pop("experience_max")
+    old["experience"] = 2
+    old["url"] = "https://www.naukri.com/job-listings-hr-recruiter-2-to-5-years-123"
+    assert normalize_feed({"jobs": [old]}, config)["jobs"] == []
+
+
+def test_remote_and_missing_location(config):
+    remote = posting(location="", description="Work Location: Remote")
+    assert evaluate(remote, config)["region"] == "Remote"
+    remote.description = "Fully remote. Must be based in Canada."
+    assert evaluate(remote, config) is None
+    assert evaluate(posting(title="Remote Recruiter", location="Hybrid, Gurugram"), config)["region"] == "Gurgaon"
+    assert evaluate(posting(title="HR Executive in Delhi", location=""), config)["region"] == "Delhi"
+
+
+def test_experience_orders_within_workweek(config):
+    jobs = [
+        posting(description="Workweek: 5 days. Minimum 2 years of experience.", company="Two"),
+        posting(description="Workweek: 5 days. Experience: 1 year.", company="One"),
+    ]
+    assert [job["company"] for job in json.loads(snapshot(jobs, config).read_text())["jobs"]] == ["One", "Two"]

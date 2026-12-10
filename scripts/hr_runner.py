@@ -14,6 +14,10 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from jobsearch.config import Config
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES_REMOTE = "https://github.com/RakMan09/bubuu-job-search.git"
@@ -22,7 +26,7 @@ PAGES_EMAIL = "73652360+RakMan09@users.noreply.github.com"
 log = logging.getLogger("hr_runner")
 
 
-def build(snapshot: Path, destination: Path) -> None:
+def build(snapshot: Path, destination: Path, config: Config | None = None) -> None:
     data = json.loads(snapshot.read_text()) if snapshot.exists() else {
         "updated_at": None,
         "minimum_take_home": 35000,
@@ -32,6 +36,10 @@ def build(snapshot: Path, destination: Path) -> None:
     }
     if not isinstance(data.get("jobs"), list):
         raise ValueError("The job snapshot is invalid.")
+    from jobsearch.config import load_config
+    from jobsearch.hr import normalize_feed
+
+    data = normalize_feed(data, config or load_config(ROOT / "config.yaml"))
     destination.mkdir(parents=True, exist_ok=True)
     for asset in sorted((ROOT / "site").iterdir()):
         if asset.is_file():
@@ -40,7 +48,7 @@ def build(snapshot: Path, destination: Path) -> None:
     (destination / ".nojekyll").touch()
 
 
-def publish(snapshot: Path, remote: str) -> None:
+def publish(snapshot: Path, remote: str, config: Config | None = None) -> None:
     with tempfile.TemporaryDirectory(prefix="hr-pages-") as temp:
         repo = Path(temp)
 
@@ -56,7 +64,7 @@ def publish(snapshot: Path, remote: str) -> None:
             git("reset", "-q", "--hard", "FETCH_HEAD")
         elif branch.returncode != 2:
             branch.check_returncode()
-        build(snapshot, repo)
+        build(snapshot, repo, config)
         git("add", "--", ".nojekyll", "index.html", "style.css", "app.js", "jobs.json")
         if git("diff", "--cached", "--quiet", check=False).returncode == 0:
             log.info("The published site is already up to date.")
@@ -90,7 +98,7 @@ def main() -> int:
     config = load_config(args.config)
     snapshot = Path(config.raw["hr"]["snapshot"])
     if args.preview:
-        build(snapshot, ROOT / "output/hr/site")
+        build(snapshot, ROOT / "output/hr/site", config)
         return 0
 
     lock_dir = ROOT / "output/hr"
@@ -110,9 +118,9 @@ def main() -> int:
                         check=True, timeout=90 * 60,
                     )
                 if remote:
-                    publish(snapshot, remote)
+                    publish(snapshot, remote, config)
                 else:
-                    build(snapshot, lock_dir / "site")
+                    build(snapshot, lock_dir / "site", config)
                     log.info("Local site refreshed at output/hr/site.")
                 status = 0
             except (OSError, ValueError, subprocess.SubprocessError) as exc:

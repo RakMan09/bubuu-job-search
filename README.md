@@ -1,6 +1,6 @@
-# Delhi NCR HR Jobs
+# Delhi NCR & Remote Job Search
 
-The primary profile searches the 20 HR, recruiting, people operations, EAP and learning and development titles in [config.yaml](config.yaml), with related titles mapped to the same role. Results are grouped into Delhi, Noida, Gurgaon and Nearby NCR. A listing needs a Delhi NCR location in the listing itself. The search looks back seven days when a posting date is available.
+The primary profile searches the 20 HR, recruiting, people operations, EAP and learning and development titles in [config.yaml](config.yaml), with related titles mapped to the same role. The dashboard separates Delhi, Noida, Gurgaon, Nearby NCR, Remote and Location Unspecified. Remote searches include India-wide queries. Explicitly out-of-area on-site roles and remote roles restricted to a foreign market are excluded. The search looks back seven days when a posting date is available.
 
 [Open the public dashboard](https://rakman09.github.io/bubuu-job-search/)
 
@@ -35,9 +35,10 @@ Open [the local preview](http://127.0.0.1:8765). To rebuild the preview from you
 
 ## How listings are ranked
 
-- A stated monthly take-home lower bound must be strictly above ₹35,000. An advertised range capped at ₹35,000 or less is also excluded. Gross, CTC and undisclosed pay remain unverified. Use **Confirmed take-home only** to hide those listings. Amounts stated per year are divided by 12 where the currency and period are clear.
-- Five-day roles come first, followed by listings with unspecified or variable schedules. Six-day roles are included only when stated minimum take-home is at least ₹50,000. Both amounts are configurable.
-- Each card links to the original listing and shows its location, pay and workweek evidence, and stated experience or brief requirement excerpts when available. Missing details are labelled. The publisher omits credentials, local settings and decision data.
+- A stated monthly take-home lower bound must be strictly above ₹35,000. An advertised range capped at ₹35,000 or less is also excluded. Gross, CTC and undisclosed pay remain unverified. Use **Stated take-home above the cutoff** to hide those listings. Amounts stated per year are divided by 12 where the currency and period are clear.
+- Five-day roles come first. Six-day roles are included only when stated minimum take-home is at least ₹50,000.
+- Experience requirements of one year or less rank highest within the same workweek. Minimums above two years and ranges starting at two and extending higher are excluded. A range such as 1–3 years remains eligible. Unspecified requirements are labelled. An explicit requirement for HR or recruiting experience is excluded when the posting gives no indication that psychology or related experience is accepted.
+- Each row links to the original listing and has dedicated pay, workweek and experience columns. Browse by role family or filter by title, location, experience, workweek, source, pay information, and monthly pay range. The pay sliders match listings whose stated range overlaps the selected interval. Missing details are labelled. The publisher omits credentials, local settings and decision data.
 
 ## Source coverage
 

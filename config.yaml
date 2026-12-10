@@ -32,11 +32,16 @@ search:
     Nearby NCR: [Delhi NCR, National Capital Region, Delhi Metropolitan Area, NCR, Ghaziabad, Faridabad, Bahadurgarh, Sonipat, Kundli, Sohna, Indirapuram, Vaishali, Kaushambi, Muradnagar, Modinagar, Palwal]
     Delhi: [Delhi, New Delhi, NCT of Delhi, Dwarka, Rohini, Pitampura, Janakpuri, Saket, Okhla, Nehru Place, Connaught Place, Karol Bagh, Lajpat Nagar, Hauz Khas, Aerocity, Shahdara, Najafgarh, Mayur Vihar, Vasant Kunj, Chhatarpur, Narela, Mahipalpur]
   exclude_keywords: [admission counsellor, academic counsellor, sales counsellor]
-  remote_ok: false
+  remote_ok: true
   regions_only: true
   max_age_days: 7
 
 hr:
+  role_families:
+    HR & People Operations: [HR Executive, Human Resources Executive, HR Generalist, HR Associate, HR Operations Executive, HR Coordinator, People Operations Associate, HR Intern]
+    Recruiting & Talent Acquisition: [HR Recruiter, Talent Acquisition Associate, Talent Acquisition Specialist, Recruitment Executive, Talent Acquisition Executive, Recruitment Coordinator, Recruiter, Talent Acquisition Partner, Campus Recruiter]
+    Counselling & Wellbeing: [EAP Counsellor]
+    Learning & Employee Engagement: [Learning & Development Executive, Employee Engagement Executive]
   minimum_take_home: 35000
   six_day_minimum_take_home: 50000
   snapshot: output/hr/jobs.json
@@ -47,6 +52,7 @@ sources:
     sites: [linkedin, indeed, naukri, google, glassdoor]
     locations: [Delhi, Noida, Gurgaon, Faridabad, Ghaziabad]
     country_indeed: india
+    remote_queries: [remote HR, remote Recruiter, remote Talent Acquisition, remote People Operations, remote EAP Counsellor, remote EAP Counselor, remote Learning and Development, remote Employee Engagement]
     results_wanted: 12
     hours_old: 168
     linkedin_fetch_description: true
