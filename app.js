@@ -150,6 +150,11 @@ function jobRow(job) {
   if (job.employer_watch || job.employment_type) {
     info.append(element("small", [job.employer_watch ? "Employer feed" : "", job.employment_type].filter(Boolean).join(" · ")));
   }
+  if (job.source === "adzuna" || job.adzuna_attribution) {
+    const attribution = element("a", "Adzuna", "adzuna-attribution");
+    attribution.href = "https://www.adzuna.co.uk/";
+    info.append(attribution);
+  }
   const details = jobDetails(job);
   if (details) info.append(details);
   const score = element("details", "", "job-score");
