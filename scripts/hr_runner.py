@@ -17,6 +17,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES_REMOTE = "https://github.com/RakMan09/delhi-ncr-hr-jobs.git"
+PAGES_AUTHOR = "Delhi NCR HR Jobs"
+PAGES_EMAIL = "73652360+RakMan09@users.noreply.github.com"
 log = logging.getLogger("hr_runner")
 
 
@@ -59,7 +61,8 @@ def publish(snapshot: Path, remote: str) -> None:
         if git("diff", "--cached", "--quiet", check=False).returncode == 0:
             log.info("The published site is already up to date.")
             return
-        git("commit", "-qm", "Refresh Delhi NCR HR jobs")
+        git("-c", f"user.name={PAGES_AUTHOR}", "-c", f"user.email={PAGES_EMAIL}",
+            "commit", "-qm", "Refresh Delhi NCR HR jobs")
         git("push", remote, "HEAD:refs/heads/gh-pages")
 
 
