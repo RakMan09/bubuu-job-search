@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import logging
 import os
+import re
 from collections import Counter
 
 from ..config import SearchConfig
@@ -58,49 +59,80 @@ def fetch(search: SearchConfig, source_config: dict) -> list[Job]:
              total, len(locations), len(sites))
 
     max_errors = source_config.get("max_consecutive_errors", 0)
+    summary_only = set(source_config.get("summary_only_sites", []))
+    stop_on_limit = set(source_config.get("stop_on_rate_limit_sites", []))
+    allowed_terms = {site: set(terms) for site, terms in source_config.get("site_queries", {}).items()}
     errors: Counter[str] = Counter()
+    paused: set[str] = set()
     jobs: list[Job] = []
     seen: set[str] = set()
+
+    def record_status(site: str, error: str, warnings: list[str]) -> None:
+        errors[site] = errors[site] + 1 if error else 0
+        if error:
+            log.warning("%s search failed: %s", site, error)
+        restricted = any(
+            re.search(r"\b(?:403|406|429)\b|rate[ -]?limit|too many requests", notice, re.I)
+            for notice in [error, *warnings] if notice
+        )
+        if site in stop_on_limit and restricted:
+            paused.add(site)
+            log.warning("%s limited access. Pausing this board until the next scheduled scan.", site)
+        elif max_errors and errors[site] >= max_errors:
+            paused.add(site)
+            log.warning("Skipping %s for the rest of this scan after repeated errors.", site)
+
     for i, (location, term) in enumerate(combos, 1):
-        active_sites = [site for site in sites if not max_errors or errors[site] < max_errors]
-        if not active_sites:
+        if not set(sites) - paused:
             log.warning("No JobSpy boards remain available for this scan.")
             break
-        pct = int(i * 100 / total) if total else 100
+        active_sites = [
+            site for site in sites if site not in paused and (site not in allowed_terms or term in allowed_terms[site])
+        ]
+        if not active_sites:
+            continue
+        pct = int(i * 100 / total)
         log.info("jobspy %d/%d (%d%%): searching %r in %s ...", i, total, pct, term, location)
-        try:
-            df = scrape_jobs(
-                site_name=active_sites,
-                search_term=term,
-                location=location,
-                google_search_term=f"{term} jobs in {location}" + ("" if location == "India" else ", India"),
-                results_wanted=results_wanted,
-                hours_old=hours_old,
-                country_indeed=country_indeed,
-                fetch_description=fetch_desc,
-            )
-        except Exception as exc:  # jobspy raises a variety of network/parse errors
-            log.warning("  jobspy %d/%d failed (%r @ %r): %s", i, total, term, location, exc)
-            continue
-        for site in active_sites:
-            error = (getattr(df, "attrs", {}).get("errors") or {}).get(site)
-            if error:
-                errors[site] += 1
-                log.warning("%s search failed: %s", site, error)
-                if max_errors and errors[site] == max_errors:
-                    log.warning("Skipping %s for the rest of this scan.", site)
-            else:
-                errors[site] = 0
-        if df is None or len(df) == 0:
-            continue
+        groups = (
+            ([site for site in active_sites if site not in summary_only], fetch_desc),
+            ([site for site in active_sites if site in summary_only], False),
+        )
         added = 0
-        for _, row in df.iterrows():
-            job = _row_to_job(row)
-            if not job or not job.url or job.url in seen:
+        for boards, fetch_details in groups:
+            if not boards:
                 continue
-            seen.add(job.url)
-            jobs.append(job)
-            added += 1
+            try:
+                df = scrape_jobs(
+                    site_name=boards,
+                    search_term=term,
+                    location=location,
+                    google_search_term=f"{term} jobs in {location}" + ("" if location == "India" else ", India"),
+                    results_wanted=results_wanted,
+                    hours_old=hours_old,
+                    country_indeed=country_indeed,
+                    fetch_description=fetch_details,
+                )
+            except Exception as exc:  # JobSpy raises several network and parse errors.
+                if len(boards) == 1:
+                    record_status(boards[0], str(exc), [])
+                else:
+                    log.warning("JobSpy search across %s failed: %s", ", ".join(boards), exc)
+                continue
+            attributes = getattr(df, "attrs", {})
+            for site in boards:
+                error = (attributes.get("errors") or {}).get(site) or ""
+                warnings = (attributes.get("warnings") or {}).get(site) or []
+                record_status(site, error, warnings)
+            if df is None:
+                continue
+            for _, row in df.iterrows():
+                job = _row_to_job(row)
+                if not job or not job.url or job.url in seen:
+                    continue
+                job.summary_only = job.source.removeprefix("jobspy:") in summary_only
+                seen.add(job.url)
+                jobs.append(job)
+                added += 1
         log.info("  jobspy %d/%d: +%d postings (%d total so far)", i, total, added, len(jobs))
     log.info("jobspy: done — %d postings collected.", len(jobs))
     return jobs

@@ -50,6 +50,7 @@ class Job:
     ai_relevant: bool = True
     semantic_score: Optional[int] = None
     reported_experience: str = ""
+    summary_only: bool = False
 
     @property
     def fingerprint(self) -> str:

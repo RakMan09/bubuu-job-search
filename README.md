@@ -35,14 +35,24 @@ Open [the local preview](http://127.0.0.1:8765). To rebuild the preview from you
 
 ## How listings are ranked
 
-- A stated monthly take-home lower bound must be strictly above ₹35,000. An advertised range capped at ₹35,000 or less is also excluded. Gross, CTC and undisclosed pay remain unverified. Use **Stated take-home above the cutoff** to hide those listings. Amounts stated per year are divided by 12 where the currency and period are clear.
-- Five-day roles come first. Six-day roles are included only when stated minimum take-home is at least ₹50,000.
-- Experience requirements of one year or less rank highest within the same workweek. Minimums above two years and ranges starting at two and extending higher are excluded. A range such as 1–3 years remains eligible. Unspecified requirements are labelled. An explicit requirement for HR or recruiting experience is excluded when the posting gives no indication that psychology or related experience is accepted.
-- Each row links to the original listing and has dedicated pay, workweek and experience columns. Browse by role family or filter by title, location, experience, workweek, source, pay information, and monthly pay range. The pay sliders match listings whose stated range overlaps the selected interval. Missing details are labelled. The publisher omits credentials, local settings and decision data.
+| Factor | Maximum | How it works |
+| --- | ---: | --- |
+| Pay | 40 | ₹40,000 per month is the target. Scores rise with pay, with smaller gains at higher amounts. The score uses the lower end of a stated range and discounts advertised pay or an upper bound with no stated minimum. Missing pay earns zero. |
+| Workweek | 25 | Five days earns 25, four days 22, unknown or variable days 8, and six days 5. |
+| Experience | 20 | A one-year candidate gets full points when the stated requirement fits. Roles requiring closer to two years and those with unspecified experience get fewer points. |
+| Location | 15 | Remote earns 15, Delhi 12, Gurgaon 9, Noida 6, Nearby NCR 3, and an unspecified location zero. |
+
+- The search excludes titles containing **Senior** or **Sr.**, stated take-home at or below ₹35,000, and advertised ranges capped at ₹35,000 or less. Six-day roles require at least ₹50,000 in stated take-home.
+- Experience minimums above two years and ranges starting at two and extending higher are excluded. A range such as 1–3 years remains eligible. The search also excludes an explicit requirement for HR or recruiting experience when the posting gives no indication that psychology or related experience is accepted.
+- Expand a listing’s score to see the breakdown. Clear **Group by role family** to compare scores across all roles in one list. The pay sliders match listings whose stated range overlaps the selected interval.
 
 ## Source coverage
 
 The direct-board adapter searches LinkedIn, Indeed, Naukri, Google Jobs and Glassdoor. Optional API access uses `ADZUNA_APP_ID` and `ADZUNA_APP_KEY`, `RAPIDAPI_KEY` for JSearch, `JOOBLE_API_KEY`, or `CAREERJET_AFFID`. Set them in the terminal environment when available. RSS/Atom feeds can be added in `config.yaml`. Sources can rate-limit or omit fields, and some require permission or an API subscription. Use each source through access that permits automated retrieval and publication.
+
+Naukri uses a smaller set of search terms and skips individual detail requests. If JobSpy reports restricted access, Naukri pauses for the rest of the scan while other boards continue. Exact matching listings can retain pay, schedule and other evidence from earlier fuller responses.
+
+To broaden coverage, try [Naukri's free alerts](https://resume.naukri.com/frequently-asked-questions-faq/how-to-create-free-job-alerts/), add target employer boards to the existing [Greenhouse](https://docs.greenhouse.io/job-board.html) or [Lever](https://github.com/lever/postings-api) adapters, or pilot one aggregator and measure how many additional eligible jobs it provides. For extraction, prefer [employer JobPosting data](https://developers.google.com/search/docs/appearance/structured-data/job-posting) and save an evidence excerpt for each extracted field.
 
 Only the static dashboard and public listing snapshot go to the `gh-pages` branch of [bubuu-job-search](https://github.com/RakMan09/bubuu-job-search). The default branch holds the source code. Override the publishing Git URL with `HR_PAGES_REMOTE` or `--remote`. For another Pages repository, select **Settings → Pages → Deploy from a branch → gh-pages → / (root)** after the first push.
 

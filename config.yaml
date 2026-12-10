@@ -31,7 +31,7 @@ search:
     Gurgaon: [Gurgaon, Gurugram, Manesar]
     Nearby NCR: [Delhi NCR, National Capital Region, Delhi Metropolitan Area, NCR, Ghaziabad, Faridabad, Bahadurgarh, Sonipat, Kundli, Sohna, Indirapuram, Vaishali, Kaushambi, Muradnagar, Modinagar, Palwal]
     Delhi: [Delhi, New Delhi, NCT of Delhi, Dwarka, Rohini, Pitampura, Janakpuri, Saket, Okhla, Nehru Place, Connaught Place, Karol Bagh, Lajpat Nagar, Hauz Khas, Aerocity, Shahdara, Najafgarh, Mayur Vihar, Vasant Kunj, Chhatarpur, Narela, Mahipalpur]
-  exclude_keywords: [admission counsellor, academic counsellor, sales counsellor]
+  exclude_keywords: [senior, sr, admission counsellor, academic counsellor, sales counsellor]
   remote_ok: true
   regions_only: true
   max_age_days: 7
@@ -42,6 +42,7 @@ hr:
     Recruiting & Talent Acquisition: [HR Recruiter, Talent Acquisition Associate, Talent Acquisition Specialist, Recruitment Executive, Talent Acquisition Executive, Recruitment Coordinator, Recruiter, Talent Acquisition Partner, Campus Recruiter]
     Counselling & Wellbeing: [EAP Counsellor]
     Learning & Employee Engagement: [Learning & Development Executive, Employee Engagement Executive]
+  score_target_pay: 40000
   minimum_take_home: 35000
   six_day_minimum_take_home: 50000
   snapshot: output/hr/jobs.json
@@ -59,6 +60,10 @@ sources:
     # Disable a repeatedly blocked board for the rest of this scan. The next
     # scheduled scan starts fresh.
     max_consecutive_errors: 3
+    summary_only_sites: [naukri]
+    stop_on_rate_limit_sites: [naukri]
+    site_queries:
+      naukri: [HR Executive, HR Recruiter, Recruiter, Talent Acquisition Specialist, HR Generalist, HR Intern, EAP Counsellor, Learning & Development Executive, remote HR, remote Recruiter, remote Talent Acquisition, remote EAP Counsellor]
     related_queries: [EAP Counselor, "L&D Executive", HR Operations Associate, Talent Sourcer]
   adzuna:
     enabled: true

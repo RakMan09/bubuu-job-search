@@ -81,6 +81,13 @@ function jobRow(job) {
     details.append(element("summary", "Job details"), list);
     info.append(details);
   }
+  const score = element("details", "", "job-score");
+  const breakdown = job.score_breakdown;
+  if (breakdown) {
+    const scoreLabel = element("summary", `${job.score}/100`);
+    scoreLabel.setAttribute("aria-label", `Match score ${job.score} out of 100. Show breakdown`);
+    score.append(scoreLabel, element("small", `Pay ${breakdown.pay}/40 · Workweek ${breakdown.workweek}/25 · Experience ${breakdown.experience}/20 · Location ${breakdown.location}/15`));
+  }
   const action = element("div", "", "job-action");
   const link = element("a", "View job");
   if (/^https?:\/\//i.test(job.url)) {
@@ -93,6 +100,7 @@ function jobRow(job) {
   action.append(element("small", [sourceNames[job.source] ?? job.source, job.posted_at].filter(Boolean).join(" · ")));
   row.append(
     info,
+    score,
     fact("Monthly pay", salaryText(job), job.pay_text),
     fact("Workweek", job.working_days ? `${job.working_days} days` : job.schedule || "Unspecified"),
     fact("Experience", experienceText(job)),
@@ -103,8 +111,9 @@ function jobRow(job) {
 
 function groupRows(rows) {
   const groups = new Map();
+  const grouped = byId("group-by-family").checked;
   for (const job of rows) {
-    const family = job.role_family || "Other roles";
+    const family = grouped ? job.role_family || "Other roles" : "All matched roles";
     if (!groups.has(family)) groups.set(family, []);
     groups.get(family).push(job);
   }
@@ -113,7 +122,7 @@ function groupRows(rows) {
     const heading = element("h3", `${family} · ${items.length}`);
     const columns = element("div", "", "job-columns");
     columns.setAttribute("aria-hidden", "true");
-    for (const label of ["Job", "Monthly pay", "Workweek", "Experience", "Listing"]) {
+    for (const label of ["Job", "Match score", "Monthly pay", "Workweek", "Experience", "Listing"]) {
       columns.append(element("span", label));
     }
     section.append(heading, columns, ...items.map(jobRow));
@@ -232,7 +241,7 @@ async function start() {
       dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata",
     }).format(new Date(snapshot.updated_at));
     byId("updated").textContent = updated ? `Last refreshed ${updated} IST` : "Waiting for the first scan";
-    byId("criteria").textContent = `Five-day roles and requirements of one year or less rank highest. The take-home cutoff is above ${inr.format(snapshot.minimum_take_home)}/month, or at least ${inr.format(snapshot.six_day_minimum_take_home)}/month for six-day roles.`;
+    byId("criteria").textContent = `The score gives up to 40 points for pay, 25 for workweek, 20 for experience, and 15 for location. The monthly pay target is ${inr.format(snapshot.score_target_pay ?? 40000)}. The take-home cutoff is above ${inr.format(snapshot.minimum_take_home)}, or at least ${inr.format(snapshot.six_day_minimum_take_home)} for six-day roles.`;
     const sources = Object.keys(snapshot.sources).map(name => sourceNames[name] ?? name);
     if (sources.length) byId("sources").textContent = `Sources in the latest scan: ${sources.join(", ")}.`;
     const families = new Set([...Object.keys(snapshot.role_families ?? {}),

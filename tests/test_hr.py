@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from jobsearch.config import load_config
-from jobsearch.hr import evaluate, monthly_salary, normalize_feed, snapshot, workweek
+from jobsearch.hr import evaluate, monthly_salary, normalize_feed, score_job, snapshot, workweek
 from jobsearch.models import Job
 
 CONFIG = Path(__file__).resolve().parents[1] / "config.yaml"
@@ -40,7 +40,7 @@ def test_all_requested_roles_and_aliases(config):
     assert len(config.search.keyword_clusters) == 20
     for title in config.search.keyword_clusters:
         assert evaluate(posting(title=title), config)["role"] == title
-    assert evaluate(posting(title="Senior Talent Acquisition Coordinator"), config)["role"] == "Recruitment Coordinator"
+    assert evaluate(posting(title="Talent Acquisition Coordinator"), config)["role"] == "Recruitment Coordinator"
     assert evaluate(posting(title="EAP Counselor"), config)["role"] == "EAP Counsellor"
     assert evaluate(posting(title="EAP Counselor"), config)["role_family"] == "Counselling & Wellbeing"
     assert evaluate(posting(title="Software Engineer", description="Work with the HR Recruiter"), config) is None
@@ -91,7 +91,7 @@ def test_snapshot_rank_and_preserve_on_failure(config):
     ]
     path = snapshot(jobs, config)
     data = json.loads(path.read_text())
-    assert [job["company"] for job in data["jobs"]] == ["Confirmed", "Five", "Unknown", "Six"]
+    assert [job["company"] for job in data["jobs"]] == ["Confirmed", "Six", "Unknown", "Five"]
     assert snapshot([], config) is None
     assert json.loads(path.read_text()) == data
 
@@ -151,3 +151,33 @@ def test_experience_orders_within_workweek(config):
         posting(description="Workweek: 5 days. Experience: 1 year.", company="One"),
     ]
     assert [job["company"] for job in json.loads(snapshot(jobs, config).read_text())["jobs"]] == ["One", "Two"]
+
+
+@pytest.mark.parametrize("title", ["Senior HR Recruiter", "HR Recruiter (SENIOR)", "Sr. Talent Acquisition Executive"])
+def test_senior_titles_removed_from_new_and_published_rows(config, title):
+    assert evaluate(posting(title=title), config) is None
+    row = evaluate(posting(), config)
+    row["title"] = title
+    assert normalize_feed({"jobs": [row]}, config)["jobs"] == []
+
+
+def test_score_rewards_pay_workweek_experience_and_location(config):
+    base = evaluate(posting(description="In hand ₹40,000/month. Monday to Friday. 1 year of experience."), config)
+    assert base["score_breakdown"] == {"pay": 26, "workweek": 25, "experience": 20, "location": 12}
+    assert base["score"] == 83
+    assert score_job({**base, "pay": {"min": 65000, "max": 65000, "basis": "take-home"}}, 40000)["score"] > 83
+    assert score_job({**base, "pay": {"min": 40000, "max": 40000, "basis": "advertised"}}, 40000)["score"] < 83
+    assert score_job({**base, "working_days": 6}, 40000)["score"] < 83
+    assert score_job({**base, "experience": 2}, 40000)["score"] < 83
+    regions = ["Remote", "Delhi", "Gurgaon", "Noida", "Nearby NCR", "Location Unspecified"]
+    assert [score_job({**base, "region": region}, 40000)["score_breakdown"]["location"] for region in regions] == [15, 12, 9, 6, 3, 0]
+
+
+def test_partial_source_preserves_pay_and_schedule(config):
+    existing = posting(description="In hand ₹45,000/month. Monday to Friday. 1 year of experience.")
+    snapshot([existing], config)
+    current = posting()
+    current.summary_only = True
+    path = snapshot([current], config)
+    row = json.loads(path.read_text())["jobs"][0]
+    assert row["working_days"] == 5 and row["pay_confirmed"] and row["experience"] == 1

@@ -180,11 +180,52 @@ def experience_fields(requirement: Requirement | None) -> dict:
     }
 
 
+def excluded_title(title: str, config: Config) -> bool:
+    normalized = words(title)
+    return any(
+        re.search(rf"\b{re.escape(words(excluded))}\b", normalized)
+        for excluded in config.search.exclude_keywords
+    )
+
+
+def score_job(row: dict, target_pay: int) -> dict:
+    pay = row["pay"] or {}
+    lower = pay.get("min")
+    salary = lower if lower is not None else pay.get("max") or 0
+    extra = max(0, salary - target_pay)
+    pay_points = 26 * min(1, salary / target_pay) + 14 * extra / (extra + target_pay)
+    if pay.get("basis") != "take-home":
+        pay_points *= .7
+    if lower is None:
+        pay_points *= .5
+
+    minimum = row["experience"]
+    maximum = row["experience_max"]
+    if minimum is None:
+        experience_points = 4
+    elif minimum <= 1:
+        experience_points = 20 if maximum is None or maximum >= 1 else 16
+    elif minimum < 2:
+        experience_points = 12
+    else:
+        experience_points = 8
+    breakdown = {
+        "pay": round(pay_points),
+        "workweek": {5: 25, 4: 22, 6: 5}.get(row["working_days"], 8),
+        "experience": experience_points,
+        "location": {"Remote": 15, "Delhi": 12, "Gurgaon": 9, "Noida": 6, "Nearby NCR": 3}.get(row["region"], 0),
+    }
+    return {"score": sum(breakdown.values()), "score_breakdown": breakdown}
+
+
 def normalize_feed(data: dict, config: Config) -> dict:
     """Apply current eligibility and labels to both new and previously saved rows."""
     normalized = []
+    target_pay = config.raw["hr"].get("score_target_pay", 40000)
     for existing in data["jobs"]:
         row = dict(existing)
+        if excluded_title(row["title"], config):
+            continue
         lines = row.get("expectations", [])
         if "experience_band" not in row:
             requirement = requirement_from("", lines, row.get("url", ""))
@@ -202,17 +243,43 @@ def normalize_feed(data: dict, config: Config) -> dict:
         if not allows_candidate(row["experience"], row["experience_max"]) or requires_other_background(lines):
             continue
         row["role_family"] = family_for(row["role"], config)
+        row.update(score_job(row, target_pay))
         normalized.append(row)
     return {
         **data,
+        "score_target_pay": target_pay,
         "role_families": config.raw["hr"].get("role_families", {}),
         "jobs": sorted(normalized, key=rank, reverse=True),
     }
 
 
+def acceptable_workweek(days: int | None, pay: dict | None, confirmed: bool, config: Config) -> bool:
+    if days == 7:
+        return False
+    if days == 6:
+        return bool(confirmed and pay and pay["min"] >= config.raw["hr"]["six_day_minimum_take_home"])
+    return True
+
+
+def preserve_details(row: dict, old: dict, config: Config) -> dict | None:
+    if identity(row) != identity(old) or row["source"] != old["source"]:
+        return row
+    if not row["pay"] and not row["pay_text"]:
+        row.update({field: old[field] for field in ("pay", "pay_text", "pay_confirmed")})
+    if row["working_days"] is None and not row["schedule"]:
+        row.update({field: old[field] for field in ("working_days", "schedule")})
+    if row["experience"] is None:
+        row.update({field: old[field] for field in ("experience", "experience_max", "experience_open", "experience_band")})
+    if not row["expectations"]:
+        row["expectations"] = old["expectations"]
+    if not acceptable_workweek(row["working_days"], row["pay"], row["pay_confirmed"], config):
+        return None
+    row.update(score_job(row, config.raw["hr"].get("score_target_pay", 40000)))
+    return row
+
+
 def evaluate(job: Job, config: Config) -> dict | None:
-    title = words(job.title)
-    if any(re.search(rf"\b{re.escape(words(excluded))}\b", title) for excluded in config.search.exclude_keywords):
+    if excluded_title(job.title, config):
         return None
     role, alias = title_match(job.title, config.search.keyword_clusters)
     region = region_for(job, config)
@@ -241,14 +308,14 @@ def evaluate(job: Job, config: Config) -> dict | None:
         return None
     confirmed = bool(take_home and amount["min"] is not None and amount["min"] > minimum)
     days, schedule = workweek(job.description)
-    if days == 7 or days == 6 and not (confirmed and amount["min"] >= int(config.raw["hr"]["six_day_minimum_take_home"])):
+    if not acceptable_workweek(days, amount, confirmed, config):
         return None
 
     snippets = [
         CONTACT.sub("[contact omitted]", line)[:220] for line in lines
         if 24 <= len(line) <= 320 and EXPECTATION.search(line) and not PAY.search(line)
     ]
-    return {
+    row = {
         "title": job.title,
         "company": job.company,
         "role": role,
@@ -267,14 +334,15 @@ def evaluate(job: Job, config: Config) -> dict | None:
         **experience,
         "expectations": list(dict.fromkeys(snippets))[:2],
     }
+    row.update(score_job(row, config.raw["hr"].get("score_target_pay", 40000)))
+    return row
 
 
 def rank(row: dict) -> tuple:
     return (
-        {5: 3, 4: 2, None: 1, 6: 0}[row["working_days"]],
-        {"under-one": 3, "one": 3, "one-to-two": 2, "unknown": 1}[row.get("experience_band", "unknown")],
-        row["pay_confirmed"],
+        row["score"],
         (row["pay"] or {}).get("min") or 0,
+        row["pay_confirmed"],
         row["title_match"] == "Target title",
         row["posted_at"],
     )
@@ -295,6 +363,7 @@ def snapshot(raw: list[Job], config: Config) -> Path | None:
     cutoff = now.date() - timedelta(days=config.search.max_age_days)
     path = Path(config.raw["hr"]["snapshot"])
     prior = normalize_feed(json.loads(path.read_text()), config)["jobs"] if path.exists() else []
+    prior_by_url = {row["url"]: row for row in prior if date.fromisoformat(row["last_seen"]) >= cutoff}
     rows = {}
     seen_urls = {job.url for job in raw if job.url}
     for row in prior:
@@ -313,6 +382,8 @@ def snapshot(raw: list[Job], config: Config) -> Path | None:
             continue
         try:
             row = evaluate(job, config)
+            if row and job.summary_only and job.url in prior_by_url:
+                row = preserve_details(row, prior_by_url[job.url], config)
         except (ValueError, OverflowError) as exc:
             log.warning("Skipping malformed posting %r: %s", job.title, exc)
             continue
@@ -327,6 +398,7 @@ def snapshot(raw: list[Job], config: Config) -> Path | None:
         "minimum_take_home": config.raw["hr"]["minimum_take_home"],
         "six_day_minimum_take_home": config.raw["hr"]["six_day_minimum_take_home"],
         "sources": dict(sorted(Counter(job.source.removeprefix("jobspy:") for job in raw).items())),
+        "score_target_pay": config.raw["hr"].get("score_target_pay", 40000),
         "jobs": sorted(rows.values(), key=rank, reverse=True),
     }
     path.parent.mkdir(parents=True, exist_ok=True)
