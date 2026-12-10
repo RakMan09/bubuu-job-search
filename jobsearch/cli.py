@@ -312,7 +312,7 @@ def cmd_status(config: Config, args: argparse.Namespace) -> int:
             continue
         ready, _ = _source_readiness(name, config.source_config(name))
         if ready:
-            continue  # e.g. Adzuna works via a committed default
+            continue  # credentials are already configured
         for env in envs:
             if not os.environ.get(env):
                 missing.append(f"{env}  (for {name})")

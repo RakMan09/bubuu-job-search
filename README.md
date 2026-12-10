@@ -2,7 +2,7 @@
 
 The primary profile searches the 20 HR, recruiting, people operations, EAP and learning and development titles in [config.yaml](config.yaml), with related titles mapped to the same role. Results are grouped into Delhi, Noida, Gurgaon and Nearby NCR. A listing needs a Delhi NCR location in the listing itself. The search looks back seven days when a posting date is available.
 
-[Open the public dashboard](https://rakman09.github.io/delhi-ncr-hr-jobs/)
+[Open the public dashboard](https://rakman09.github.io/bubuu-job-search/)
 
 ## Run on your Mac
 
@@ -43,7 +43,7 @@ Open [the local preview](http://127.0.0.1:8765). To rebuild the preview from you
 
 The direct-board adapter searches LinkedIn, Indeed, Naukri, Google Jobs and Glassdoor. Optional API access uses `ADZUNA_APP_ID` and `ADZUNA_APP_KEY`, `RAPIDAPI_KEY` for JSearch, `JOOBLE_API_KEY`, or `CAREERJET_AFFID`. Set them in the terminal environment when available. RSS/Atom feeds can be added in `config.yaml`. Sources can rate-limit or omit fields, and some require permission or an API subscription. Use each source through access that permits automated retrieval and publication.
 
-Only the static dashboard and public listing snapshot go to the `gh-pages` branch of [delhi-ncr-hr-jobs](https://github.com/RakMan09/delhi-ncr-hr-jobs). The private source repository stays separate. Override the publishing Git URL with `HR_PAGES_REMOTE` or `--remote`. For another Pages repository, select **Settings → Pages → Deploy from a branch → gh-pages → / (root)** after the first push.
+Only the static dashboard and public listing snapshot go to the `gh-pages` branch of [bubuu-job-search](https://github.com/RakMan09/bubuu-job-search). The default branch holds the source code. Override the publishing Git URL with `HR_PAGES_REMOTE` or `--remote`. For another Pages repository, select **Settings → Pages → Deploy from a branch → gh-pages → / (root)** after the first push.
 
 ## Previous counselling workflow
 

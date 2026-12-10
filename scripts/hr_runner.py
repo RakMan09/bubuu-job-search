@@ -16,7 +16,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES_REMOTE = "https://github.com/RakMan09/delhi-ncr-hr-jobs.git"
+PAGES_REMOTE = "https://github.com/RakMan09/bubuu-job-search.git"
 PAGES_AUTHOR = "Delhi NCR HR Jobs"
 PAGES_EMAIL = "73652360+RakMan09@users.noreply.github.com"
 log = logging.getLogger("hr_runner")
