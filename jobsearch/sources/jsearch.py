@@ -19,12 +19,14 @@ from .base import http_get, parse_date, strip_html
 log = logging.getLogger("jobsearch.sources.jsearch")
 
 API = "https://jsearch.p.rapidapi.com/search"
+DIRECT_API = "https://api.openwebninja.com/jsearch/search-v2"
 
 
 def fetch(search: SearchConfig, source_config: dict) -> list[Job]:
+    direct_key = source_config.get("direct_api_key")
     api_key = source_config.get("api_key")
-    if not api_key:
-        log.info("JSearch skipped: api_key (RAPIDAPI_KEY) not configured.")
+    if not (direct_key or api_key):
+        log.info("JSearch skipped: JSEARCH_API_KEY or RAPIDAPI_KEY is required.")
         return []
 
     host = source_config.get("host", "jsearch.p.rapidapi.com")
@@ -32,18 +34,21 @@ def fetch(search: SearchConfig, source_config: dict) -> list[Job]:
     num_pages = int(source_config.get("num_pages", 1))
     locations = source_config.get("locations") or [source_config.get("location", "Bangalore, India")]
     queries = source_config.get("queries") or _default_queries(search)
-    headers = {"X-RapidAPI-Key": api_key, "X-RapidAPI-Host": host}
+    headers = {"X-API-Key": direct_key} if direct_key else {"X-RapidAPI-Key": api_key, "X-RapidAPI-Host": host}
+    endpoint = DIRECT_API if direct_key else API
+    pagination = {"num_pages": num_pages}
+    if not direct_key:
+        pagination["page"] = 1
 
     jobs: list[Job] = []
     seen: set[str] = set()
     for location in locations:
         for q in queries:
             resp = http_get(
-                API,
+                endpoint,
                 params={
                     "query": f"{q} in {location}",
-                    "page": 1,
-                    "num_pages": num_pages,
+                    **pagination,
                     "country": country,
                 },
                 headers=headers,
@@ -53,10 +58,8 @@ def fetch(search: SearchConfig, source_config: dict) -> list[Job]:
                 # subscription problem — stop instead of spamming for every query.
                 if not jobs and location == locations[0] and q == queries[0]:
                     log.warning(
-                        "JSearch request failed. Make sure you've SUBSCRIBED to "
-                        "JSearch on RapidAPI (free 'Basic' plan) — a key alone "
-                        "isn't enough — and that RAPIDAPI_KEY is the key shown on "
-                        "the JSearch endpoints page. Skipping JSearch."
+                        "JSearch did not return a response. Check the API credential, subscription "
+                        "and quota for the selected provider. Skipping the remaining JSearch queries."
                     )
                     return []
                 continue
@@ -64,7 +67,10 @@ def fetch(search: SearchConfig, source_config: dict) -> list[Job]:
                 payload = resp.json()
             except ValueError:
                 continue
-            for item in payload.get("data", []) or []:
+            data = payload.get("data", [])
+            if isinstance(data, dict):
+                data = data.get("jobs", [])
+            for item in data or []:
                 url = item.get("job_apply_link") or item.get("job_google_link") or ""
                 if url in seen:
                     continue
@@ -80,6 +86,7 @@ def fetch(search: SearchConfig, source_config: dict) -> list[Job]:
                         posted_at=parse_date(item.get("job_posted_at_datetime_utc")),
                         salary=_salary(item),
                         remote=bool(item.get("job_is_remote")),
+                        employment_type=item.get("job_employment_type", "") or "",
                         tags=[item.get("job_employment_type", "") or ""],
                     )
                 )
@@ -91,6 +98,8 @@ def _default_queries(search: SearchConfig) -> list[str]:
 
 
 def _location(item: dict) -> str:
+    if item.get("job_location"):
+        return item["job_location"]
     parts = [item.get("job_city"), item.get("job_state"), item.get("job_country")]
     return ", ".join(p for p in parts if p)
 

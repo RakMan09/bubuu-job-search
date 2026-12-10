@@ -28,7 +28,11 @@ def fetch(search: SearchConfig, source_config: dict) -> list[Job]:
             continue
         for item in payload:
             categories = item.get("categories", {}) or {}
-            loc = categories.get("location", "") or ""
+            locations = categories.get("allLocations") or [categories.get("location")]
+            locations = [part for part in locations if isinstance(part, str) and part]
+            if item.get("country") == "IN" and not any("india" in part.lower() for part in locations):
+                locations.append("India")
+            loc = " / ".join(locations)
             jobs.append(
                 Job(
                     source=f"lever:{company}",
@@ -38,7 +42,9 @@ def fetch(search: SearchConfig, source_config: dict) -> list[Job]:
                     location=loc,
                     description=strip_html(item.get("descriptionPlain") or item.get("description", "")),
                     posted_at=parse_date(item.get("createdAt")),
-                    remote="remote" in (categories.get("commitment", "") + loc).lower(),
+                    remote=item.get("workplaceType") == "remote" or "remote" in loc.lower(),
+                    employment_type=categories.get("commitment") or "",
+                    structured_fields={"work_mode": item["workplaceType"].title()} if item.get("workplaceType") not in (None, "", "unspecified") else {},
                     tags=[v for v in categories.values() if isinstance(v, str)],
                 )
             )

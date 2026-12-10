@@ -55,7 +55,7 @@ def fetch(search: SearchConfig, source_config: dict) -> list[Job]:
                     continue
                 payload = resp.json()
             except (requests.RequestException, ValueError) as exc:
-                base_log.warning("Jooble query %r @ %r failed: %s", q, location, exc)
+                base_log.warning("Jooble query %r @ %r failed (%s)", q, location, type(exc).__name__)
                 continue
             for item in payload.get("jobs", []) or []:
                 url = item.get("link", "")

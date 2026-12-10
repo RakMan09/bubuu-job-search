@@ -52,7 +52,21 @@ The direct-board adapter searches LinkedIn, Indeed, Naukri, Google Jobs and Glas
 
 Naukri uses a smaller set of search terms and skips individual detail requests. If JobSpy reports restricted access, Naukri pauses for the rest of the scan while other boards continue. Exact matching listings can retain pay, schedule and other evidence from earlier fuller responses.
 
-To broaden coverage, try [Naukri's free alerts](https://resume.naukri.com/frequently-asked-questions-faq/how-to-create-free-job-alerts/), add target employer boards to the existing [Greenhouse](https://docs.greenhouse.io/job-board.html) or [Lever](https://github.com/lever/postings-api) adapters, or pilot one aggregator and measure how many additional eligible jobs it provides. For extraction, prefer [employer JobPosting data](https://developers.google.com/search/docs/appearance/structured-data/job-posting) and save an evidence excerpt for each extracted field.
+### Employer watchlist
+
+Open **Employer watchlist** on the dashboard to see the automatic feeds and manual career links. Automatic entries in `config.yaml` identify the provider and the exact employer board. The current four are Lyra Health, Intellect, Paytm, and Paytm Payments Services. The runner reads them on each scan and considers eligible roles posted within 30 days. Employer entries without a verified feed are manual references. Use **Watchlist feeds only** to filter the listings.
+
+For shortlisted official postings, the runner reads [JobPosting metadata](https://developers.google.com/search/docs/appearance/structured-data/job-posting) where available, with a 12-detail-request budget per scan. It caches selected fields locally in SQLite for 24 hours, or six hours for a lookup without structured data. **Job details and evidence** shows the available evidence, its type, and a link to the original source. When an employer and another board list the same opening, the dashboard prefers the employer link and can retain stronger pay evidence or complementary details from the other source.
+
+### Compare aggregators
+
+The runner already supports Careerjet, JSearch, Jooble, and Adzuna. JSearch accepts an OpenWeb Ninja key in `JSEARCH_API_KEY` or a RapidAPI key in `RAPIDAPI_KEY`. Keep credentials in the local environment.
+
+```bash
+.venv/bin/python -m jobsearch.aggregator_pilot --locations Delhi Gurgaon Noida --queries 'HR Recruiter' 'EAP Counsellor' 'Talent Acquisition Associate'
+```
+
+This small pilot uses the same queries for each provider and reports raw results, eligible unique listings, overlap with the local snapshot, and availability of pay or experience. Check each provider’s terms and quota before enabling a larger schedule. [Careerjet](https://www.careerjet.co.in/partners/api) · [JSearch](https://www.openwebninja.com/api/jsearch) · [Jooble](https://jooble.org/api/about) · [Adzuna](https://developer.adzuna.com/)
 
 Only the static dashboard and public listing snapshot go to the `gh-pages` branch of [bubuu-job-search](https://github.com/RakMan09/bubuu-job-search). The default branch holds the source code. Override the publishing Git URL with `HR_PAGES_REMOTE` or `--remote`. For another Pages repository, select **Settings → Pages → Deploy from a branch → gh-pages → / (root)** after the first push.
 

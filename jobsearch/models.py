@@ -51,6 +51,9 @@ class Job:
     semantic_score: Optional[int] = None
     reported_experience: str = ""
     summary_only: bool = False
+    employer_watch: str = ""
+    employment_type: str = ""
+    structured_fields: dict[str, str] = field(default_factory=dict)
 
     @property
     def fingerprint(self) -> str:

@@ -15,13 +15,13 @@ search:
     Talent Acquisition Executive: [TA Executive, Executive Talent Acquisition]
     Recruitment Coordinator: [Recruiting Coordinator, Talent Acquisition Coordinator, Hiring Coordinator]
     HR Operations Executive: [HR Operations Associate, HR Operations Specialist, HR Ops Executive, HR Operations Analyst, HR Operations Coordinator, Human Resources Operations Executive]
-    HR Intern: [Human Resources Intern, Talent Acquisition Intern, Recruitment Intern, People Operations Intern, Human Resources Internship, HR Internship]
+    HR Intern: [Human Resources Intern, Talent Acquisition Intern, Intern Talent Acquisition, Intern Intern Talent Aquisition, Recruitment Intern, People Operations Intern, Human Resources Internship, HR Internship]
     Human Resources Executive: [Human Resources Officer]
     HR Coordinator: [Human Resources Coordinator, People Coordinator]
     Recruiter: [Recruiting Specialist, Recruitment Specialist, Recruitment Consultant, Staffing Specialist, Talent Recruiter]
     Talent Acquisition Partner: [Talent Partner, Recruitment Partner, Recruiting Partner]
     People Operations Associate: [People Operations Coordinator, People Operations Executive, People Operations Specialist, People Ops Associate]
-    EAP Counsellor: [EAP Counselor, EAP Clinician, Employee Assistance Counsellor, Employee Assistance Counselor, Employee Assistance Program Counsellor, Employee Assistance Program Counselor, Employee Assistance Programme Counsellor, Employee Assistance Programme Counselor, Corporate Counsellor, Corporate Counselor]
+    EAP Counsellor: [EAP Counselor, EAP Clinician, Employee Assistance Counsellor, Employee Assistance Counselor, Employee Assistance Program Counsellor, Employee Assistance Program Counselor, Employee Assistance Programme Counsellor, Employee Assistance Programme Counselor, Corporate Counsellor, Corporate Counselor, Intake Counsellor, Intake Counselor, Affiliate Psychology Counsellor, Affiliate Psychology Counselor]
     Campus Recruiter: [Campus Recruitment Executive, Campus Recruitment Coordinator, University Recruiter, Campus Hiring Specialist, Early Careers Recruiter]
     Learning & Development Executive: [Learning and Development Associate, Learning and Development Coordinator, Learning and Development Specialist, L&D Executive, L&D Associate, Training and Development Executive, Training Coordinator, Corporate Trainer]
     Employee Engagement Executive: [Employee Engagement Associate, Employee Engagement Specialist, Employee Engagement Coordinator, Employee Experience Associate, Employee Experience Executive, Employee Experience Specialist, People Engagement Executive]
@@ -46,6 +46,27 @@ hr:
   minimum_take_home: 35000
   six_day_minimum_take_home: 50000
   snapshot: output/hr/jobs.json
+
+employer_watchlist:
+  max_age_days: 30
+  detail_requests_per_scan: 12
+  employers:
+    - {name: Lyra Health, category: EAP & wellbeing, url: "https://jobs.lever.co/lyrahealth?location=India", provider: lever, board: lyrahealth, detail_schema: true}
+    - {name: Intellect, category: EAP & wellbeing, url: "https://apply.workable.com/intellecthq/", provider: workable, board: intellecthq}
+    - {name: 1to1help, category: EAP & wellbeing, url: "https://www.1to1help.com/careers"}
+    - {name: Amaha, category: EAP & wellbeing, url: "https://www.amahahealth.com/careers/"}
+    - {name: YourDOST, category: EAP & wellbeing, url: "https://yourdost.com/jobs"}
+    - {name: EAP India, category: EAP & wellbeing, url: "https://www.eap-india.com/associates/"}
+    - {name: Max Healthcare, category: Healthcare, url: "https://www.maxhealthcare.in/career"}
+    - {name: Fortis Healthcare, category: Healthcare, url: "https://fa-ermg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"}
+    - {name: Randstad India, category: Staffing, url: "https://www.randstad.in/jobs/"}
+    - {name: Adecco India, category: Staffing, url: "https://www.adecco.com/en-in"}
+    - {name: Paytm, category: NCR employers, url: "https://jobs.lever.co/paytm", provider: lever, board: paytm, detail_schema: true}
+    - {name: Paytm Payments Services, category: NCR employers, url: "https://jobs.lever.co/paytmpayments", provider: lever, board: paytmpayments, detail_schema: true}
+    - {name: Innovaccer, category: NCR employers, url: "https://innovaccer.com/careers/jobs"}
+    - {name: Urban Company, category: NCR employers, url: "https://careers.urbancompany.com/"}
+    - {name: Gartner Gurgaon, category: NCR employers, url: "https://jobs.gartner.com/locations/gurgaon/"}
+    - {name: ZS India, category: NCR employers, url: "https://www.zs.com/careers/where-we-work/india"}
 
 sources:
   jobspy:
@@ -75,6 +96,7 @@ sources:
     queries: &api_queries [HR Executive, HR Recruiter, Talent Acquisition, HR Generalist, Recruitment, HR Operations, HR Intern, Human Resources, People Operations, EAP Counsellor, Learning and Development, Employee Engagement]
   jsearch:
     enabled: true
+    direct_api_key: "${JSEARCH_API_KEY}"
     api_key: "${RAPIDAPI_KEY}"
     country: in
     locations: *markets

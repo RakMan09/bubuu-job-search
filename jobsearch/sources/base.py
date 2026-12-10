@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import re
+from html import unescape
 from datetime import datetime, timezone
 from typing import Any, Optional
 
@@ -73,7 +74,9 @@ def _warn_ssl(url: str, exc: Exception) -> None:
 def strip_html(text: Optional[str]) -> str:
     if not text:
         return ""
-    return _TAG_RE.sub(" ", text).replace("&nbsp;", " ").strip()
+    text = unescape(text)
+    text = re.sub(r"</(?:li|p|div|h[1-6]|ul|ol)>|<br\s*/?>", "\n", text, flags=re.I)
+    return _TAG_RE.sub(" ", text).strip()
 
 
 def parse_date(value: Any) -> Optional[datetime]:

@@ -143,7 +143,7 @@ def title_match(title: str, roles: dict[str, list[str]]) -> tuple[str, str]:
 def region_for(job: Job, config: Config) -> str:
     location = words(job.location)
     title = words(job.title)
-    local_mode = HYBRID.search(job.location) or HYBRID.search(job.title)
+    local_mode = HYBRID.search(job.location) or HYBRID.search(job.title) or HYBRID.search(job.structured_fields.get("work_mode", ""))
     if not local_mode and config.search.remote_ok and (
         job.remote is True or REMOTE_LOCATION.search(job.location) or REMOTE_TITLE.search(job.title)
         or REMOTE_DESCRIPTION.search(job.description)
@@ -218,6 +218,64 @@ def score_job(row: dict, target_pay: int) -> dict:
     return {"score": sum(breakdown.values()), "score_breakdown": breakdown}
 
 
+def evidence_record(kind: str, value: str, url: str) -> dict:
+    return {"kind": kind, "text": CONTACT.sub("[contact omitted]", " ".join(value.split()))[:220], "url": url}
+
+
+def listing_evidence(job: Job, lines: list[str], pay_text: str, schedule: str, requirement: Requirement | None) -> dict:
+    evidence = {}
+    for field, value in (
+        ("location", job.location),
+        ("pay", pay_text),
+        ("workweek", schedule),
+        ("posted_at", job.posted_at.date().isoformat() if job.posted_at else ""),
+        ("employment_type", job.employment_type),
+        ("work_mode", job.structured_fields.get("work_mode") or ("Remote" if job.remote is True else "")),
+    ):
+        structured = job.structured_fields.get(field) or ""
+        text = value or structured
+        kind = "Employer structured data" if structured and (not value or value in structured) else "Posting text"
+        if field in {"location", "posted_at", "employment_type", "work_mode"} or field == "pay" and value == job.salary:
+            if kind == "Posting text":
+                kind = "Listing field"
+        if text:
+            evidence[field] = evidence_record(kind, text, job.url)
+    if requirement:
+        structured = job.structured_fields.get("experience") or ""
+        reported = job.reported_experience
+        description_match = next((line for line in lines if requirement_from("", [line], "") == requirement), "")
+        if reported and requirement_from(reported, [], "") == requirement:
+            evidence["experience"] = evidence_record("Employer structured data" if structured else "Listing field", reported, job.url)
+        elif description_match:
+            evidence["experience"] = evidence_record("Posting text", description_match, job.url)
+        elif requirement_from("", [], job.url) == requirement:
+            evidence["experience"] = evidence_record("Listing URL", "Experience range shown in the original listing URL", job.url)
+    elif note := next((line for line in lines if re.search(r"\b(?:clinical hours|counselling hours|counseling hours)\b", line, re.I)), None):
+        evidence["experience"] = evidence_record("Posting text", note, job.url)
+    return evidence
+
+
+def legacy_evidence(row: dict) -> dict:
+    evidence = {
+        field: evidence_record("Saved listing field", text, row["url"])
+        for field, text in (("pay", row.get("pay_text")), ("workweek", row.get("schedule")),
+                            ("location", row.get("location")), ("posted_at", row.get("posted_at")))
+        if text
+    }
+    if row.get("experience") is not None:
+        observations = row.get("expectations", [])
+        for line in observations:
+            requirement = requirement_from("", [line], "")
+            if requirement and (requirement.minimum, requirement.maximum) == (row["experience"], row.get("experience_max")):
+                evidence["experience"] = evidence_record("Saved posting text", line, row["url"])
+                break
+        else:
+            requirement = requirement_from("", [], row["url"])
+            if requirement and (requirement.minimum, requirement.maximum) == (row["experience"], row.get("experience_max")):
+                evidence["experience"] = evidence_record("Listing URL", "Experience range shown in the original listing URL", row["url"])
+    return evidence
+
+
 def normalize_feed(data: dict, config: Config) -> dict:
     """Apply current eligibility and labels to both new and previously saved rows."""
     normalized = []
@@ -243,11 +301,13 @@ def normalize_feed(data: dict, config: Config) -> dict:
         if not allows_candidate(row["experience"], row["experience_max"]) or requires_other_background(lines):
             continue
         row["role_family"] = family_for(row["role"], config)
+        row.setdefault("evidence", legacy_evidence(row))
         row.update(score_job(row, target_pay))
         normalized.append(row)
     return {
         **data,
         "score_target_pay": target_pay,
+        "employer_watchlist": data.get("employer_watchlist", []),
         "role_families": config.raw["hr"].get("role_families", {}),
         "jobs": sorted(normalized, key=rank, reverse=True),
     }
@@ -262,14 +322,31 @@ def acceptable_workweek(days: int | None, pay: dict | None, confirmed: bool, con
 
 
 def preserve_details(row: dict, old: dict, config: Config) -> dict | None:
-    if identity(row) != identity(old) or row["source"] != old["source"]:
+    if identity(row) != identity(old):
         return row
-    if not row["pay"] and not row["pay_text"]:
+    row["evidence"] = dict(row.get("evidence", {}))
+    other_evidence = old.get("evidence", {})
+
+    def pay_quality(listing):
+        pay = listing.get("pay") or {}
+        return (
+            bool(pay), listing["pay_confirmed"], pay.get("basis") == "take-home", pay.get("min") is not None,
+            listing.get("evidence", {}).get("pay", {}).get("kind") == "Employer structured data",
+        )
+
+    def copy_evidence(field):
+        if field in other_evidence:
+            row["evidence"][field] = other_evidence[field]
+
+    if pay_quality(old) > pay_quality(row):
         row.update({field: old[field] for field in ("pay", "pay_text", "pay_confirmed")})
+        copy_evidence("pay")
     if row["working_days"] is None and not row["schedule"]:
         row.update({field: old[field] for field in ("working_days", "schedule")})
+        copy_evidence("workweek")
     if row["experience"] is None:
         row.update({field: old[field] for field in ("experience", "experience_max", "experience_open", "experience_band")})
+        copy_evidence("experience")
     if not row["expectations"]:
         row["expectations"] = old["expectations"]
     if not acceptable_workweek(row["working_days"], row["pay"], row["pay_confirmed"], config):
@@ -298,7 +375,8 @@ def evaluate(job: Job, config: Config) -> dict | None:
     evidence, amount = min(
         pay,
         default=("", None),
-        key=lambda p: (p[1]["basis"] != "take-home", p[1]["min"] or 0),
+        key=lambda p: (p[1]["basis"] != "take-home",
+                       p[0] != job.structured_fields.get("pay"), p[1]["min"] or 0),
     )
     take_home = amount and amount["basis"] == "take-home"
     minimum = int(config.raw["hr"]["minimum_take_home"])
@@ -307,7 +385,8 @@ def evaluate(job: Job, config: Config) -> dict | None:
     if amount and amount["max"] is not None and amount["max"] <= minimum:
         return None
     confirmed = bool(take_home and amount["min"] is not None and amount["min"] > minimum)
-    days, schedule = workweek(job.description)
+    structured_days, structured_schedule = workweek(job.structured_fields.get("workweek", ""))
+    days, schedule = (structured_days, structured_schedule) if structured_schedule else workweek(job.description)
     if not acceptable_workweek(days, amount, confirmed, config):
         return None
 
@@ -325,6 +404,9 @@ def evaluate(job: Job, config: Config) -> dict | None:
         "location": job.location,
         "url": job.url,
         "source": job.source.removeprefix("jobspy:"),
+        "employer_watch": job.employer_watch,
+        "employment_type": job.employment_type,
+        "evidence": listing_evidence(job, lines, evidence or job.salary, schedule, requirement),
         "posted_at": job.posted_at.date().isoformat() if job.posted_at else "",
         "pay": amount,
         "pay_text": CONTACT.sub("[contact omitted]", evidence or job.salary)[:180],
@@ -349,10 +431,11 @@ def rank(row: dict) -> tuple:
 
 
 def identity(row: dict) -> tuple:
-    return words(row["company"]), words(row["title"]), row["region"], row["url"] if not row["company"] else ""
+    company = re.sub(r"\s+(?:private limited|pvt ltd|limited|ltd|inc|llc)$", "", words(row["company"]))
+    return company, words(row["title"]), row["region"], row["url"] if not company else ""
 
 
-def snapshot(raw: list[Job], config: Config) -> Path | None:
+def snapshot(raw: list[Job], config: Config, watchlist: list[dict] | None = None) -> Path | None:
     """Refresh the local publishable snapshot. Preserve it during an empty scan."""
     from .cli import _row_expired, _too_old
 
@@ -360,29 +443,37 @@ def snapshot(raw: list[Job], config: Config) -> Path | None:
         log.error("No source returned listings. The last snapshot was preserved.")
         return None
     now = datetime.now(timezone.utc)
-    cutoff = now.date() - timedelta(days=config.search.max_age_days)
+    watch_age = int(config.raw.get("employer_watchlist", {}).get("max_age_days", config.search.max_age_days))
+    checked_boards = {entry["name"] for entry in watchlist or [] if entry["status"] == "checked"}
+
+    def age_limit(watched: str) -> int:
+        return watch_age if watched else config.search.max_age_days
+
+    def retained(row: dict) -> bool:
+        age = age_limit(row.get("employer_watch", ""))
+        return not _row_expired(row, age) and date.fromisoformat(row["last_seen"]) >= now.date() - timedelta(days=age)
     path = Path(config.raw["hr"]["snapshot"])
     prior = normalize_feed(json.loads(path.read_text()), config)["jobs"] if path.exists() else []
-    prior_by_url = {row["url"]: row for row in prior if date.fromisoformat(row["last_seen"]) >= cutoff}
+    prior_by_url = {row["url"]: row for row in prior if retained(row)}
     rows = {}
     seen_urls = {job.url for job in raw if job.url}
     for row in prior:
         if (
-            row["url"] not in seen_urls and not _row_expired(row, config.search.max_age_days)
-            and date.fromisoformat(row["last_seen"]) >= cutoff
+            row["url"] not in seen_urls and row.get("employer_watch") not in checked_boards
+            and retained(row)
         ):
             rows[identity(row)] = row
 
     def quality(row: dict) -> tuple:
-        return row["pay_confirmed"], row["working_days"] is not None, len(row["expectations"]), rank(row)
+        return bool(row.get("employer_watch")), row["pay_confirmed"], row["working_days"] is not None, len(row["expectations"]), rank(row)
 
     fresh = {}
     for job in raw:
-        if _too_old(job, config.search.max_age_days):
+        if _too_old(job, age_limit(job.employer_watch)):
             continue
         try:
             row = evaluate(job, config)
-            if row and job.summary_only and job.url in prior_by_url:
+            if row and job.summary_only and job.url in prior_by_url and row["source"] == prior_by_url[job.url]["source"]:
                 row = preserve_details(row, prior_by_url[job.url], config)
         except (ValueError, OverflowError) as exc:
             log.warning("Skipping malformed posting %r: %s", job.title, exc)
@@ -390,14 +481,29 @@ def snapshot(raw: list[Job], config: Config) -> Path | None:
         if row:
             row["last_seen"] = now.date().isoformat()
             key = identity(row)
-            if key not in fresh or quality(row) > quality(fresh[key]):
-                fresh[key] = row
+            previous = fresh.get(key) or rows.get(key)
+            if previous:
+                preferred, other = sorted((row, previous), key=quality, reverse=True)
+                if preferred["source"] != other["source"]:
+                    row = preserve_details(dict(preferred), other, config)
+                    if row is None:
+                        fresh.pop(key, None)
+                        rows.pop(key, None)
+                        continue
+                    row["last_seen"] = now.date().isoformat()
+                elif key in fresh:
+                    row = preferred
+            fresh[key] = row
     rows.update(fresh)
     data = {
         "updated_at": now.isoformat(timespec="seconds"),
         "minimum_take_home": config.raw["hr"]["minimum_take_home"],
         "six_day_minimum_take_home": config.raw["hr"]["six_day_minimum_take_home"],
         "sources": dict(sorted(Counter(job.source.removeprefix("jobspy:") for job in raw).items())),
+        "employer_watchlist": [
+            {**entry, "matches": sum(row.get("employer_watch") == entry["name"] for row in rows.values())}
+            for entry in watchlist or []
+        ],
         "score_target_pay": config.raw["hr"].get("score_target_pay", 40000),
         "jobs": sorted(rows.values(), key=rank, reverse=True),
     }

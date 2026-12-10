@@ -108,9 +108,11 @@ def cmd_run(config: Config, args: argparse.Namespace) -> int:
     log.info("Collected %d raw postings from all sources.", len(raw))
 
     if config.raw.get("hr"):
+        from .employer_watch import collect as collect_employers
         from .hr import snapshot
 
-        return 0 if snapshot(raw, config) else 1
+        direct, watchlist = collect_employers(config)
+        return 0 if snapshot(raw + direct, config, watchlist=watchlist) else 1
 
     scored: list[Job] = []
     for job in raw:
@@ -247,7 +249,7 @@ def cmd_list_sources(config: Config, args: argparse.Namespace) -> int:
 # env var(s) each key-based source needs
 _SOURCE_KEYS = {
     "adzuna": ["ADZUNA_APP_ID", "ADZUNA_APP_KEY"],
-    "jsearch": ["RAPIDAPI_KEY"],
+    "jsearch": ["JSEARCH_API_KEY", "RAPIDAPI_KEY"],
     "jooble": ["JOOBLE_API_KEY"],
     "careerjet": ["CAREERJET_AFFID"],
 }
@@ -261,8 +263,8 @@ def _source_readiness(name: str, scfg: dict) -> tuple[bool, str]:
         ok = bool(scfg.get("app_id")) and bool(scfg.get("app_key"))
         return ok, "keys set" if ok else "MISSING ADZUNA_APP_ID / ADZUNA_APP_KEY"
     if name == "jsearch":
-        ok = bool(scfg.get("api_key"))
-        return ok, "key set" if ok else "MISSING RAPIDAPI_KEY (JSearch / Google-for-Jobs)"
+        ok = bool(scfg.get("api_key") or scfg.get("direct_api_key"))
+        return ok, "key set" if ok else "MISSING JSEARCH_API_KEY or RAPIDAPI_KEY"
     if name == "jooble":
         ok = bool(scfg.get("api_key"))
         return ok, "key set" if ok else "MISSING JOOBLE_API_KEY"
