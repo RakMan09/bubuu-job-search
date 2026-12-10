@@ -4,12 +4,21 @@ const byId = id => document.getElementById(id);
 const inr = new Intl.NumberFormat("en-IN", {
   style: "currency", currency: "INR", minimumFractionDigits: 0, maximumFractionDigits: 2,
 });
-const regionNames = ["All areas", "Delhi", "Noida", "Gurgaon", "Nearby NCR"];
+const regionNames = ["All areas", "Delhi", "Noida", "Gurgaon", "Nearby NCR", "Remote", "Location Unspecified"];
 const sourceNames = {
   linkedin: "LinkedIn", indeed: "Indeed", google: "Google Jobs", glassdoor: "Glassdoor",
-  naukri: "Naukri", adzuna: "Adzuna", jsearch: "JSearch", jooble: "Jooble",
-  careerjet: "Careerjet",
+  naukri: "Naukri", adzuna: "Adzuna", jsearch: "JSearch", jooble: "Jooble", careerjet: "Careerjet",
 };
+const payStops = [
+  ...Array.from({length: 21}, (_, i) => i * 5000),
+  ...Array.from({length: 15}, (_, i) => 110000 + i * 10000),
+  ...Array.from({length: 9}, (_, i) => 300000 + i * 50000),
+];
+const unbounded = payStops.length;
+const familyOrder = [
+  "HR & People Operations", "Recruiting & Talent Acquisition",
+  "Counselling & Wellbeing", "Learning & Employee Engagement",
+];
 let selectedRegion = regionNames[0];
 let snapshot = null;
 
@@ -21,7 +30,7 @@ function element(tag, content, className) {
 }
 
 function salaryText(job) {
-  if (!job.pay) return job.pay_text ? "Pay stated, monthly take-home unverified" : "Unspecified";
+  if (!job.pay) return job.pay_text ? "Amount unclear" : "Unspecified";
   const {min, max, basis} = job.pay;
   let amount = min === max ? inr.format(min) : "";
   if (min !== max) {
@@ -29,60 +38,150 @@ function salaryText(job) {
     else if (max === null) amount = `From ${inr.format(min)}`;
     else amount = `${inr.format(min)}–${inr.format(max)}`;
   }
-  return `${amount}/month · ${basis === "take-home" ? "stated take-home" : "advertised, take-home unverified"}`;
+  return `${amount}/mo · ${basis === "take-home" ? "stated take-home" : "advertised"}`;
 }
 
-function appendFact(list, label, value, note) {
-  const row = element("div");
-  const data = element("dd", value);
-  if (note) data.append(element("small", note));
-  row.append(element("dt", label), data);
-  list.append(row);
+function duration(years) {
+  if (years > 0 && years < 1) {
+    const months = Math.round(years * 12);
+    return `${months} ${months === 1 ? "month" : "months"}`;
+  }
+  return `${years} ${years === 1 ? "year" : "years"}`;
 }
 
-function jobCard(job) {
-  const card = element("article");
-  card.append(element("p", job.role, "role"), element("h3", job.title));
-  card.append(element("p", [job.company, job.location].filter(Boolean).join(" · "), "location"));
-  const facts = element("dl", "", "meta");
-  appendFact(facts, "Pay", salaryText(job), job.pay_text);
-  appendFact(facts, "Workweek", job.working_days ? `${job.working_days} days` : "Unspecified", job.schedule);
-  appendFact(facts, "Experience", job.experience === null
-    ? "Unspecified" : job.experience === 0 ? "Entry-level accepted" : `${job.experience}+ years`);
-  card.append(facts);
-  if (job.expectations.length) {
+function experienceText(job) {
+  if (job.experience === null) return "Unspecified";
+  if (job.experience_max !== null && job.experience_max !== undefined) {
+    if (!job.experience) return `Up to ${duration(job.experience_max)}`;
+    if (job.experience === job.experience_max) return duration(job.experience);
+    const low = duration(job.experience);
+    const high = duration(job.experience_max);
+    if (job.experience >= 1) return `${job.experience}–${high}`;
+    return `${low} to ${high}`;
+  }
+  if (job.experience === 0) return "Entry-level accepted";
+  return job.experience_open ? `${job.experience}+ ${job.experience === 1 ? "year" : "years"}` : duration(job.experience);
+}
+
+function fact(label, value, note) {
+  const cell = element("div", "", "fact");
+  cell.append(element("span", label, "mobile-label"), element("strong", value));
+  if (note) cell.append(element("small", note));
+  return cell;
+}
+
+function jobRow(job) {
+  const row = element("article", "", "job-row");
+  const info = element("div", "", "job-info");
+  info.append(element("h4", job.title));
+  let location = job.location || job.region;
+  if (job.region === "Location Unspecified") location = "Location unspecified";
+  if (job.region === "Remote" && !/remote/i.test(location)) location = `Remote · ${location}`;
+  info.append(element("p", [job.company, location].filter(Boolean).join(" · "), "location"));
+  if (job.expectations?.length) {
     const details = element("details");
     const list = element("ul");
     for (const item of job.expectations) list.append(element("li", item));
-    details.append(element("summary", "From the job description"), list);
-    card.append(details);
+    details.append(element("summary", "Job details"), list);
+    info.append(details);
   }
-  const footer = element("div", "", "card-footer");
-  footer.append(element("span", [sourceNames[job.source] ?? job.source, job.posted_at].filter(Boolean).join(" · ")));
-  const link = element("a", "View original listing");
-  const url = new URL(job.url);
-  if (["http:", "https:"].includes(url.protocol)) {
-    link.href = url.href;
+  const action = element("div", "", "job-action");
+  const link = element("a", "View job");
+  if (/^https?:\/\//i.test(job.url)) {
+    link.href = job.url;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.setAttribute("aria-label", `View original listing for ${job.title}`);
-    footer.append(link);
+    action.append(link);
   }
-  card.append(footer);
-  return card;
+  action.append(element("small", [sourceNames[job.source] ?? job.source, job.posted_at].filter(Boolean).join(" · ")));
+  row.append(
+    info,
+    fact("Monthly pay", salaryText(job), job.pay_text),
+    fact("Workweek", job.working_days ? `${job.working_days} days` : job.schedule || "Unspecified"),
+    fact("Experience", experienceText(job)),
+    action,
+  );
+  return row;
+}
+
+function groupRows(rows) {
+  const groups = new Map();
+  for (const job of rows) {
+    const family = job.role_family || "Other roles";
+    if (!groups.has(family)) groups.set(family, []);
+    groups.get(family).push(job);
+  }
+  return Array.from(groups, ([family, items]) => {
+    const section = element("section", "", "job-group");
+    const heading = element("h3", `${family} · ${items.length}`);
+    const columns = element("div", "", "job-columns");
+    columns.setAttribute("aria-hidden", "true");
+    for (const label of ["Job", "Monthly pay", "Workweek", "Experience", "Listing"]) {
+      columns.append(element("span", label));
+    }
+    section.append(heading, columns, ...items.map(jobRow));
+    return section;
+  });
+}
+
+function payBounds() {
+  const lower = +byId("pay-min").value;
+  const upper = +byId("pay-max").value;
+  return {min: payStops[lower], max: upper === unbounded ? Infinity : payStops[upper]};
+}
+
+function updatePayLabels(event) {
+  const min = byId("pay-min");
+  const max = byId("pay-max");
+  if (+min.value > +max.value) {
+    if (event?.target === min) max.value = min.value;
+    else min.value = max.value;
+  }
+  const bounds = payBounds();
+  const minLabel = bounds.min ? inr.format(bounds.min) : "No minimum";
+  const maxLabel = bounds.max < Infinity ? inr.format(bounds.max) : "No maximum";
+  byId("pay-min-label").value = minLabel;
+  byId("pay-max-label").value = maxLabel;
+  min.setAttribute("aria-valuetext", minLabel);
+  max.setAttribute("aria-valuetext", maxLabel);
+}
+
+function filteredJobs() {
+  const query = byId("query").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const filters = Object.fromEntries(["family", "role", "experience", "schedule", "pay-type", "source"]
+    .map(key => [key, byId(key).value]));
+  const bounds = payBounds();
+  const payRangeActive = bounds.min > 0 || bounds.max < Infinity;
+  return snapshot.jobs.filter(job => {
+    const schedule = job.working_days?.toString() ?? (job.schedule ? "variable" : "unknown");
+    const experience = job.experience_band ?? "unknown";
+    const source = sourceNames[job.source] ?? job.source;
+    const text = [job.title, job.company, job.location, job.region, job.role, job.role_family, source,
+      ...(job.expectations ?? [])].join(" ").toLowerCase();
+    const payType = job.pay_confirmed ? "confirmed" : job.pay ? "advertised" : "unknown";
+    return (selectedRegion === "All areas" || job.region === selectedRegion) &&
+      (!filters.family || job.role_family === filters.family) &&
+      (!filters.role || job.role === filters.role) &&
+      (!filters.experience || experience === filters.experience) &&
+      (!filters.schedule || schedule === filters.schedule) &&
+      (!filters.source || job.source === filters.source) &&
+      (!filters["pay-type"] || payType === filters["pay-type"]) &&
+      (!payRangeActive || (job.pay && (job.pay.min ?? 0) <= bounds.max && (job.pay.max ?? Infinity) >= bounds.min)) &&
+      query.every(term => text.includes(term));
+  });
 }
 
 function render() {
   if (!snapshot) return;
-  const query = byId("query").value.trim().toLowerCase();
-  const schedule = byId("schedule").value;
-  const onlyConfirmed = byId("confirmed").checked;
-  const filtered = snapshot.jobs.filter(job =>
-    (selectedRegion === "All areas" || job.region === selectedRegion) &&
-    (!schedule || String(job.working_days ?? "unknown") === schedule) &&
-    (!onlyConfirmed || job.pay_confirmed) &&
-    [job.title, job.company, job.location, job.role].join(" ").toLowerCase().includes(query));
-  byId("list").replaceChildren(...filtered.map(jobCard));
+  const filtered = filteredJobs();
+  const ordering = {
+    experience: (a, b) => (a.experience ?? Infinity) - (b.experience ?? Infinity),
+    recent: (a, b) => b.posted_at.localeCompare(a.posted_at),
+    pay: (a, b) => (b.pay?.min ?? b.pay?.max ?? 0) - (a.pay?.min ?? a.pay?.max ?? 0),
+  }[byId("sort").value];
+  if (ordering) filtered.sort(ordering);
+  byId("list").replaceChildren(...groupRows(filtered));
   byId("count").textContent = `${filtered.length} of ${snapshot.jobs.length} listings`;
   byId("empty").hidden = filtered.length > 0;
   byId("empty").textContent = snapshot.jobs.length
@@ -91,6 +190,8 @@ function render() {
 }
 
 function renderRegions() {
+  const regions = byId("regions");
+  regions.replaceChildren();
   for (const region of regionNames) {
     const size = region === "All areas"
       ? snapshot.jobs.length : snapshot.jobs.filter(job => job.region === region).length;
@@ -99,13 +200,28 @@ function renderRegions() {
     button.setAttribute("aria-pressed", String(region === selectedRegion));
     button.addEventListener("click", () => {
       selectedRegion = region;
-      for (const item of byId("regions").children) {
-        item.setAttribute("aria-pressed", String(item === button));
-      }
+      for (const item of regions.children) item.setAttribute("aria-pressed", String(item === button));
       render();
     });
-    byId("regions").append(button);
+    regions.append(button);
   }
+}
+
+function populateSelect(select, items, labelFor = value => value) {
+  const selected = select.value;
+  while (select.options.length > 1) select.remove(1);
+  for (const item of items) {
+    const option = element("option", labelFor(item));
+    option.value = item;
+    select.append(option);
+  }
+  if (items.includes(selected)) select.value = selected;
+}
+
+function populateRoles() {
+  const family = byId("family").value;
+  const roles = new Set(snapshot.jobs.filter(job => !family || job.role_family === family).map(job => job.role));
+  populateSelect(byId("role"), Array.from(roles).sort());
 }
 
 async function start() {
@@ -118,9 +234,13 @@ async function start() {
       dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata",
     }).format(new Date(snapshot.updated_at));
     byId("updated").textContent = updated ? `Last refreshed ${updated} IST` : "Waiting for the first scan";
-    byId("criteria").textContent = `Five-day roles appear first. Stated take-home must exceed ${inr.format(snapshot.minimum_take_home)}/month. Six-day roles require at least ${inr.format(snapshot.six_day_minimum_take_home)}/month in stated take-home. Listings with unverified pay are labelled.`;
+    byId("criteria").textContent = `Five-day roles and requirements of one year or less rank highest. The take-home cutoff is above ${inr.format(snapshot.minimum_take_home)}/month, or at least ${inr.format(snapshot.six_day_minimum_take_home)}/month for six-day roles.`;
     const sources = Object.keys(snapshot.sources).map(name => sourceNames[name] ?? name);
-    if (sources.length) byId("sources").textContent = `Sources that returned listings on the latest scan: ${sources.join(", ")}.`;
+    if (sources.length) byId("sources").textContent = `Sources in the latest scan: ${sources.join(", ")}.`;
+    const families = new Set(snapshot.jobs.map(job => job.role_family).filter(Boolean));
+    populateSelect(byId("family"), [...familyOrder, "Other roles"].filter(family => families.has(family)));
+    populateSelect(byId("source"), Array.from(new Set(snapshot.jobs.map(job => job.source))).sort(), name => sourceNames[name] ?? name);
+    populateRoles();
     renderRegions();
     render();
   } catch (error) {
@@ -131,8 +251,26 @@ async function start() {
   }
 }
 
+byId("pay-min").max = unbounded - 1;
+byId("pay-max").max = unbounded;
+byId("pay-max").defaultValue = unbounded;
+updatePayLabels();
 byId("filters").addEventListener("submit", event => event.preventDefault());
-byId("query").addEventListener("input", render);
-byId("schedule").addEventListener("change", render);
-byId("confirmed").addEventListener("change", render);
+byId("filters").addEventListener("input", event => {
+  if (!snapshot) return;
+  if (event.target.id === "family") populateRoles();
+  if (event.target.type === "range") updatePayLabels(event);
+  render();
+});
+byId("sort").addEventListener("input", render);
+byId("filters").addEventListener("reset", () => {
+  if (!snapshot) return;
+  setTimeout(() => {
+    selectedRegion = regionNames[0];
+    populateRoles();
+    renderRegions();
+    updatePayLabels();
+    render();
+  }, 0);
+});
 start();

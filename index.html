@@ -3,17 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="HR, recruiting and people operations jobs in Delhi NCR, ranked by workweek and take-home pay.">
-  <title>Delhi NCR HR Jobs</title>
+  <meta name="description" content="Early-career HR, recruiting and workplace counselling jobs in Delhi NCR and remote.">
+  <title>Delhi NCR &amp; Remote Job Search</title>
   <link rel="stylesheet" href="./style.css">
   <script src="./app.js" defer></script>
 </head>
 <body>
   <header class="masthead">
     <div class="wrap">
-      <p class="eyebrow">Job search / Delhi NCR</p>
-      <h1>Find your next HR role.</h1>
-      <p class="intro">HR, recruiting, people operations, employee counselling, and learning and development roles across Delhi NCR.</p>
+      <h1>Early-career job search</h1>
+      <p class="intro">HR, recruiting, people operations, workplace counselling, and learning and development.</p>
       <p id="updated" class="updated" aria-live="polite">Loading latest listings…</p>
     </div>
   </header>
@@ -21,14 +20,61 @@
     <form id="filters" aria-label="Filter job listings">
       <div id="regions" class="regions" role="group" aria-label="Location"></div>
       <div class="filter-fields">
-        <label>Search listings <input id="query" type="search" placeholder="Role, company, or area"></label>
-        <label>Workweek <select id="schedule"><option value="">Any schedule</option><option value="5">Five days</option><option value="6">Six days</option><option value="unknown">Unspecified</option></select></label>
-        <label class="check"><input id="confirmed" type="checkbox"> Confirmed take-home only</label>
+        <label class="search">Search listings
+          <input id="query" type="search" placeholder="Role, company, location, or keyword">
+        </label>
+        <label>Role family <select id="family"><option value="">All role families</option></select></label>
+        <label>Job title <select id="role"><option value="">All matched titles</option></select></label>
+        <label>Experience
+          <select id="experience">
+            <option value="">Any eligible experience</option>
+            <option value="under-one">Less than 1 year</option>
+            <option value="one">1 year / 1+ years</option>
+            <option value="one-to-two">More than 1, up to 2 years</option>
+            <option value="unknown">Unspecified</option>
+          </select>
+        </label>
+        <label>Workweek
+          <select id="schedule">
+            <option value="">Any workweek</option>
+            <option value="4">4 days</option>
+            <option value="5">5 days</option>
+            <option value="6">6 days</option>
+            <option value="variable">Variable / conflicting</option>
+            <option value="unknown">Unspecified</option>
+          </select>
+        </label>
+        <label>Pay information
+          <select id="pay-type">
+            <option value="">All pay information</option>
+            <option value="confirmed">Stated take-home above the cutoff</option>
+            <option value="advertised">Monthly amount, take-home unverified</option>
+            <option value="unknown">Amount unspecified or unclear</option>
+          </select>
+        </label>
+        <label>Source <select id="source"><option value="">All sources</option></select></label>
+        <fieldset class="pay-range">
+          <legend>Monthly pay range</legend>
+          <label for="pay-min">Minimum <output id="pay-min-label" for="pay-min"></output></label>
+          <input id="pay-min" type="range" min="0" value="0" step="1">
+          <label for="pay-max">Maximum <output id="pay-max-label" for="pay-max"></output></label>
+          <input id="pay-max" type="range" min="0" value="0" step="1">
+        </fieldset>
+      </div>
+      <div class="filter-actions">
+        <button type="reset" class="reset">Reset filters</button>
       </div>
     </form>
     <div class="results-heading">
-      <h2>Openings</h2>
-      <p id="count" role="status"></p>
+      <div><h2>Openings</h2><p id="count" role="status"></p></div>
+      <label>Sort by
+        <select id="sort" form="filters">
+          <option value="fit">Best match</option>
+          <option value="experience">Lowest experience</option>
+          <option value="pay">Highest stated pay</option>
+          <option value="recent">Most recent</option>
+        </select>
+      </label>
     </div>
     <p id="criteria" class="criteria"></p>
     <div id="list" class="jobs"></div>
