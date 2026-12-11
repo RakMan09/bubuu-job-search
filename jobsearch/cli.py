@@ -104,6 +104,11 @@ def _dedupe(jobs: list[Job]) -> list[Job]:
 
 
 def cmd_run(config: Config, args: argparse.Namespace) -> int:
+    if config.raw.get("hr"):
+        from .tracker_settings import load as load_tracker_settings
+
+        load_tracker_settings(config)
+
     raw = _fetch_all(config)
     log.info("Collected %d raw postings from all sources.", len(raw))
 

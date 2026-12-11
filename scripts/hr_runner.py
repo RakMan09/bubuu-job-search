@@ -65,7 +65,7 @@ def publish(snapshot: Path, remote: str, config: Config | None = None) -> None:
         elif branch.returncode != 2:
             branch.check_returncode()
         build(snapshot, repo, config)
-        git("add", "--", ".nojekyll", "index.html", "style.css", "app.js", "jobs.json")
+        git("add", "--", ".nojekyll", "index.html", "style.css", "app.js", "tracker.js", "tracker-sync.js", "jobs.json")
         if git("diff", "--cached", "--quiet", check=False).returncode == 0:
             log.info("The published site is already up to date.")
             return

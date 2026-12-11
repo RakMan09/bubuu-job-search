@@ -33,6 +33,17 @@ Run locally without pushing and preview the dashboard:
 
 Open [the local preview](http://127.0.0.1:8765). To rebuild the preview from your most recent local snapshot without another scan, run `./scripts/refresh.sh --preview`.
 
+## Private tracker and LinkedIn saved posts
+
+The public dashboard has four tabs. **Jobs** includes collapsible role families, a status filter, notes, and optional reasons for skipping roles. **Saved posts** is an outreach list. **Follow-ups** schedules reminders from a date and time and highlights today's and overdue items on the dashboard. Mark each reminder done to advance its schedule. **Settings** saves the search titles, pay thresholds, and job-edit sync interval.
+
+1. Create a [fine-grained GitHub token](https://github.com/settings/personal-access-tokens/new) restricted to the private repository `RakMan09/bubuu-job-tracker-data`. Under repository permissions, choose **Contents: Read and write**.
+2. In [dashboard Settings](https://rakman09.github.io/bubuu-job-search/#settings), paste the token and select **Connect**. Repeat in each browser session where you want to access the private tracker. Job edits sync in batches every 15 minutes by default while connected. Use **Sync now** before closing the browser to push pending job edits immediately. Unsent edits stay queued on that device. Settings, post removals, and follow-up edits sync immediately while connected.
+3. On the LinkedIn computer, download and extract the [updated post-hider extension](https://github.com/RakMan09/bubuu-job-tracker-data/blob/main/extensions/linkedin-post-hider-tracker.zip). Keep the existing unpacked extension path to preserve its local filters, then reload it in Chrome's extensions page. Open the extension popup, expand **Private saved posts**, connect using the same private repo permissions, and select **Save to tracker** on a LinkedIn post. Only the shareable URL, visible author/link, company if available, and up to 800 characters of visible text are saved.
+4. On the search Mac, sign in to `gh` with access to the private repo or set `JOB_TRACKER_READ_TOKEN` to a token with **Contents: Read** for that repo. The runner loads saved search titles and pay settings at the beginning of each scan. If GitHub is unavailable, it uses the local configuration. Leave Jooble and Adzuna credentials in the runner's terminal environment.
+
+Private records go directly to the private tracker repository, including when the search Mac is off. Connected dashboard tabs load the latest private data on open or return to focus. The extension uses a Chrome service worker, keeps only unsent posts locally, and retries queued posts while connected. Tokens stay in the browser or extension session. Follow-up reminders appear in the open dashboard and use the browser's local time. Git history in the private repository retains prior versions. In **Match score** sorting, structured skip reasons lower the rank of similar jobs within the role family. An optional free-text reason applies only to the same employer and role.
+
 ## How listings are ranked
 
 | Factor | Maximum | How it works |

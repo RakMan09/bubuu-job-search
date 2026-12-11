@@ -279,10 +279,17 @@ def legacy_evidence(row: dict) -> dict:
 def normalize_feed(data: dict, config: Config) -> dict:
     """Apply current eligibility and labels to both new and previously saved rows."""
     normalized = []
-    target_pay = config.raw["hr"].get("score_target_pay", 40000)
+    hr_config = config.raw["hr"]
+    live_preferences = "active_titles" in hr_config
+    target_pay = (hr_config.get("score_target_pay") if live_preferences else data.get("score_target_pay"))
+    target_pay = target_pay or hr_config.get("score_target_pay", 40000)
+    active_titles = hr_config.get("active_titles", data.get("active_titles"))
+    families = hr_config.get("role_families", {})
+    if active_titles and not live_preferences:
+        families = data.get("role_families", families)
     for existing in data["jobs"]:
         row = dict(existing)
-        if excluded_title(row["title"], config):
+        if (active_titles and row["role"] not in active_titles) or excluded_title(row["title"], config):
             continue
         lines = row.get("expectations", [])
         if "experience_band" not in row:
@@ -300,7 +307,7 @@ def normalize_feed(data: dict, config: Config) -> dict:
                 row["region"] = region
         if not allows_candidate(row["experience"], row["experience_max"]) or requires_other_background(lines):
             continue
-        row["role_family"] = family_for(row["role"], config)
+        row["role_family"] = next((family for family, roles in families.items() if row["role"] in roles), "Other roles")
         row.setdefault("evidence", legacy_evidence(row))
         if row["source"] == "adzuna":
             row["adzuna_attribution"] = True
@@ -310,7 +317,7 @@ def normalize_feed(data: dict, config: Config) -> dict:
         **data,
         "score_target_pay": target_pay,
         "employer_watchlist": data.get("employer_watchlist", []),
-        "role_families": config.raw["hr"].get("role_families", {}),
+        "role_families": families,
         "jobs": sorted(normalized, key=rank, reverse=True),
     }
 
@@ -460,7 +467,25 @@ def snapshot(raw: list[Job], config: Config, watchlist: list[dict] | None = None
         age = age_limit(row.get("employer_watch", ""))
         return not _row_expired(row, age) and date.fromisoformat(row["last_seen"]) >= now.date() - timedelta(days=age)
     path = Path(config.raw["hr"]["snapshot"])
-    prior = normalize_feed(json.loads(path.read_text()), config)["jobs"] if path.exists() else []
+    if path.exists():
+        previous = json.loads(path.read_text())
+        previous["active_titles"] = config.raw["hr"].get("active_titles")
+        previous["score_target_pay"] = config.raw["hr"].get("score_target_pay")
+        prior = normalize_feed(previous, config)["jobs"]
+        minimum_pay = config.raw["hr"]["minimum_take_home"]
+        eligible = []
+        for row in prior:
+            pay = row.get("pay") or {}
+            if pay.get("max") is not None and pay["max"] <= minimum_pay:
+                continue
+            if pay.get("basis") == "take-home" and pay.get("min") is not None and pay["min"] <= minimum_pay:
+                continue
+            row["pay_confirmed"] = bool(pay.get("basis") == "take-home" and pay.get("min") is not None)
+            if acceptable_workweek(row.get("working_days"), pay, row["pay_confirmed"], config):
+                eligible.append(row)
+        prior = eligible
+    else:
+        prior = []
     prior_by_url = {row["url"]: row for row in prior if retained(row)}
     rows = {}
     seen_urls = {job.url for job in raw if job.url}
@@ -512,6 +537,8 @@ def snapshot(raw: list[Job], config: Config, watchlist: list[dict] | None = None
             for entry in watchlist or []
         ],
         "score_target_pay": config.raw["hr"].get("score_target_pay", 40000),
+        "active_titles": config.raw["hr"].get("active_titles"),
+        "role_families": config.raw["hr"].get("role_families", {}),
         "jobs": sorted(rows.values(), key=rank, reverse=True),
     }
     path.parent.mkdir(parents=True, exist_ok=True)

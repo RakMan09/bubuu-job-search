@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Early-career HR, recruiting and workplace counselling jobs in Delhi NCR and remote.">
   <title>Delhi NCR &amp; Remote Job Search</title>
-  <link rel="stylesheet" href="./style.css?v=adzuna">
-  <script src="./app.js?v=adzuna" defer></script>
+  <link rel="stylesheet" href="./style.css?v=tracker">
+  <script src="./tracker-sync.js?v=tracker" defer></script>
+  <script src="./tracker.js?v=tracker" defer></script>
+  <script src="./app.js?v=tracker" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -17,6 +19,13 @@
     </div>
   </header>
   <main class="wrap">
+    <nav class="tracker-nav" aria-label="Dashboard">
+      <a href="#jobs">Jobs</a><a href="#posts">Saved posts</a>
+      <a href="#followups">Follow-ups</a><a href="#settings">Settings</a>
+    </nav>
+    <p id="sync-status" role="status" class="criteria"></p>
+    <aside id="due-reminders" class="tracker-card due-reminders" hidden></aside>
+    <section id="panel-jobs" aria-label="Jobs">
     <details id="employer-watchlist" class="employer-watchlist" hidden>
       <summary id="employer-summary">Employer watchlist</summary>
       <p>Automatic feeds add eligible openings to the dashboard. Manual entries link to the employer’s own listings.</p>
@@ -57,6 +66,13 @@
             <option value="unknown">Amount unspecified or unclear</option>
           </select>
         </label>
+        <label>Job status
+          <select id="job-status-filter">
+            <option value="active">Exclude not interested</option><option value="all">All statuses</option>
+            <option value="pending">Pending</option><option value="interested">Interested</option>
+            <option value="applied">Applied</option><option value="skipped">Not interested</option>
+          </select>
+        </label>
         <label>Source <select id="source"><option value="">All sources</option></select></label>
         <label>Employer feed
           <select id="direct"><option value="">Any employer</option><option value="direct">Watchlist feeds only</option></select>
@@ -71,6 +87,7 @@
       </div>
       <div class="filter-actions">
         <label class="group-toggle"><input id="group-by-family" type="checkbox" checked> Group by role family</label>
+        <button type="button" id="toggle-families">Collapse all</button>
         <button type="reset" class="reset">Reset filters</button>
       </div>
     </form>
@@ -88,6 +105,60 @@
     <p id="criteria" class="criteria"></p>
     <div id="list" class="jobs"></div>
     <p id="empty" class="empty" hidden></p>
+    <details id="tracked-history" class="tracker-card" hidden>
+      <summary>Tracked jobs outside the current feed</summary>
+      <div id="tracked-list"></div>
+    </details>
+    </section>
+    <section id="panel-posts" hidden>
+      <h2>Saved posts</h2>
+      <p>Save a LinkedIn post with the post-hider extension to add it to this outreach list.</p>
+      <div id="saved-posts"></div>
+    </section>
+    <section id="panel-followups" hidden>
+      <h2>Follow-ups</h2>
+      <form id="followup-form" class="tracker-card tracker-fields">
+        <label>Name <input name="person" required maxlength="120"></label>
+        <label>Company <input name="company" maxlength="120"></label>
+        <label>Reason <input name="reason" required maxlength="200"></label>
+        <label>Reminder message <textarea name="message" maxlength="1000" rows="3"></textarea></label>
+        <label>LinkedIn or other link <input name="link" type="url" maxlength="600"></label>
+        <label>Email <input name="email" type="email" maxlength="254"></label>
+        <label>First reminder (your local time) <input name="first" type="datetime-local" required></label>
+        <label>Days between reminders <input name="days" type="number" min="1" max="365" value="3" required></label>
+        <label>Total reminders <input name="count" type="number" min="1" max="50" value="1" required></label>
+        <div class="tracker-actions"><button type="submit">Save follow-up</button><button type="button" id="cancel-followup" hidden>Cancel edit</button></div>
+      </form>
+      <div id="followup-list"></div>
+    </section>
+    <section id="panel-settings" hidden>
+      <h2>Settings</h2>
+      <form id="connect-tracker" class="tracker-card tracker-fields">
+        <label>Fine-grained GitHub token <input name="token" type="password" autocomplete="off" spellcheck="false" required></label>
+        <div class="tracker-actions"><button type="submit">Connect</button><button type="button" id="sync-now">Sync now</button><button type="button" id="disconnect-tracker">Disconnect</button></div>
+        <small>Use a token with Contents read/write for <strong>bubuu-job-tracker-data</strong> only. This browser holds the token for the current session.</small>
+      </form>
+      <form id="search-settings" class="tracker-card tracker-fields">
+        <label>Minimum take-home (₹ per month) <input name="minimumTakeHome" type="number" min="0" max="10000000" required></label>
+        <label>Six-day minimum take-home (₹ per month) <input name="sixDayMinimumTakeHome" type="number" min="0" max="10000000" required></label>
+        <label>Target pay (₹ per month) <input name="targetPay" type="number" min="1" max="10000000" required></label>
+        <label>Job changes sync interval (minutes) <input name="syncMinutes" type="number" min="1" max="180" required></label>
+        <label class="tracker-wide">Search titles, one per line (up to 40) <textarea name="titles" rows="9" maxlength="3600" required></textarea></label>
+        <div class="tracker-actions"><button type="submit">Save settings</button></div>
+      </form>
+    </section>
+    <dialog id="job-tracker-dialog">
+      <form id="job-tracker-form" class="tracker-fields">
+        <h2 id="job-tracker-title" class="tracker-wide"></h2>
+        <label>Status <select name="status"><option value="pending">Pending</option><option value="interested">Interested</option><option value="applied">Applied</option><option value="skipped">Not interested</option></select></label>
+        <label class="tracker-wide">Private notes <textarea name="notes" rows="3" maxlength="2000"></textarea></label>
+        <div id="job-feedback-fields" class="tracker-wide" hidden>
+          <label>Reason category (optional) <select name="reasonKind"><option value="">Choose if applicable</option><option value="pay">Pay</option><option value="schedule">Workweek</option><option value="location">Location</option><option value="experience">Experience</option><option value="role">Role or employer</option></select></label>
+          <label>Why are you not interested? (optional) <textarea name="reason" rows="2" maxlength="1000"></textarea></label>
+        </div>
+        <div class="tracker-actions"><button type="submit">Save job</button><button type="button" id="cancel-job-edit">Cancel</button></div>
+      </form>
+    </dialog>
   </main>
   <footer class="wrap"><p id="sources"></p></footer>
 </body>

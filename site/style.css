@@ -97,3 +97,29 @@ footer { padding-block: 1.1rem 2rem; font-size: .9rem; }
 .evidence-fields dt { font-weight: 700; }
 .evidence-fields dd { margin: 0 0 .3rem; }
 .evidence-fields a { display: block; font-size: .82rem; }
+
+[hidden] { display: none !important; }
+.tracker-nav, .tracker-actions { display: flex; gap: .65rem; flex-wrap: wrap; align-items: center; }
+.tracker-nav { margin-top: 1rem; }
+.tracker-nav a { padding: .5rem .7rem; border-radius: .4rem; }
+.tracker-nav a[aria-current="page"] { background: #e2ecec; color: #153c40; font-weight: 700; }
+.tracker-card { background: white; color: #203238; border: 1px solid #cfdddf; border-radius: .55rem; padding: 1rem; margin: .75rem 0; min-width: 0; overflow-wrap: anywhere; }
+.tracker-card :is(h2, h3, p) { margin: 0 0 .5rem; }
+.due-reminders { background: #fff4d8; border-color: #d6a852; }
+.tracker-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .8rem; align-items: start; }
+.tracker-fields label { display: grid; gap: .3rem; }
+.tracker-fields :is(input, select, textarea) { width: 100%; min-width: 0; font: inherit; border: 1px solid #9eafb3; border-radius: .35rem; padding: .45rem; color: inherit; background: white; }
+.tracker-fields textarea { resize: vertical; }
+.tracker-wide, .tracker-fields .tracker-actions { grid-column: 1 / -1; }
+.tracker-actions :is(button, a), #toggle-families, .track-job { font: inherit; }
+#job-tracker-dialog { width: min(36rem, calc(100vw - 2rem)); max-height: 90vh; border: 1px solid #abbfc1; border-radius: .6rem; }
+#job-tracker-dialog::backdrop { background: #24353db0; }
+#job-feedback-fields label + label { margin-top: .65rem; }
+.job-group > summary { cursor: pointer; }
+.job-group > summary h3 { display: inline; }
+.track-job { align-self: start; margin-top: .45rem; }
+.tracker-note { white-space: pre-wrap; }
+
+.job-group > summary { padding: .75rem 1rem; background: #e6f1e9; border-radius: .7rem; color: #184d3d; }
+.job-group[open] > summary { border-radius: .7rem .7rem 0 0; }
+.job-group > summary h3 { padding: 0 .3rem; background: transparent; }
