@@ -139,6 +139,9 @@ function renderEmployers(entries) {
   }));
 }
 
+const familyStates = new Map();
+let defaultFamilyOpen = true;
+
 function jobRow(job) {
   const row = element("article", "", "job-row");
   const info = element("div", "", "job-info");
@@ -160,10 +163,12 @@ function jobRow(job) {
   const score = element("details", "", "job-score");
   const breakdown = job.score_breakdown;
   if (breakdown) {
-    const scoreLabel = element("summary", `${job.score}/100`);
-    scoreLabel.setAttribute("aria-label", `Match score ${job.score} out of 100. Show breakdown`);
+    const adjusted = JobTracker.score(job);
+    const scoreLabel = element("summary", `${adjusted}/100`);
+    scoreLabel.setAttribute("aria-label", `Match score ${adjusted} out of 100. Show breakdown`);
     score.append(scoreLabel, element("small", `Pay ${breakdown.pay}/40 · Workweek ${breakdown.workweek}/25 · Experience ${breakdown.experience}/20 · Location ${breakdown.location}/15`));
   }
+  if (breakdown && JobTracker.score(job) !== job.score) score.append(element("small", `Private feedback −${job.score - JobTracker.score(job)}`));
   const action = element("div", "", "job-action");
   const link = element("a", "View job");
   if (/^https?:\/\//i.test(job.url)) {
@@ -174,6 +179,7 @@ function jobRow(job) {
     action.append(link);
   }
   action.append(element("small", [sourceName(job.source), job.posted_at].filter(Boolean).join(" · ")));
+  action.append(JobTracker.jobButton(job));
   row.append(
     info,
     score,
@@ -194,14 +200,20 @@ function groupRows(rows) {
     groups.get(family).push(job);
   }
   return Array.from(groups, ([family, items]) => {
-    const section = element("section", "", "job-group");
+    const section = element("details", "", "job-group");
+    section.open = familyStates.get(family) ?? defaultFamilyOpen;
+    section.addEventListener("toggle", () => {
+      if (section.isConnected) familyStates.set(family, section.open);
+    });
+    const summary = element("summary");
     const heading = element("h3", `${family} · ${items.length}`);
     const columns = element("div", "", "job-columns");
     columns.setAttribute("aria-hidden", "true");
     for (const label of ["Job", "Match score", "Monthly pay", "Workweek", "Experience", "Listing"]) {
       columns.append(element("span", label));
     }
-    section.append(heading, columns, ...items.map(jobRow));
+    summary.append(heading);
+    section.append(summary, columns, ...items.map(jobRow));
     return section;
   });
 }
@@ -241,7 +253,8 @@ function filteredJobs() {
     const text = [job.title, job.company, job.location, job.region, job.role, job.role_family, source,
       ...(job.expectations ?? [])].join(" ").toLowerCase();
     const payType = job.pay_confirmed ? "confirmed" : job.pay ? "advertised" : "unknown";
-    return (selectedRegion === "All areas" || job.region === selectedRegion) &&
+    return JobTracker.matchesStatus(job, byId("job-status-filter").value) &&
+      (selectedRegion === "All areas" || job.region === selectedRegion) &&
       (!filters.family || job.role_family === filters.family) &&
       (!filters.role || job.role === filters.role) &&
       (!filters.experience || experience === filters.experience) &&
@@ -258,6 +271,7 @@ function render() {
   if (!snapshot) return;
   const filtered = filteredJobs();
   const ordering = {
+    fit: (a, b) => JobTracker.score(b) - JobTracker.score(a),
     experience: (a, b) => (a.experience ?? Infinity) - (b.experience ?? Infinity),
     recent: (a, b) => b.posted_at.localeCompare(a.posted_at),
     pay: (a, b) => (b.pay?.min ?? b.pay?.max ?? 0) - (a.pay?.min ?? a.pay?.max ?? 0),
@@ -325,6 +339,7 @@ async function start() {
       ...snapshot.jobs.map(job => job.role_family).filter(Boolean)]);
     populateSelect(byId("family"), Array.from(families));
     populateSelect(byId("source"), Array.from(new Set(snapshot.jobs.map(job => job.source))).sort(), name => sourceName(name));
+    JobTracker.setCatalog(snapshot);
     renderEmployers(snapshot.employer_watchlist);
     populateRoles();
     renderRegions();
@@ -359,4 +374,11 @@ byId("filters").addEventListener("reset", () => {
     render();
   }, 0);
 });
+byId("toggle-families").addEventListener("click", event => {
+  defaultFamilyOpen = event.currentTarget.textContent === "Expand all";
+  familyStates.clear();
+  event.currentTarget.textContent = defaultFamilyOpen ? "Collapse all" : "Expand all";
+  render();
+});
+document.addEventListener("tracker:change", render);
 start();
