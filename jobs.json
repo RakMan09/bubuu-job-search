@@ -1,16 +1,15 @@
 {
-  "updated_at": "2026-12-13T15:00:01+00:00",
+  "updated_at": "2026-12-13T17:59:52+00:00",
   "minimum_take_home": 35000,
   "six_day_minimum_take_home": 50000,
   "sources": {
-    "adzuna": 927,
-    "careerjet": 1343,
-    "glassdoor": 343,
-    "indeed": 337,
+    "adzuna": 925,
+    "careerjet": 1341,
+    "glassdoor": 347,
+    "indeed": 336,
     "lever:lyrahealth": 1,
     "lever:paytm": 9,
     "lever:paytmpayments": 6,
-    "linkedin": 17,
     "workable:intellecthq": 1
   },
   "employer_watchlist": [
@@ -20,7 +19,7 @@
       "category": "EAP & wellbeing",
       "provider": "lever",
       "status": "checked",
-      "checked_at": "2026-12-13T14:59:57+00:00",
+      "checked_at": "2026-12-13T17:59:49+00:00",
       "listings": 398,
       "matches": 0
     },
@@ -30,7 +29,7 @@
       "category": "EAP & wellbeing",
       "provider": "workable",
       "status": "checked",
-      "checked_at": "2026-12-13T14:59:57+00:00",
+      "checked_at": "2026-12-13T17:59:49+00:00",
       "listings": 401,
       "matches": 0
     },
@@ -120,8 +119,8 @@
       "category": "NCR employers",
       "provider": "lever",
       "status": "checked",
-      "checked_at": "2026-12-13T14:59:57+00:00",
-      "listings": 190,
+      "checked_at": "2026-12-13T17:59:49+00:00",
+      "listings": 191,
       "matches": 2
     },
     {
@@ -130,7 +129,7 @@
       "category": "NCR employers",
       "provider": "lever",
       "status": "checked",
-      "checked_at": "2026-12-13T14:59:57+00:00",
+      "checked_at": "2026-12-13T17:59:49+00:00",
       "listings": 1207,
       "matches": 0
     },
@@ -1807,27 +1806,32 @@
       "role_family": "Recruiting & Talent Acquisition",
       "title_match": "Target title",
       "region": "Remote",
-      "location": "",
-      "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010348000907",
-      "source": "glassdoor",
+      "location": "Remote, India",
+      "url": "https://in.indeed.com/viewjob?jk=684b01902c31c025",
+      "source": "indeed",
       "adzuna_attribution": false,
       "employer_watch": "",
       "employment_type": "",
       "evidence": {
+        "location": {
+          "kind": "Listing field",
+          "text": "Remote, India",
+          "url": "https://in.indeed.com/viewjob?jk=684b01902c31c025"
+        },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-08",
-          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010348000907"
+          "url": "https://in.indeed.com/viewjob?jk=684b01902c31c025"
         },
         "work_mode": {
           "kind": "Listing field",
           "text": "Remote",
-          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010348000907"
+          "url": "https://in.indeed.com/viewjob?jk=684b01902c31c025"
         },
         "experience": {
           "kind": "Posting text",
           "text": "* Experience: 1-5 years of experience in tech / non tech recruiting, with exposure to hiring senior-level roles",
-          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010348000907"
+          "url": "https://in.indeed.com/viewjob?jk=684b01902c31c025"
         }
       },
       "posted_at": "2026-12-08",
@@ -2034,7 +2038,7 @@
       "title_match": "Target title",
       "region": "Gurgaon",
       "location": "Gurgaon, Haryana",
-      "url": "https://jobviewtrack.com/v2/_fDpsEAHTCDLD_efIocYMqn2d0k9qE_dsaX7RqEeXMBjKoQqaLHB-BGxUcCTJb6NPJFX0vZWY0ykWn_SgBf3ANramJjQ4A8aSWs0ZCCOVodcT57YHNNHunLeu67W7RIM0jBX6O2y7Fxa0N3k_qyvl_haDgjcI1JrF0J2v6S_uy3GOS5of3GQGOcWQyPqmYYwHnzsLayUXL8jD94OgMCMrA",
+      "url": "https://jobviewtrack.com/v2/wGSLaobWn82Vkamy2Pmhu2Ew_twUpm6TOmX2q0_knKPOg6CTSNIml3muqvtuop-Z9yApv5BKKh3GsZ35L-Nz3FNOuUt1JJ7D7AFmLfp2sit66iCnY6MbEhRiuIa5WqRNq443uSBjTvCd5v9QDVsEg-Q5BuZdeJUYjn9RDnWbc5qSqjcRmAY04RV4IpQ8eNarer1-E8S66um-t3AQmKcx2Q",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -2043,17 +2047,17 @@
         "location": {
           "kind": "Listing field",
           "text": "Gurgaon, Haryana",
-          "url": "https://jobviewtrack.com/v2/_fDpsEAHTCDLD_efIocYMqn2d0k9qE_dsaX7RqEeXMBjKoQqaLHB-BGxUcCTJb6NPJFX0vZWY0ykWn_SgBf3ANramJjQ4A8aSWs0ZCCOVodcT57YHNNHunLeu67W7RIM0jBX6O2y7Fxa0N3k_qyvl_haDgjcI1JrF0J2v6S_uy3GOS5of3GQGOcWQyPqmYYwHnzsLayUXL8jD94OgMCMrA"
+          "url": "https://jobviewtrack.com/v2/wGSLaobWn82Vkamy2Pmhu2Ew_twUpm6TOmX2q0_knKPOg6CTSNIml3muqvtuop-Z9yApv5BKKh3GsZ35L-Nz3FNOuUt1JJ7D7AFmLfp2sit66iCnY6MbEhRiuIa5WqRNq443uSBjTvCd5v9QDVsEg-Q5BuZdeJUYjn9RDnWbc5qSqjcRmAY04RV4IpQ8eNarer1-E8S66um-t3AQmKcx2Q"
         },
         "pay": {
           "kind": "Listing field",
           "text": "Rs.600000 - 800000 per year",
-          "url": "https://jobviewtrack.com/v2/_fDpsEAHTCDLD_efIocYMqn2d0k9qE_dsaX7RqEeXMBjKoQqaLHB-BGxUcCTJb6NPJFX0vZWY0ykWn_SgBf3ANramJjQ4A8aSWs0ZCCOVodcT57YHNNHunLeu67W7RIM0jBX6O2y7Fxa0N3k_qyvl_haDgjcI1JrF0J2v6S_uy3GOS5of3GQGOcWQyPqmYYwHnzsLayUXL8jD94OgMCMrA"
+          "url": "https://jobviewtrack.com/v2/wGSLaobWn82Vkamy2Pmhu2Ew_twUpm6TOmX2q0_knKPOg6CTSNIml3muqvtuop-Z9yApv5BKKh3GsZ35L-Nz3FNOuUt1JJ7D7AFmLfp2sit66iCnY6MbEhRiuIa5WqRNq443uSBjTvCd5v9QDVsEg-Q5BuZdeJUYjn9RDnWbc5qSqjcRmAY04RV4IpQ8eNarer1-E8S66um-t3AQmKcx2Q"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-10",
-          "url": "https://jobviewtrack.com/v2/_fDpsEAHTCDLD_efIocYMqn2d0k9qE_dsaX7RqEeXMBjKoQqaLHB-BGxUcCTJb6NPJFX0vZWY0ykWn_SgBf3ANramJjQ4A8aSWs0ZCCOVodcT57YHNNHunLeu67W7RIM0jBX6O2y7Fxa0N3k_qyvl_haDgjcI1JrF0J2v6S_uy3GOS5of3GQGOcWQyPqmYYwHnzsLayUXL8jD94OgMCMrA"
+          "url": "https://jobviewtrack.com/v2/wGSLaobWn82Vkamy2Pmhu2Ew_twUpm6TOmX2q0_knKPOg6CTSNIml3muqvtuop-Z9yApv5BKKh3GsZ35L-Nz3FNOuUt1JJ7D7AFmLfp2sit66iCnY6MbEhRiuIa5WqRNq443uSBjTvCd5v9QDVsEg-Q5BuZdeJUYjn9RDnWbc5qSqjcRmAY04RV4IpQ8eNarer1-E8S66um-t3AQmKcx2Q"
         }
       },
       "posted_at": "2026-12-10",
@@ -3304,7 +3308,7 @@
       "title_match": "Target title",
       "region": "Noida",
       "location": "Noida, Uttar Pradesh",
-      "url": "https://jobviewtrack.com/v2/uHEjWOUBKM9Q4inYxsi08k8YFWIDbcJpUFIxRpKZIFOlCM4ol-0tiGIfaDLO6-w2W-CIaViLbKzfpOloLYDveI3_JJNrJ3tTwnvfd8BkyZfm1WDri8qwPzzpdu9DEJxRv0k3S_Bi-fZOubQXE5aUPrBhLgmAZ9BpPIlZEik0_Soh7E30AfBGeGNN718zcxGtiA5TpXiyTX0wxfN93mdjsg",
+      "url": "https://jobviewtrack.com/v2/s2-kuMfijx9AQd_wDY8ldLQv_-Va3nOofqsNr7tyHuso_GJeWPhpB9ix-WSqv402Ic7icoHAckTXkC8Aoar60izgb4H6rlp6aRF5E9nvWEJbAB2wp9DuE-e3DuHafzw1LlEh2A3KqXlv3h-gvnGz3ioWPP0j_DyyWzmmvgRWqXdq0wmn6Eo_zsK30_iH_80wIJfLX4h5aq8OgxVYLr7nxQ",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -3313,17 +3317,17 @@
         "location": {
           "kind": "Listing field",
           "text": "Noida, Uttar Pradesh",
-          "url": "https://jobviewtrack.com/v2/uHEjWOUBKM9Q4inYxsi08k8YFWIDbcJpUFIxRpKZIFOlCM4ol-0tiGIfaDLO6-w2W-CIaViLbKzfpOloLYDveI3_JJNrJ3tTwnvfd8BkyZfm1WDri8qwPzzpdu9DEJxRv0k3S_Bi-fZOubQXE5aUPrBhLgmAZ9BpPIlZEik0_Soh7E30AfBGeGNN718zcxGtiA5TpXiyTX0wxfN93mdjsg"
+          "url": "https://jobviewtrack.com/v2/s2-kuMfijx9AQd_wDY8ldLQv_-Va3nOofqsNr7tyHuso_GJeWPhpB9ix-WSqv402Ic7icoHAckTXkC8Aoar60izgb4H6rlp6aRF5E9nvWEJbAB2wp9DuE-e3DuHafzw1LlEh2A3KqXlv3h-gvnGz3ioWPP0j_DyyWzmmvgRWqXdq0wmn6Eo_zsK30_iH_80wIJfLX4h5aq8OgxVYLr7nxQ"
         },
         "pay": {
           "kind": "Listing field",
           "text": "Rs.35000 - 40000 per month",
-          "url": "https://jobviewtrack.com/v2/uHEjWOUBKM9Q4inYxsi08k8YFWIDbcJpUFIxRpKZIFOlCM4ol-0tiGIfaDLO6-w2W-CIaViLbKzfpOloLYDveI3_JJNrJ3tTwnvfd8BkyZfm1WDri8qwPzzpdu9DEJxRv0k3S_Bi-fZOubQXE5aUPrBhLgmAZ9BpPIlZEik0_Soh7E30AfBGeGNN718zcxGtiA5TpXiyTX0wxfN93mdjsg"
+          "url": "https://jobviewtrack.com/v2/s2-kuMfijx9AQd_wDY8ldLQv_-Va3nOofqsNr7tyHuso_GJeWPhpB9ix-WSqv402Ic7icoHAckTXkC8Aoar60izgb4H6rlp6aRF5E9nvWEJbAB2wp9DuE-e3DuHafzw1LlEh2A3KqXlv3h-gvnGz3ioWPP0j_DyyWzmmvgRWqXdq0wmn6Eo_zsK30_iH_80wIJfLX4h5aq8OgxVYLr7nxQ"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-09",
-          "url": "https://jobviewtrack.com/v2/uHEjWOUBKM9Q4inYxsi08k8YFWIDbcJpUFIxRpKZIFOlCM4ol-0tiGIfaDLO6-w2W-CIaViLbKzfpOloLYDveI3_JJNrJ3tTwnvfd8BkyZfm1WDri8qwPzzpdu9DEJxRv0k3S_Bi-fZOubQXE5aUPrBhLgmAZ9BpPIlZEik0_Soh7E30AfBGeGNN718zcxGtiA5TpXiyTX0wxfN93mdjsg"
+          "url": "https://jobviewtrack.com/v2/s2-kuMfijx9AQd_wDY8ldLQv_-Va3nOofqsNr7tyHuso_GJeWPhpB9ix-WSqv402Ic7icoHAckTXkC8Aoar60izgb4H6rlp6aRF5E9nvWEJbAB2wp9DuE-e3DuHafzw1LlEh2A3KqXlv3h-gvnGz3ioWPP0j_DyyWzmmvgRWqXdq0wmn6Eo_zsK30_iH_80wIJfLX4h5aq8OgxVYLr7nxQ"
         }
       },
       "posted_at": "2026-12-09",
@@ -3472,7 +3476,7 @@
       "title_match": "Target title",
       "region": "Noida",
       "location": "Noida, Uttar Pradesh",
-      "url": "https://jobviewtrack.com/v2/dc5JFOln9uMFjrlPWISNNZXJ_oipAzwZnSb7NWVAj0Gcqh05m9lZ3vHDagt19KJo5_om-dVsOzXplP-HFX3L53UEMH5cBEvpbXQXDnmUoMdbl3hTBLeL9ptyEm4655JuJc8-KUzbHbKRsD6JhJezTQSnoxQ5XZwa9qgUfp_1A1VQa2u1SQ8eAgviLgznEYdLaz5goeUxR3wyyl9-pT8UjQ",
+      "url": "https://jobviewtrack.com/v2/DVe-duKhWd5fNgqp2dz_DGZOGakuKMhUUyEx62F1AkvtI0THkXSM7xm0-sv0hnEltrzYo4vKzERhnQ4yWtr97d2ZVhArcqvpa9ADaq3bts3jlDi31zCgxOyDFY1qlustKsFp8sce-onJhlhq9fLrMAWkRls_YJFlkhFDDMU866bzeM9zOxXZXK8ebimN3wV5YWPcQgc8TBrIYhOkpsBARg",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -3481,17 +3485,17 @@
         "location": {
           "kind": "Listing field",
           "text": "Noida, Uttar Pradesh",
-          "url": "https://jobviewtrack.com/v2/dc5JFOln9uMFjrlPWISNNZXJ_oipAzwZnSb7NWVAj0Gcqh05m9lZ3vHDagt19KJo5_om-dVsOzXplP-HFX3L53UEMH5cBEvpbXQXDnmUoMdbl3hTBLeL9ptyEm4655JuJc8-KUzbHbKRsD6JhJezTQSnoxQ5XZwa9qgUfp_1A1VQa2u1SQ8eAgviLgznEYdLaz5goeUxR3wyyl9-pT8UjQ"
+          "url": "https://jobviewtrack.com/v2/DVe-duKhWd5fNgqp2dz_DGZOGakuKMhUUyEx62F1AkvtI0THkXSM7xm0-sv0hnEltrzYo4vKzERhnQ4yWtr97d2ZVhArcqvpa9ADaq3bts3jlDi31zCgxOyDFY1qlustKsFp8sce-onJhlhq9fLrMAWkRls_YJFlkhFDDMU866bzeM9zOxXZXK8ebimN3wV5YWPcQgc8TBrIYhOkpsBARg"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-12",
-          "url": "https://jobviewtrack.com/v2/dc5JFOln9uMFjrlPWISNNZXJ_oipAzwZnSb7NWVAj0Gcqh05m9lZ3vHDagt19KJo5_om-dVsOzXplP-HFX3L53UEMH5cBEvpbXQXDnmUoMdbl3hTBLeL9ptyEm4655JuJc8-KUzbHbKRsD6JhJezTQSnoxQ5XZwa9qgUfp_1A1VQa2u1SQ8eAgviLgznEYdLaz5goeUxR3wyyl9-pT8UjQ"
+          "url": "https://jobviewtrack.com/v2/DVe-duKhWd5fNgqp2dz_DGZOGakuKMhUUyEx62F1AkvtI0THkXSM7xm0-sv0hnEltrzYo4vKzERhnQ4yWtr97d2ZVhArcqvpa9ADaq3bts3jlDi31zCgxOyDFY1qlustKsFp8sce-onJhlhq9fLrMAWkRls_YJFlkhFDDMU866bzeM9zOxXZXK8ebimN3wV5YWPcQgc8TBrIYhOkpsBARg"
         },
         "experience": {
           "kind": "Posting text",
           "text": "Job Description: Recruiter ( Talent Acquisition ) Experience: 0-1 year (freshers welcome) Education: B.Tech / B...",
-          "url": "https://jobviewtrack.com/v2/dc5JFOln9uMFjrlPWISNNZXJ_oipAzwZnSb7NWVAj0Gcqh05m9lZ3vHDagt19KJo5_om-dVsOzXplP-HFX3L53UEMH5cBEvpbXQXDnmUoMdbl3hTBLeL9ptyEm4655JuJc8-KUzbHbKRsD6JhJezTQSnoxQ5XZwa9qgUfp_1A1VQa2u1SQ8eAgviLgznEYdLaz5goeUxR3wyyl9-pT8UjQ"
+          "url": "https://jobviewtrack.com/v2/DVe-duKhWd5fNgqp2dz_DGZOGakuKMhUUyEx62F1AkvtI0THkXSM7xm0-sv0hnEltrzYo4vKzERhnQ4yWtr97d2ZVhArcqvpa9ADaq3bts3jlDi31zCgxOyDFY1qlustKsFp8sce-onJhlhq9fLrMAWkRls_YJFlkhFDDMU866bzeM9zOxXZXK8ebimN3wV5YWPcQgc8TBrIYhOkpsBARg"
         }
       },
       "posted_at": "2026-12-12",
@@ -4399,6 +4403,59 @@
       "last_seen": "2026-12-13"
     },
     {
+      "title": "HR Intern",
+      "company": "Redient security",
+      "role": "HR Intern",
+      "role_family": "HR & People Operations",
+      "title_match": "Target title",
+      "region": "Remote",
+      "location": "Remote, India",
+      "url": "https://in.indeed.com/viewjob?jk=0863dd1e1abafa15",
+      "source": "indeed",
+      "adzuna_attribution": false,
+      "employer_watch": "",
+      "employment_type": "",
+      "evidence": {
+        "location": {
+          "kind": "Listing field",
+          "text": "Remote, India",
+          "url": "https://in.indeed.com/viewjob?jk=0863dd1e1abafa15"
+        },
+        "posted_at": {
+          "kind": "Listing field",
+          "text": "2026-12-13",
+          "url": "https://in.indeed.com/viewjob?jk=0863dd1e1abafa15"
+        },
+        "work_mode": {
+          "kind": "Listing field",
+          "text": "Remote",
+          "url": "https://in.indeed.com/viewjob?jk=0863dd1e1abafa15"
+        }
+      },
+      "posted_at": "2026-12-13",
+      "pay": null,
+      "pay_text": "",
+      "pay_confirmed": false,
+      "working_days": null,
+      "schedule": "",
+      "experience": null,
+      "experience_max": null,
+      "experience_open": false,
+      "experience_band": "unknown",
+      "expectations": [
+        "Redient Security is looking for enthusiastic and motivated HR Interns who are interested in building practical experience in Human Resources, Recruitment and Talent Acquisition.",
+        "This opportunity offers hands-on exposure to HR activities, practical assignments and professional guidance from experienced HR professionals."
+      ],
+      "score": 27,
+      "score_breakdown": {
+        "pay": 0,
+        "workweek": 8,
+        "experience": 4,
+        "location": 15
+      },
+      "last_seen": "2026-12-13"
+    },
+    {
       "title": "Associate Recruiter (8-10k/Target based/from Consultancy)",
       "company": "CAREERBLOC ~",
       "role": "Recruiter",
@@ -4458,27 +4515,22 @@
       "role_family": "HR & People Operations",
       "title_match": "Target title",
       "region": "Remote",
-      "location": "Remote, India",
-      "url": "https://in.indeed.com/viewjob?jk=34d97a45a2e62276",
-      "source": "indeed",
+      "location": "",
+      "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349956509",
+      "source": "glassdoor",
       "adzuna_attribution": false,
       "employer_watch": "",
       "employment_type": "",
       "evidence": {
-        "location": {
-          "kind": "Listing field",
-          "text": "Remote, India",
-          "url": "https://in.indeed.com/viewjob?jk=34d97a45a2e62276"
-        },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-10",
-          "url": "https://in.indeed.com/viewjob?jk=34d97a45a2e62276"
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349956509"
         },
         "work_mode": {
           "kind": "Listing field",
           "text": "Remote",
-          "url": "https://in.indeed.com/viewjob?jk=34d97a45a2e62276"
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349956509"
         }
       },
       "posted_at": "2026-12-10",
@@ -4502,7 +4554,7 @@
         "experience": 4,
         "location": 15
       },
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-13"
     },
     {
       "title": "HR Intern- Remote",
@@ -4568,61 +4620,13 @@
       "evidence": {
         "posted_at": {
           "kind": "Listing field",
-          "text": "2026-12-10",
+          "text": "2026-12-09",
           "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349353956"
         },
         "work_mode": {
           "kind": "Listing field",
           "text": "Remote",
           "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349353956"
-        }
-      },
-      "posted_at": "2026-12-10",
-      "pay": null,
-      "pay_text": "",
-      "pay_confirmed": false,
-      "working_days": null,
-      "schedule": "",
-      "experience": null,
-      "experience_max": null,
-      "experience_open": false,
-      "experience_band": "unknown",
-      "expectations": [
-        "Redient Security is offering a structured Human Resources Internship and Training Program for candidates seeking practical exposure to HR operations and professional skill development.",
-        "This remote internship provides opportunities to learn HR processes, participate in practical activities, and develop industry-relevant skills under professional guidance and mentorship."
-      ],
-      "score": 27,
-      "score_breakdown": {
-        "pay": 0,
-        "workweek": 8,
-        "experience": 4,
-        "location": 15
-      },
-      "last_seen": "2026-12-13"
-    },
-    {
-      "title": "Remote IT Recruiter",
-      "company": "Sequoia Connect",
-      "role": "Recruiter",
-      "role_family": "Recruiting & Talent Acquisition",
-      "title_match": "Target title",
-      "region": "Remote",
-      "location": "New Delhi",
-      "url": "https://jobviewtrack.com/v2/BvFHrTpnjW0ijrCW4o5tkUFCsdVDlBzEjq4ZLAGfE16P-ewIvkMK_3UjtCp7wM33rU91HgvcOSnHD7lOlwTK6iN9QZ0wuLtsv35Q__YNBib8lX1w_O2oTOJuCNBdPpSYPag7Zf5QuAiGz-uoCGbfAgjPofceVUUwhGmUJL3vI-ZWO-c5zwB4GZ9I2axZ3_5Va6HGRtt-c6VJoWMtjebPsw",
-      "source": "careerjet",
-      "adzuna_attribution": false,
-      "employer_watch": "",
-      "employment_type": "",
-      "evidence": {
-        "location": {
-          "kind": "Listing field",
-          "text": "New Delhi",
-          "url": "https://jobviewtrack.com/v2/BvFHrTpnjW0ijrCW4o5tkUFCsdVDlBzEjq4ZLAGfE16P-ewIvkMK_3UjtCp7wM33rU91HgvcOSnHD7lOlwTK6iN9QZ0wuLtsv35Q__YNBib8lX1w_O2oTOJuCNBdPpSYPag7Zf5QuAiGz-uoCGbfAgjPofceVUUwhGmUJL3vI-ZWO-c5zwB4GZ9I2axZ3_5Va6HGRtt-c6VJoWMtjebPsw"
-        },
-        "posted_at": {
-          "kind": "Listing field",
-          "text": "2026-12-09",
-          "url": "https://jobviewtrack.com/v2/BvFHrTpnjW0ijrCW4o5tkUFCsdVDlBzEjq4ZLAGfE16P-ewIvkMK_3UjtCp7wM33rU91HgvcOSnHD7lOlwTK6iN9QZ0wuLtsv35Q__YNBib8lX1w_O2oTOJuCNBdPpSYPag7Zf5QuAiGz-uoCGbfAgjPofceVUUwhGmUJL3vI-ZWO-c5zwB4GZ9I2axZ3_5Va6HGRtt-c6VJoWMtjebPsw"
         }
       },
       "posted_at": "2026-12-09",
@@ -4636,8 +4640,8 @@
       "experience_open": false,
       "experience_band": "unknown",
       "expectations": [
-        "and we are looking for a full-scale recruiter to help continue with this growth.",
-        "The People Operations Team is looking for a Technical Recruiter ... on developing a strong candidate experience Developing sourcing strategies along with the HR Manager Updating and managing..."
+        "Redient Security is offering a structured Human Resources Internship and Training Program for candidates seeking practical exposure to HR operations and professional skill development.",
+        "This remote internship provides opportunities to learn HR processes, participate in practical activities, and develop industry-relevant skills under professional guidance and mentorship."
       ],
       "score": 27,
       "score_breakdown": {
@@ -4699,31 +4703,84 @@
       "last_seen": "2026-12-13"
     },
     {
+      "title": "Remote IT Recruiter",
+      "company": "Sequoia Connect",
+      "role": "Recruiter",
+      "role_family": "Recruiting & Talent Acquisition",
+      "title_match": "Target title",
+      "region": "Remote",
+      "location": "New Delhi",
+      "url": "https://jobviewtrack.com/v2/KZ-vLCgEpmgLJB7QnpEHmtHkDtkZY-X164EG8WV9nUwQo2OtRUyFGlL2pAJ4vSyV6m3lFxJs-ieR3KaoosnGzeTZxDVCnqevnHigYEQYUBRmNMeTxhOBmJBQg4h05K4u9Qj6UfndJkyjXqXzCT0rh2J_CtLxT6l-prkw7KKQQuZsAZDWY878voe9X39uyMTSL2mDcCen40s2RELwbZFWlw",
+      "source": "careerjet",
+      "adzuna_attribution": false,
+      "employer_watch": "",
+      "employment_type": "",
+      "evidence": {
+        "location": {
+          "kind": "Listing field",
+          "text": "New Delhi",
+          "url": "https://jobviewtrack.com/v2/KZ-vLCgEpmgLJB7QnpEHmtHkDtkZY-X164EG8WV9nUwQo2OtRUyFGlL2pAJ4vSyV6m3lFxJs-ieR3KaoosnGzeTZxDVCnqevnHigYEQYUBRmNMeTxhOBmJBQg4h05K4u9Qj6UfndJkyjXqXzCT0rh2J_CtLxT6l-prkw7KKQQuZsAZDWY878voe9X39uyMTSL2mDcCen40s2RELwbZFWlw"
+        },
+        "posted_at": {
+          "kind": "Listing field",
+          "text": "2026-12-06",
+          "url": "https://jobviewtrack.com/v2/KZ-vLCgEpmgLJB7QnpEHmtHkDtkZY-X164EG8WV9nUwQo2OtRUyFGlL2pAJ4vSyV6m3lFxJs-ieR3KaoosnGzeTZxDVCnqevnHigYEQYUBRmNMeTxhOBmJBQg4h05K4u9Qj6UfndJkyjXqXzCT0rh2J_CtLxT6l-prkw7KKQQuZsAZDWY878voe9X39uyMTSL2mDcCen40s2RELwbZFWlw"
+        }
+      },
+      "posted_at": "2026-12-06",
+      "pay": null,
+      "pay_text": "",
+      "pay_confirmed": false,
+      "working_days": null,
+      "schedule": "",
+      "experience": null,
+      "experience_max": null,
+      "experience_open": false,
+      "experience_band": "unknown",
+      "expectations": [
+        "and we are looking for a full-scale recruiter to help continue with this growth.",
+        "The People Operations Team is looking for a Technical Recruiter ... on developing a strong candidate experience Developing sourcing strategies along with the HR Manager Updating and managing..."
+      ],
+      "score": 27,
+      "score_breakdown": {
+        "pay": 0,
+        "workweek": 8,
+        "experience": 4,
+        "location": 15
+      },
+      "last_seen": "2026-12-13"
+    },
+    {
       "title": "Human Resources Intern",
       "company": "Verexa Media",
       "role": "HR Intern",
       "role_family": "HR & People Operations",
       "title_match": "Related title",
       "region": "Remote",
-      "location": "",
-      "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010352168635",
-      "source": "glassdoor",
+      "location": "Remote, India",
+      "url": "https://in.indeed.com/viewjob?jk=bb8856c2ed64285f",
+      "source": "indeed",
       "adzuna_attribution": false,
       "employer_watch": "",
       "employment_type": "",
       "evidence": {
+        "location": {
+          "kind": "Listing field",
+          "text": "Remote, India",
+          "url": "https://in.indeed.com/viewjob?jk=bb8856c2ed64285f"
+        },
         "posted_at": {
           "kind": "Listing field",
-          "text": "2026-12-12",
-          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010352168635"
+          "text": "2026-12-11",
+          "url": "https://in.indeed.com/viewjob?jk=bb8856c2ed64285f"
         },
         "work_mode": {
           "kind": "Listing field",
           "text": "Remote",
-          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010352168635"
+          "url": "https://in.indeed.com/viewjob?jk=bb8856c2ed64285f"
         }
       },
-      "posted_at": "2026-12-12",
+      "posted_at": "2026-12-11",
       "pay": null,
       "pay_text": "",
       "pay_confirmed": false,
@@ -5052,7 +5109,7 @@
       "title_match": "Target title",
       "region": "Delhi",
       "location": "New Delhi",
-      "url": "https://jobviewtrack.com/v2/kXK5ZkkmDUCJmMBW06e4ReHQEfv1uExtIJFN3Rq9MpJ-WX2HRr8F5POXpktfI7wu1CM9AIo8Z5Guca6GiRIZuryvXjesx38-zjE_ZGl0er7IwQdnfJqddfVfQ_gP4VVNYjuAJnH0_Pg482JAhmxWEfs9nNykymAFwTWBxx_RAVq90mYcYhk-hxcfnyvy97iPw4GZJmlQ0fyJjzaUbs5hpQ",
+      "url": "https://jobviewtrack.com/v2/DSLggv90bww1JO-5K4d4pKtgoUkhxM-FCQHg0TM-0PPTcq4zUK8KgF9cXmEbL5-N7X-qqykhPdQQLpLybcDy-xnN05R4L_qKf2QsVnghFd1Q3c_eGBWUstdgA34RasbSzZxd4sVHZadq6rJloBSDPHrncHAzNS2Ws5z3wsAQVKRSvGy3Ho5QTpzknZoFfVSs0iaygJuF56zi-XuHtAA_hg",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -5061,12 +5118,12 @@
         "location": {
           "kind": "Listing field",
           "text": "New Delhi",
-          "url": "https://jobviewtrack.com/v2/kXK5ZkkmDUCJmMBW06e4ReHQEfv1uExtIJFN3Rq9MpJ-WX2HRr8F5POXpktfI7wu1CM9AIo8Z5Guca6GiRIZuryvXjesx38-zjE_ZGl0er7IwQdnfJqddfVfQ_gP4VVNYjuAJnH0_Pg482JAhmxWEfs9nNykymAFwTWBxx_RAVq90mYcYhk-hxcfnyvy97iPw4GZJmlQ0fyJjzaUbs5hpQ"
+          "url": "https://jobviewtrack.com/v2/DSLggv90bww1JO-5K4d4pKtgoUkhxM-FCQHg0TM-0PPTcq4zUK8KgF9cXmEbL5-N7X-qqykhPdQQLpLybcDy-xnN05R4L_qKf2QsVnghFd1Q3c_eGBWUstdgA34RasbSzZxd4sVHZadq6rJloBSDPHrncHAzNS2Ws5z3wsAQVKRSvGy3Ho5QTpzknZoFfVSs0iaygJuF56zi-XuHtAA_hg"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-11",
-          "url": "https://jobviewtrack.com/v2/kXK5ZkkmDUCJmMBW06e4ReHQEfv1uExtIJFN3Rq9MpJ-WX2HRr8F5POXpktfI7wu1CM9AIo8Z5Guca6GiRIZuryvXjesx38-zjE_ZGl0er7IwQdnfJqddfVfQ_gP4VVNYjuAJnH0_Pg482JAhmxWEfs9nNykymAFwTWBxx_RAVq90mYcYhk-hxcfnyvy97iPw4GZJmlQ0fyJjzaUbs5hpQ"
+          "url": "https://jobviewtrack.com/v2/DSLggv90bww1JO-5K4d4pKtgoUkhxM-FCQHg0TM-0PPTcq4zUK8KgF9cXmEbL5-N7X-qqykhPdQQLpLybcDy-xnN05R4L_qKf2QsVnghFd1Q3c_eGBWUstdgA34RasbSzZxd4sVHZadq6rJloBSDPHrncHAzNS2Ws5z3wsAQVKRSvGy3Ho5QTpzknZoFfVSs0iaygJuF56zi-XuHtAA_hg"
         }
       },
       "posted_at": "2026-12-11",
@@ -5235,7 +5292,7 @@
       "title_match": "Target title",
       "region": "Delhi",
       "location": "Delhi",
-      "url": "https://jobviewtrack.com/v2/FKHuch89kwfHjJf93wdBk0KxmAIew2V0xdxKjgANVeuimQS9wjF6-ZgBl5Vlv3LpXydx0uIQseOxHV9zHGH-vIq53gPUUne9chW9-WOQNopW_a1uKJhfxuSh-1vkVyV8gymBrT8EcHnopvscojv6ykxWNRxMiiIGQO45FVCqL9nMMn5Llll-vSpOr_OQlQX-ma1QJxO9Ce1t7j4faFEp3g",
+      "url": "https://jobviewtrack.com/v2/38Je-iWcyulUV_qvjdwWR_xJzSew3KD9Do5VEqaS1iQySOGNQlTVWCHoGliDjtcWJ5985eNJU9M8544h23W5BkDXaui7QQ3DI5qu6DpOeV_xWTxWsj_-lh_OM1HbqkImOFJoVqKEBzOGDXzl35boUK7oF6Lv1lTAdlBZTlB1Bu7FPIc_4m985Z-4iCghbgC3KM7xNbtG_RDfddHy4-Skow",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -5244,12 +5301,12 @@
         "location": {
           "kind": "Listing field",
           "text": "Delhi",
-          "url": "https://jobviewtrack.com/v2/FKHuch89kwfHjJf93wdBk0KxmAIew2V0xdxKjgANVeuimQS9wjF6-ZgBl5Vlv3LpXydx0uIQseOxHV9zHGH-vIq53gPUUne9chW9-WOQNopW_a1uKJhfxuSh-1vkVyV8gymBrT8EcHnopvscojv6ykxWNRxMiiIGQO45FVCqL9nMMn5Llll-vSpOr_OQlQX-ma1QJxO9Ce1t7j4faFEp3g"
+          "url": "https://jobviewtrack.com/v2/38Je-iWcyulUV_qvjdwWR_xJzSew3KD9Do5VEqaS1iQySOGNQlTVWCHoGliDjtcWJ5985eNJU9M8544h23W5BkDXaui7QQ3DI5qu6DpOeV_xWTxWsj_-lh_OM1HbqkImOFJoVqKEBzOGDXzl35boUK7oF6Lv1lTAdlBZTlB1Bu7FPIc_4m985Z-4iCghbgC3KM7xNbtG_RDfddHy4-Skow"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-06",
-          "url": "https://jobviewtrack.com/v2/FKHuch89kwfHjJf93wdBk0KxmAIew2V0xdxKjgANVeuimQS9wjF6-ZgBl5Vlv3LpXydx0uIQseOxHV9zHGH-vIq53gPUUne9chW9-WOQNopW_a1uKJhfxuSh-1vkVyV8gymBrT8EcHnopvscojv6ykxWNRxMiiIGQO45FVCqL9nMMn5Llll-vSpOr_OQlQX-ma1QJxO9Ce1t7j4faFEp3g"
+          "url": "https://jobviewtrack.com/v2/38Je-iWcyulUV_qvjdwWR_xJzSew3KD9Do5VEqaS1iQySOGNQlTVWCHoGliDjtcWJ5985eNJU9M8544h23W5BkDXaui7QQ3DI5qu6DpOeV_xWTxWsj_-lh_OM1HbqkImOFJoVqKEBzOGDXzl35boUK7oF6Lv1lTAdlBZTlB1Bu7FPIc_4m985Z-4iCghbgC3KM7xNbtG_RDfddHy4-Skow"
         }
       },
       "posted_at": "2026-12-06",
@@ -5331,7 +5388,7 @@
       "title_match": "Related title",
       "region": "Delhi",
       "location": "New Delhi",
-      "url": "https://jobviewtrack.com/v2/5ZgfL80prExuE-Rd5JMt9fNnVEk8pg1BeEZrF-Owqr_3L4BOI1d1OqlJ2KReP2--saDVE9RMV5IuBtVheIkakoSLlu_fFv_ZBMQ5ke_5zpPj2arm9Oqw1jTVYOFTESPCu50yr_YXUvI1Ff5WtBoGpySR0A6UPSFH7QipkMBSGuSXSdwzUbvUhZ0oPPSzME1qS1X7cVitvzQYprp8LFzPoQ",
+      "url": "https://jobviewtrack.com/v2/O_5aWitqV0J7TJqYDtj3jIe8Yg3w_GYzj2VYeccSDsOoK7uv8L1Y1-2HMeYcxfncpnxQ-O6_pXysp2KKJ0DjNZOQ49lb3elgQ5lL_T4pSiJ7wrd-IhQsYcX4FE6YT3y_V7RBLXua56hFqDRP4ZcBIiOGkoR5jWgkU9ubeZcKnXFGulUlwRtz2TbbV_t8vfP8GjesUQ8kQQ_YI2f7vO4chw",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -5340,12 +5397,12 @@
         "location": {
           "kind": "Listing field",
           "text": "New Delhi",
-          "url": "https://jobviewtrack.com/v2/5ZgfL80prExuE-Rd5JMt9fNnVEk8pg1BeEZrF-Owqr_3L4BOI1d1OqlJ2KReP2--saDVE9RMV5IuBtVheIkakoSLlu_fFv_ZBMQ5ke_5zpPj2arm9Oqw1jTVYOFTESPCu50yr_YXUvI1Ff5WtBoGpySR0A6UPSFH7QipkMBSGuSXSdwzUbvUhZ0oPPSzME1qS1X7cVitvzQYprp8LFzPoQ"
+          "url": "https://jobviewtrack.com/v2/O_5aWitqV0J7TJqYDtj3jIe8Yg3w_GYzj2VYeccSDsOoK7uv8L1Y1-2HMeYcxfncpnxQ-O6_pXysp2KKJ0DjNZOQ49lb3elgQ5lL_T4pSiJ7wrd-IhQsYcX4FE6YT3y_V7RBLXua56hFqDRP4ZcBIiOGkoR5jWgkU9ubeZcKnXFGulUlwRtz2TbbV_t8vfP8GjesUQ8kQQ_YI2f7vO4chw"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-10",
-          "url": "https://jobviewtrack.com/v2/5ZgfL80prExuE-Rd5JMt9fNnVEk8pg1BeEZrF-Owqr_3L4BOI1d1OqlJ2KReP2--saDVE9RMV5IuBtVheIkakoSLlu_fFv_ZBMQ5ke_5zpPj2arm9Oqw1jTVYOFTESPCu50yr_YXUvI1Ff5WtBoGpySR0A6UPSFH7QipkMBSGuSXSdwzUbvUhZ0oPPSzME1qS1X7cVitvzQYprp8LFzPoQ"
+          "url": "https://jobviewtrack.com/v2/O_5aWitqV0J7TJqYDtj3jIe8Yg3w_GYzj2VYeccSDsOoK7uv8L1Y1-2HMeYcxfncpnxQ-O6_pXysp2KKJ0DjNZOQ49lb3elgQ5lL_T4pSiJ7wrd-IhQsYcX4FE6YT3y_V7RBLXua56hFqDRP4ZcBIiOGkoR5jWgkU9ubeZcKnXFGulUlwRtz2TbbV_t8vfP8GjesUQ8kQQ_YI2f7vO4chw"
         }
       },
       "posted_at": "2026-12-10",
@@ -5745,7 +5802,7 @@
       "title_match": "Related title",
       "region": "Gurgaon",
       "location": "Gurgaon, Haryana",
-      "url": "https://jobviewtrack.com/v2/JrUpfVAtDz5yqzFAx0sV2zpuIHZWjrfr6-8E58A_JtnBWXXmthSxk76vHR-VvBSYdQ7_hkKlUrWspov5eGlO8rkzehuC6eQD3K0O-1TwLmGa3v_cFhh9xNvdD43avGHazW3mkrzeI_aoxX9ax0jzDqUMdAsMP5F485LGkS6NnSoewPjKdANgv_XuLf_QvJCrtSeNdYclEAFjfrmZJWJ7Xw",
+      "url": "https://jobviewtrack.com/v2/YOtkdWTwdi_Z963se9FPwkfWTiTOGSlw5bbbR5OkCotdz9jwAOW8vll3hNX_uSOLIugcQrQNLbmLm2_S-2ykSoLR0fI3me5hCCJpbkQOdiIjFlTToCnBvra1oovmgtHccwkI4Rw-cB6XNs4P3ewK0rUyutb-uTddq2dTAApxdFyfcEyQbcraIbyE1LoKIZAhfL1HQGrkQB3Wd707iH39Tw",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -5754,12 +5811,12 @@
         "location": {
           "kind": "Listing field",
           "text": "Gurgaon, Haryana",
-          "url": "https://jobviewtrack.com/v2/JrUpfVAtDz5yqzFAx0sV2zpuIHZWjrfr6-8E58A_JtnBWXXmthSxk76vHR-VvBSYdQ7_hkKlUrWspov5eGlO8rkzehuC6eQD3K0O-1TwLmGa3v_cFhh9xNvdD43avGHazW3mkrzeI_aoxX9ax0jzDqUMdAsMP5F485LGkS6NnSoewPjKdANgv_XuLf_QvJCrtSeNdYclEAFjfrmZJWJ7Xw"
+          "url": "https://jobviewtrack.com/v2/YOtkdWTwdi_Z963se9FPwkfWTiTOGSlw5bbbR5OkCotdz9jwAOW8vll3hNX_uSOLIugcQrQNLbmLm2_S-2ykSoLR0fI3me5hCCJpbkQOdiIjFlTToCnBvra1oovmgtHccwkI4Rw-cB6XNs4P3ewK0rUyutb-uTddq2dTAApxdFyfcEyQbcraIbyE1LoKIZAhfL1HQGrkQB3Wd707iH39Tw"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-09",
-          "url": "https://jobviewtrack.com/v2/JrUpfVAtDz5yqzFAx0sV2zpuIHZWjrfr6-8E58A_JtnBWXXmthSxk76vHR-VvBSYdQ7_hkKlUrWspov5eGlO8rkzehuC6eQD3K0O-1TwLmGa3v_cFhh9xNvdD43avGHazW3mkrzeI_aoxX9ax0jzDqUMdAsMP5F485LGkS6NnSoewPjKdANgv_XuLf_QvJCrtSeNdYclEAFjfrmZJWJ7Xw"
+          "url": "https://jobviewtrack.com/v2/YOtkdWTwdi_Z963se9FPwkfWTiTOGSlw5bbbR5OkCotdz9jwAOW8vll3hNX_uSOLIugcQrQNLbmLm2_S-2ykSoLR0fI3me5hCCJpbkQOdiIjFlTToCnBvra1oovmgtHccwkI4Rw-cB6XNs4P3ewK0rUyutb-uTddq2dTAApxdFyfcEyQbcraIbyE1LoKIZAhfL1HQGrkQB3Wd707iH39Tw"
         }
       },
       "posted_at": "2026-12-09",
@@ -5843,7 +5900,7 @@
       "title_match": "Target title",
       "region": "Noida",
       "location": "Noida, Uttar Pradesh",
-      "url": "https://jobviewtrack.com/v2/wnKeovjIIQHlQBb9AmcJOJT3rQXsg8JK49LpSUel3rW5QlTx5WBc1IOfoTtxrPJSDwU04o_qi6oqaNsgTT8a3W0K-C0BaAVf93p5bk1rmN2b-oma2FfW4OiqkBhb8OpuX5BLPuvhFA9vLdrkEXNPDo6vXPKg8X_0Uqh3VVD30bvnUqmMAnzRavukyUXLutwZFV6XXOIWBQ88WiQkjzMnhw",
+      "url": "https://jobviewtrack.com/v2/fA6A8Pfpqoluo47S02EyeNhyM50tLQn8kSC-ERkj-3IN8-LLhqxSXbkYtxBUV7Wp6Gbr-G3dVysVM-APWmHuiDcWALDF2LQ4LA3eN3WEW0jDY1uNlXss9PGL7PWVUcSH5h9HY5GbTN8hA3WkKF8AjJ6ijTMI8LW-mIcp_ivq0jZVFuRFCzJi8lgfKLr_Wfwb6RJQBUrn03B1TMEURakhmA",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -5852,12 +5909,12 @@
         "location": {
           "kind": "Listing field",
           "text": "Noida, Uttar Pradesh",
-          "url": "https://jobviewtrack.com/v2/wnKeovjIIQHlQBb9AmcJOJT3rQXsg8JK49LpSUel3rW5QlTx5WBc1IOfoTtxrPJSDwU04o_qi6oqaNsgTT8a3W0K-C0BaAVf93p5bk1rmN2b-oma2FfW4OiqkBhb8OpuX5BLPuvhFA9vLdrkEXNPDo6vXPKg8X_0Uqh3VVD30bvnUqmMAnzRavukyUXLutwZFV6XXOIWBQ88WiQkjzMnhw"
+          "url": "https://jobviewtrack.com/v2/fA6A8Pfpqoluo47S02EyeNhyM50tLQn8kSC-ERkj-3IN8-LLhqxSXbkYtxBUV7Wp6Gbr-G3dVysVM-APWmHuiDcWALDF2LQ4LA3eN3WEW0jDY1uNlXss9PGL7PWVUcSH5h9HY5GbTN8hA3WkKF8AjJ6ijTMI8LW-mIcp_ivq0jZVFuRFCzJi8lgfKLr_Wfwb6RJQBUrn03B1TMEURakhmA"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-10",
-          "url": "https://jobviewtrack.com/v2/wnKeovjIIQHlQBb9AmcJOJT3rQXsg8JK49LpSUel3rW5QlTx5WBc1IOfoTtxrPJSDwU04o_qi6oqaNsgTT8a3W0K-C0BaAVf93p5bk1rmN2b-oma2FfW4OiqkBhb8OpuX5BLPuvhFA9vLdrkEXNPDo6vXPKg8X_0Uqh3VVD30bvnUqmMAnzRavukyUXLutwZFV6XXOIWBQ88WiQkjzMnhw"
+          "url": "https://jobviewtrack.com/v2/fA6A8Pfpqoluo47S02EyeNhyM50tLQn8kSC-ERkj-3IN8-LLhqxSXbkYtxBUV7Wp6Gbr-G3dVysVM-APWmHuiDcWALDF2LQ4LA3eN3WEW0jDY1uNlXss9PGL7PWVUcSH5h9HY5GbTN8hA3WkKF8AjJ6ijTMI8LW-mIcp_ivq0jZVFuRFCzJi8lgfKLr_Wfwb6RJQBUrn03B1TMEURakhmA"
         }
       },
       "posted_at": "2026-12-10",
@@ -5987,7 +6044,7 @@
       "title_match": "Target title",
       "region": "Noida",
       "location": "Noida, Uttar Pradesh",
-      "url": "https://jobviewtrack.com/v2/fEizsu-jh3sEnnCyDx-KD3B77IrW-LzhFEPs4gJdlYYKQwTGZIIJ1IA6ZUzJ43f5v1RHa1gsJnbKGPzWsRQsgrm_hS9ro0Da-9KpH3FmBxLTjBk5Zep-gDstzCxsWc-W50WT6udj8rmsgARtRmMmx3XrDP3HqyDpGD-F0mxmxkQLUYSME4utbmByNpoXryiTA-D6YsT7E-EngRBUvYd_tQ",
+      "url": "https://jobviewtrack.com/v2/_PWhlQZu1GGoculzVKDOSVduVYl5xOLi6cj19SP_p078Trcpg6upcayM2dS0lE0QxiUatMDILpXsqGQSZOHO4PhezcubKGtA8ktt7aXUr1YXux09q13aBGnUCre49eWN0jyAePKmMa4okF8JZSIBTQcD4PQMlbjH757jzj1cqD2v_ip8ftbRciIDDeSAzYmXRMQBjyDDhI-0EDiBdEv0VQ",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -5996,12 +6053,12 @@
         "location": {
           "kind": "Listing field",
           "text": "Noida, Uttar Pradesh",
-          "url": "https://jobviewtrack.com/v2/fEizsu-jh3sEnnCyDx-KD3B77IrW-LzhFEPs4gJdlYYKQwTGZIIJ1IA6ZUzJ43f5v1RHa1gsJnbKGPzWsRQsgrm_hS9ro0Da-9KpH3FmBxLTjBk5Zep-gDstzCxsWc-W50WT6udj8rmsgARtRmMmx3XrDP3HqyDpGD-F0mxmxkQLUYSME4utbmByNpoXryiTA-D6YsT7E-EngRBUvYd_tQ"
+          "url": "https://jobviewtrack.com/v2/_PWhlQZu1GGoculzVKDOSVduVYl5xOLi6cj19SP_p078Trcpg6upcayM2dS0lE0QxiUatMDILpXsqGQSZOHO4PhezcubKGtA8ktt7aXUr1YXux09q13aBGnUCre49eWN0jyAePKmMa4okF8JZSIBTQcD4PQMlbjH757jzj1cqD2v_ip8ftbRciIDDeSAzYmXRMQBjyDDhI-0EDiBdEv0VQ"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-08",
-          "url": "https://jobviewtrack.com/v2/fEizsu-jh3sEnnCyDx-KD3B77IrW-LzhFEPs4gJdlYYKQwTGZIIJ1IA6ZUzJ43f5v1RHa1gsJnbKGPzWsRQsgrm_hS9ro0Da-9KpH3FmBxLTjBk5Zep-gDstzCxsWc-W50WT6udj8rmsgARtRmMmx3XrDP3HqyDpGD-F0mxmxkQLUYSME4utbmByNpoXryiTA-D6YsT7E-EngRBUvYd_tQ"
+          "url": "https://jobviewtrack.com/v2/_PWhlQZu1GGoculzVKDOSVduVYl5xOLi6cj19SP_p078Trcpg6upcayM2dS0lE0QxiUatMDILpXsqGQSZOHO4PhezcubKGtA8ktt7aXUr1YXux09q13aBGnUCre49eWN0jyAePKmMa4okF8JZSIBTQcD4PQMlbjH757jzj1cqD2v_ip8ftbRciIDDeSAzYmXRMQBjyDDhI-0EDiBdEv0VQ"
         }
       },
       "posted_at": "2026-12-08",
