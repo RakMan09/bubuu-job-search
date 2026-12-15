@@ -46,14 +46,17 @@ def fetch(search: SearchConfig, source_config: dict) -> list[Job]:
     sites = source_config.get("sites", ["indeed", "linkedin", "google", "naukri"])
     locations = source_config.get("locations") or [source_config.get("location", "Bangalore, India")]
     results_wanted = int(source_config.get("results_wanted", 30))
+    site_limits = source_config.get("site_results_wanted", {})
     hours_old = source_config.get("hours_old")
     country_indeed = source_config.get("country_indeed", "india")
     fetch_desc = bool(source_config.get("linkedin_fetch_description", True))
     queries = source_config.get("queries") or _default_queries(search)
 
-    combos = [(loc, term) for loc in locations for term in queries]
+    remote_location = source_config.get("remote_location", "India")
     remote_queries = source_config.get("remote_queries", [])
-    combos = [(source_config.get("remote_location", "India"), term) for term in remote_queries] + combos
+    combos = [(remote_location, term, True) for term in remote_queries]
+    combos.extend((loc, term, False) for loc in locations for term in queries)
+    linkedin_remote = source_config.get("linkedin_remote_filter", False)
     total = len(combos)
     log.info("jobspy: %d queries across %d cities x %d sites (this is the slow part)...",
              total, len(locations), len(sites))
@@ -82,7 +85,7 @@ def fetch(search: SearchConfig, source_config: dict) -> list[Job]:
             paused.add(site)
             log.warning("Skipping %s for the rest of this scan after repeated errors.", site)
 
-    for i, (location, term) in enumerate(combos, 1):
+    for i, (location, term, remote_query) in enumerate(combos, 1):
         if not set(sites) - paused:
             log.warning("No JobSpy boards remain available for this scan.")
             break
@@ -93,21 +96,26 @@ def fetch(search: SearchConfig, source_config: dict) -> list[Job]:
             continue
         pct = int(i * 100 / total)
         log.info("jobspy %d/%d (%d%%): searching %r in %s ...", i, total, pct, term, location)
-        groups = (
-            ([site for site in active_sites if site not in summary_only], fetch_desc),
-            ([site for site in active_sites if site in summary_only], False),
-        )
+        groups: dict[tuple[bool, int, bool], list[str]] = {}
+        # Keep each board's result budget and filters separate while batching
+        # boards that can share the same JobSpy call.
+        for site in sorted(active_sites, key=lambda name: (name in summary_only, name != "linkedin")):
+            options = (
+                fetch_desc and site not in summary_only,
+                int(site_limits.get(site, results_wanted)),
+                bool(linkedin_remote and remote_query and site == "linkedin"),
+            )
+            groups.setdefault(options, []).append(site)
         added = 0
-        for boards, fetch_details in groups:
-            if not boards:
-                continue
+        for (fetch_details, limit, remote_only), boards in groups.items():
             try:
                 df = scrape_jobs(
                     site_name=boards,
                     search_term=term,
                     location=location,
                     google_search_term=f"{term} jobs in {location}" + ("" if location == "India" else ", India"),
-                    results_wanted=results_wanted,
+                    results_wanted=limit,
+                    is_remote=remote_only,
                     hours_old=hours_old,
                     country_indeed=country_indeed,
                     fetch_description=fetch_details,
@@ -134,7 +142,9 @@ def fetch(search: SearchConfig, source_config: dict) -> list[Job]:
                 jobs.append(job)
                 added += 1
         log.info("  jobspy %d/%d: +%d postings (%d total so far)", i, total, added, len(jobs))
-    log.info("jobspy: done — %d postings collected.", len(jobs))
+    totals = Counter(job.source.removeprefix("jobspy:") for job in jobs)
+    log.info("jobspy: %d unique raw postings (%s).", len(jobs),
+             ", ".join(f"{site}: {totals[site]}" for site in sites))
     return jobs
 
 

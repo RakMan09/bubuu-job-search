@@ -547,7 +547,14 @@ def snapshot(raw: list[Job], config: Config, watchlist: list[dict] | None = None
             rows[identity(row)] = row
 
     def quality(row: dict) -> tuple:
-        return bool(row.get("employer_watch")), row["pay_confirmed"], row["working_days"] is not None, len(row["expectations"]), match_quality(row)
+        return (
+            bool(row.get("employer_watch")),
+            row["source"] == "linkedin",
+            row["pay_confirmed"],
+            row["working_days"] is not None,
+            len(row["expectations"]),
+            match_quality(row),
+        )
 
     fresh = {}
     for job in raw:

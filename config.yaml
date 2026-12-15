@@ -76,13 +76,15 @@ sources:
     country_indeed: india
     remote_queries: [remote HR, remote Recruiter, remote Talent Acquisition, remote People Operations, remote EAP Counsellor, remote EAP Counselor, remote Learning and Development, remote Employee Engagement]
     results_wanted: 12
+    site_results_wanted: {linkedin: 20, naukri: 6}
+    linkedin_remote_filter: true
     hours_old: 168
     linkedin_fetch_description: true
     # Disable a repeatedly blocked board for the rest of this scan. The next
     # scheduled scan starts fresh.
     max_consecutive_errors: 3
     summary_only_sites: [naukri]
-    stop_on_rate_limit_sites: [naukri]
+    stop_on_rate_limit_sites: [linkedin, naukri]
     site_queries:
       naukri: [HR Executive, HR Recruiter, Recruiter, Talent Acquisition Specialist, HR Generalist, HR Intern, EAP Counsellor, Learning & Development Executive, remote HR, remote Recruiter, remote Talent Acquisition, remote EAP Counsellor]
     related_queries: [EAP Counselor, "L&D Executive", HR Operations Associate, Talent Sourcer]

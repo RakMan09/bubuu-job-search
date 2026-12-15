@@ -76,3 +76,16 @@ def test_direct_url_keeps_confirmed_pay_from_same_opening(tmp_path):
     assert rows[0]["pay_confirmed"] and rows[0]["working_days"] == 5
     assert rows[0]["evidence"]["pay"]["url"] == portal.url
     assert rows[0]["evidence"]["experience"]["url"] == portal.url
+
+
+def test_linkedin_link_wins_over_naukri_with_richer_pay(tmp_path):
+    config = load_config(CONFIG)
+    config.raw["hr"]["snapshot"] = str(tmp_path / "jobs.json")
+    linkedin = Job("jobspy:linkedin", "HR Recruiter", "Employer", "https://www.linkedin.com/jobs/view/123", "Delhi")
+    naukri = Job("jobspy:naukri", "HR Recruiter", "Employer Pvt Ltd", "https://www.naukri.com/job-listings-123",
+                 "Delhi", "Take-home INR 45,000 per month. One year of experience required.")
+    path = snapshot([naukri, linkedin], config)
+    rows = json.loads(path.read_text())["jobs"]
+    assert len(rows) == 1 and rows[0]["source"] == "linkedin"
+    assert rows[0]["url"] == linkedin.url and rows[0]["pay_confirmed"]
+    assert rows[0]["evidence"]["pay"]["url"] == naukri.url

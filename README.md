@@ -67,7 +67,9 @@ Listing labels update from today's calendar date in India. The exact date and av
 
 The direct-board adapter searches LinkedIn, Indeed, Naukri, Google Jobs and Glassdoor. Optional API access uses `ADZUNA_APP_ID` and `ADZUNA_APP_KEY`, `RAPIDAPI_KEY` for JSearch, `JOOBLE_API_KEY`, or `CAREERJET_AFFID`. Set them in the terminal environment when available. RSS/Atom feeds can be added in `config.yaml`. Sources can rate-limit or omit fields, and some require permission or an API subscription. Use each source through access that permits automated retrieval and publication.
 
-Naukri uses a smaller set of search terms and skips individual detail requests. If JobSpy reports restricted access, Naukri pauses for the rest of the scan while other boards continue. Exact matching listings can retain pay, schedule and other evidence from earlier fuller responses.
+The runner requests up to 20 LinkedIn results per search and uses LinkedIn's remote filter on the India-wide remote queries. Naukri uses a smaller set of search terms, requests up to six results per search, and skips individual detail requests. If either board reports restricted access, it pauses for the rest of the scan while the other sources continue. The run log shows unique raw counts by board.
+
+For duplicate openings, verified employer feeds have first choice of link, followed by LinkedIn. The dashboard can still retain stronger pay or other evidence from another copy. Use the **Source** filter to see LinkedIn listings only. LinkedIn's documented Job Posting API is for authorized partners publishing jobs. For more first-party coverage, use [LinkedIn job alerts](https://www.linkedin.com/help/linkedin/answer/a511279) for each combination of role family and location.
 
 ### Employer watchlist
 
