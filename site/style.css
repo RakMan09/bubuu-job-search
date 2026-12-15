@@ -132,3 +132,13 @@ footer { padding-block: 1.1rem 2rem; font-size: .9rem; }
 .posting-window output { color: var(--green); }
 .posting-window input { width: 100%; margin: 0; accent-color: var(--green); }
 .posting-window small { color: var(--muted); }
+
+.review-badge { color: var(--green); font-weight: 700; }
+.review-warning { color: #89520a; }
+.review-candidate { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem 1rem; margin: 0; padding: .65rem .25rem; border-top: 1px solid var(--border); }
+.review-candidate label { display: flex; gap: .5rem; align-items: baseline; }
+.review-candidate small { grid-column: 1 / -1; }
+.review-diff { margin: .5rem 0; }
+.review-diff dt { font-weight: 700; }
+.review-diff dd { margin: 0 0 .9rem; }
+#review-import { max-width: 100%; }

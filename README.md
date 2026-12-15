@@ -35,7 +35,7 @@ Open [the local preview](http://127.0.0.1:8765). To rebuild the preview from you
 
 ## Private tracker and LinkedIn saved posts
 
-The public dashboard has four tabs. **Jobs** includes collapsible role families, a status filter, notes, and optional reasons for skipping roles. **Saved posts** is an outreach list. **Follow-ups** schedules reminders from a date and time and highlights today's and overdue items on the dashboard. Mark each reminder done to advance its schedule. **Settings** saves the search titles, pay thresholds, and job-edit sync interval.
+The public dashboard has Jobs, Review, Saved posts, Follow-ups, and Settings tabs. **Jobs** includes collapsible role families, a status filter, notes, and optional reasons for skipping roles. **Saved posts** is an outreach list. **Follow-ups** schedules reminders from a date and time and highlights today's and overdue items on the dashboard. Mark each reminder done to advance its schedule. **Settings** saves the search titles, pay thresholds, and job-edit sync interval.
 
 1. Create a [fine-grained GitHub token](https://github.com/settings/personal-access-tokens/new) restricted to the private repository `RakMan09/bubuu-job-tracker-data`. Under repository permissions, choose **Contents: Read and write**.
 2. In [dashboard Settings](https://rakman09.github.io/bubuu-job-search/#settings), paste the token and select **Connect**. Repeat in each browser session where you want to access the private tracker. Job edits sync in batches every 15 minutes by default while connected. Use **Sync now** before closing the browser to push pending job edits immediately. Unsent edits stay queued on that device. Settings, post removals, and follow-up edits sync immediately while connected.
@@ -43,6 +43,14 @@ The public dashboard has four tabs. **Jobs** includes collapsible role families,
 4. On the search Mac, sign in to `gh` with access to the private repo or set `JOB_TRACKER_READ_TOKEN` to a token with **Contents: Read** for that repo. The runner loads saved search titles and pay settings at the beginning of each scan. If GitHub is unavailable, it uses the local configuration. Leave Jooble and Adzuna credentials in the runner's terminal environment.
 
 Private records go directly to the private tracker repository, including when the search Mac is off. Connected dashboard tabs load the latest private data on open or return to focus. The extension uses a Chrome service worker, keeps only unsent posts locally, and retries queued posts while connected. Tokens stay in the browser or extension session. Follow-up reminders appear in the open dashboard and use the browser's local time. Git history in the private repository retains prior versions. Structured skip reasons lower the match score of similar jobs within the role family. The adjusted score breaks ties in posting time. An optional free-text reason applies only to the same employer and role.
+
+## Review extracted job details
+
+1. Open **Review**. The queue flags missing experience, unclear workweeks, and missing or unverified take-home pay. You can also send any job to this queue with **Review** on its listing.
+2. Select up to 12 jobs and download `job-review.json`. Attach it in ChatGPT and use **Copy review prompt**. The packet includes listing links, original extracted fields, and saved source excerpts. For blocked pages, paste the relevant job-description text directly into the review chat if you have access to it.
+3. Download the returned `job-review-results.json` and import it in **Review**. The dashboard validates listing IDs, supported fields, and evidence URLs. Open each evidence link to check the quote, select the approved results, and click **Apply approved results**.
+
+Approved corrections update the connected dashboard's pay, experience, workweek, responsibilities, employment type, and relevant match scores. Listings found to exceed a screening criterion remain visible with a warning so you can verify the change. Review data syncs through the private tracker repository. The public feed serves the original extraction. The next search run saves approved before-and-after evidence in `output/hr/review-feedback.json` for testing extractor improvements. The review does not automatically rewrite extraction rules.
 
 ## How listings are ranked
 

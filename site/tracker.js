@@ -78,10 +78,15 @@ globalThis.JobTracker = (() => {
   }
 
   function save(collection, key, values, immediate = false) {
+    return saveBatch(collection, [[key, values]], immediate);
+  }
+
+  function saveBatch(collection, entries, immediate = false) {
     try {
       lastStamp = Math.max(Date.now(), lastStamp + 1);
-      const operation = service.patch(collection, key, values, new Date(lastStamp).toISOString());
-      localStorage.setItem(queueKey, JSON.stringify(service.compact([...pending(), operation])));
+      const stamp = new Date(lastStamp).toISOString();
+      const operations = entries.map(([key, values]) => service.patch(collection, key, values, stamp));
+      localStorage.setItem(queueKey, JSON.stringify(service.compact([...pending(), ...operations])));
     } catch {
       say("This browser could not save the change. Check browser storage and try again.");
       return false;
@@ -334,7 +339,7 @@ globalThis.JobTracker = (() => {
     reminders.hidden = today.length === 0;
     reminders.replaceChildren(...(today.length ? [element("h2", "Today and overdue"),
       ...today.map(([key, entry]) => followCard(key, entry, true))] : []));
-    const history = Object.entries(view.jobs).filter(([key]) => !activeJobs.has(key));
+    const history = Object.entries(view.jobs).filter(([key, entry]) => entry.title && !activeJobs.has(key));
     id("tracked-history").hidden = history.length === 0;
     id("tracked-list").replaceChildren(...history.map(([, entry]) => {
       const card = element("article", "", "tracker-card");
@@ -350,7 +355,7 @@ globalThis.JobTracker = (() => {
   }
 
   function showRoute() {
-    const panels = ["jobs", "posts", "followups", "settings"];
+    const panels = ["jobs", "review", "posts", "followups", "settings"];
     const requested = location.hash.slice(1);
     const active = panels.includes(requested) ? requested : "jobs";
     for (const panel of panels) {
@@ -402,7 +407,9 @@ globalThis.JobTracker = (() => {
   say(token() ? "Connecting to private tracker…" : "Connect in Settings to sync your private tracker.");
   if (token()) synchronize();
 
-  return {jobButton, matchesStatus, score, setCatalog(snapshot) {
+  return {jobButton, matchesStatus, score, jobKey, jobRecord: job => view.jobs[jobKey(job)] || {},
+    saveReview: entries => saveBatch("jobs", entries, true),
+    setCatalog(snapshot) {
     catalog = snapshot;
     activeJobs = new Set(snapshot.jobs.map(jobKey));
     renderTracker();

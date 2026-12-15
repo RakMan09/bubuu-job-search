@@ -1,4 +1,4 @@
-"""Load only search settings from the private dashboard tracker."""
+"""Read private tracker search settings and prepare extractor feedback locally."""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ import subprocess
 import requests
 
 from .config import Config
+from .review_feedback import write as write_review_feedback
 
 REPO = "RakMan09/bubuu-job-tracker-data"
 log = logging.getLogger(__name__)
@@ -52,6 +53,13 @@ def load(config: Config) -> None:
             log.info("Loaded private dashboard search settings.")
     except (OSError, ValueError, AttributeError, KeyError, TypeError, subprocess.SubprocessError, requests.RequestException):
         log.warning("Private dashboard settings unavailable. Using config.yaml.")
+        return
+
+    try:
+        if count := write_review_feedback(data):
+            log.info("Saved %d approved review discrepancies for local extractor evaluation.", count)
+    except (OSError, ValueError, AttributeError, KeyError, TypeError):
+        log.warning("Could not update local extractor review feedback.")
 
 
 def apply(config: Config, settings: dict) -> None:
