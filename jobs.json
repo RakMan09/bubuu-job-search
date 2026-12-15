@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-14T21:01:49+00:00",
+  "updated_at": "2026-12-15T00:01:33+00:00",
   "minimum_take_home": 35000,
   "six_day_minimum_take_home": 50000,
   "sources": {
     "adzuna": 936,
-    "careerjet": 1343,
-    "glassdoor": 336,
-    "indeed": 338,
+    "careerjet": 1349,
+    "glassdoor": 325,
+    "indeed": 329,
     "lever:lyrahealth": 1,
     "lever:paytm": 9,
     "lever:paytmpayments": 6,
-    "linkedin": 17,
-    "naukri": 248,
+    "linkedin": 12,
+    "naukri": 247,
     "workable:intellecthq": 1
   },
   "employer_watchlist": [
@@ -21,7 +21,7 @@
       "category": "EAP & wellbeing",
       "provider": "lever",
       "status": "checked",
-      "checked_at": "2026-12-14T21:01:44+00:00",
+      "checked_at": "2026-12-15T00:01:05+00:00",
       "listings": 400,
       "matches": 0
     },
@@ -31,7 +31,7 @@
       "category": "EAP & wellbeing",
       "provider": "workable",
       "status": "checked",
-      "checked_at": "2026-12-14T21:01:44+00:00",
+      "checked_at": "2026-12-15T00:01:05+00:00",
       "listings": 398,
       "matches": 0
     },
@@ -121,7 +121,7 @@
       "category": "NCR employers",
       "provider": "lever",
       "status": "checked",
-      "checked_at": "2026-12-14T21:01:44+00:00",
+      "checked_at": "2026-12-15T00:01:05+00:00",
       "listings": 191,
       "matches": 2
     },
@@ -131,7 +131,7 @@
       "category": "NCR employers",
       "provider": "lever",
       "status": "checked",
-      "checked_at": "2026-12-14T21:01:44+00:00",
+      "checked_at": "2026-12-15T00:01:05+00:00",
       "listings": 1194,
       "matches": 0
     },
@@ -518,7 +518,7 @@
         "experience": 20,
         "location": 9
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "HR Officer(Male)",
@@ -695,7 +695,7 @@
         "experience": 20,
         "location": 9
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "Talent Acquisition Specialist -USA",
@@ -1399,7 +1399,7 @@
         "experience": 20,
         "location": 6
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "Us It Recruiter (W2/Direct Clients)",
@@ -1458,7 +1458,7 @@
         "experience": 20,
         "location": 6
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "Hiring For IT Recruiter (International Hiring Experience _ Noida )",
@@ -1812,7 +1812,7 @@
         "experience": 20,
         "location": 9
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "Hiring US IT Recruiter (Only Male) - Noida",
@@ -1930,7 +1930,7 @@
         "experience": 20,
         "location": 6
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "Technical Recruiter / Talent Acquisition",
@@ -1989,7 +1989,7 @@
         "experience": 20,
         "location": 6
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "Human Resource Recruiter",
@@ -2328,64 +2328,6 @@
       "last_seen": "2026-12-14"
     },
     {
-      "title": "Recruiter (Contractual - 3 Months)",
-      "company": "MSX International",
-      "role": "Recruiter",
-      "role_family": "Recruiting & Talent Acquisition",
-      "title_match": "Target title",
-      "region": "Remote",
-      "location": "HR, India",
-      "url": "https://in.indeed.com/viewjob?jk=2b492e8fcae7846d",
-      "source": "indeed",
-      "adzuna_attribution": false,
-      "employer_watch": "",
-      "employment_type": "",
-      "evidence": {
-        "location": {
-          "kind": "Listing field",
-          "text": "HR, India",
-          "url": "https://in.indeed.com/viewjob?jk=2b492e8fcae7846d"
-        },
-        "posted_at": {
-          "kind": "Listing field",
-          "text": "2026-12-08",
-          "url": "https://in.indeed.com/viewjob?jk=2b492e8fcae7846d"
-        },
-        "work_mode": {
-          "kind": "Listing field",
-          "text": "Remote",
-          "url": "https://in.indeed.com/viewjob?jk=2b492e8fcae7846d"
-        },
-        "experience": {
-          "kind": "Posting text",
-          "text": "* 1-5 years of recruitment experience.",
-          "url": "https://in.indeed.com/viewjob?jk=2b492e8fcae7846d"
-        }
-      },
-      "posted_at": "2026-12-08",
-      "pay": null,
-      "pay_text": "",
-      "pay_confirmed": false,
-      "working_days": null,
-      "schedule": "",
-      "experience": 1.0,
-      "experience_max": 5.0,
-      "experience_open": false,
-      "experience_band": "one",
-      "expectations": [
-        "Earn lasting customer loyalty and reinvent the retail experience.",
-        "Optimize sales performance, parts management, and repair compliance."
-      ],
-      "score": 43,
-      "score_breakdown": {
-        "pay": 0,
-        "workweek": 8,
-        "experience": 20,
-        "location": 15
-      },
-      "last_seen": "2026-12-14"
-    },
-    {
       "title": "Talent Acquisition Intern - Work From Home Apply Now!!!!",
       "company": "Oxygent Consulting Services",
       "role": "HR Intern",
@@ -2566,7 +2508,7 @@
       "title_match": "Target title",
       "region": "Gurgaon",
       "location": "Gurgaon, Haryana",
-      "url": "https://jobviewtrack.com/v2/rU7S4cPZEqSG0Y2hCs0dY1-vEk-lYZE0pdg-K19nCe9zxLZ9bl_EWiKMJ-uH9X6c8CQSIoethuXh1oxDfq2M9y2cizaVOLPuzldOUZrWhS62Rcf_GILOC2LKU3VdtggHWKjpVV69RIL8JdEEeG3QhWOsbDMyklkGkX7mgYQuS-NmzjifbWdLT_WNTtDgZ2mfbzK8LV1XswjJSLTRBBeBQg",
+      "url": "https://jobviewtrack.com/v2/eSQtTF1GqxdXh4tiOMGu4nCENIVZFXni7-5lfz80Bfi7afZxPquE7n8glCPNMsbo3zRqpZdnAen0dXSa5xHD2p4Niah92o8IzDN1sGHaJAHluJorgNYCVn4e_AcLWg_tJu_5_zEDTJzpz2Sr2PntPcIR2k-jJfCHJiCVWZcuZy4aO3-95L2FsKHwVUdW4Yhvc1zM27WbzRzqxpQg8dFNRQ",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -2575,17 +2517,17 @@
         "location": {
           "kind": "Listing field",
           "text": "Gurgaon, Haryana",
-          "url": "https://jobviewtrack.com/v2/rU7S4cPZEqSG0Y2hCs0dY1-vEk-lYZE0pdg-K19nCe9zxLZ9bl_EWiKMJ-uH9X6c8CQSIoethuXh1oxDfq2M9y2cizaVOLPuzldOUZrWhS62Rcf_GILOC2LKU3VdtggHWKjpVV69RIL8JdEEeG3QhWOsbDMyklkGkX7mgYQuS-NmzjifbWdLT_WNTtDgZ2mfbzK8LV1XswjJSLTRBBeBQg"
+          "url": "https://jobviewtrack.com/v2/eSQtTF1GqxdXh4tiOMGu4nCENIVZFXni7-5lfz80Bfi7afZxPquE7n8glCPNMsbo3zRqpZdnAen0dXSa5xHD2p4Niah92o8IzDN1sGHaJAHluJorgNYCVn4e_AcLWg_tJu_5_zEDTJzpz2Sr2PntPcIR2k-jJfCHJiCVWZcuZy4aO3-95L2FsKHwVUdW4Yhvc1zM27WbzRzqxpQg8dFNRQ"
         },
         "pay": {
           "kind": "Listing field",
           "text": "Rs.600000 - 800000 per year",
-          "url": "https://jobviewtrack.com/v2/rU7S4cPZEqSG0Y2hCs0dY1-vEk-lYZE0pdg-K19nCe9zxLZ9bl_EWiKMJ-uH9X6c8CQSIoethuXh1oxDfq2M9y2cizaVOLPuzldOUZrWhS62Rcf_GILOC2LKU3VdtggHWKjpVV69RIL8JdEEeG3QhWOsbDMyklkGkX7mgYQuS-NmzjifbWdLT_WNTtDgZ2mfbzK8LV1XswjJSLTRBBeBQg"
+          "url": "https://jobviewtrack.com/v2/eSQtTF1GqxdXh4tiOMGu4nCENIVZFXni7-5lfz80Bfi7afZxPquE7n8glCPNMsbo3zRqpZdnAen0dXSa5xHD2p4Niah92o8IzDN1sGHaJAHluJorgNYCVn4e_AcLWg_tJu_5_zEDTJzpz2Sr2PntPcIR2k-jJfCHJiCVWZcuZy4aO3-95L2FsKHwVUdW4Yhvc1zM27WbzRzqxpQg8dFNRQ"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-10",
-          "url": "https://jobviewtrack.com/v2/rU7S4cPZEqSG0Y2hCs0dY1-vEk-lYZE0pdg-K19nCe9zxLZ9bl_EWiKMJ-uH9X6c8CQSIoethuXh1oxDfq2M9y2cizaVOLPuzldOUZrWhS62Rcf_GILOC2LKU3VdtggHWKjpVV69RIL8JdEEeG3QhWOsbDMyklkGkX7mgYQuS-NmzjifbWdLT_WNTtDgZ2mfbzK8LV1XswjJSLTRBBeBQg"
+          "url": "https://jobviewtrack.com/v2/eSQtTF1GqxdXh4tiOMGu4nCENIVZFXni7-5lfz80Bfi7afZxPquE7n8glCPNMsbo3zRqpZdnAen0dXSa5xHD2p4Niah92o8IzDN1sGHaJAHluJorgNYCVn4e_AcLWg_tJu_5_zEDTJzpz2Sr2PntPcIR2k-jJfCHJiCVWZcuZy4aO3-95L2FsKHwVUdW4Yhvc1zM27WbzRzqxpQg8dFNRQ"
         }
       },
       "posted_at": "2026-12-10",
@@ -2610,7 +2552,7 @@
         "experience": 4,
         "location": 9
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "HR Executive - Delhi Jobs",
@@ -2663,7 +2605,7 @@
         "experience": 20,
         "location": 12
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "HR Recruiter | Any Industry | Janakpuri, Delhi",
@@ -3052,7 +2994,7 @@
         "experience": 4,
         "location": 9
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "Talent Acquisition Specialist",
@@ -3109,7 +3051,7 @@
         "experience": 4,
         "location": 6
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "HR Recruiter",
@@ -3233,7 +3175,7 @@
         "experience": 20,
         "location": 0
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "IT Recruiter / Talent Acquisition",
@@ -3283,7 +3225,7 @@
         "experience": 20,
         "location": 9
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "Human Resource Recruiter",
@@ -3333,7 +3275,7 @@
         "experience": 20,
         "location": 9
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "Talent Acquisition Specialist",
@@ -3731,7 +3673,7 @@
         "experience": 20,
         "location": 9
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "Human Resources Intern",
@@ -3779,7 +3721,7 @@
         "experience": 20,
         "location": 9
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "Recruiter",
@@ -4042,7 +3984,7 @@
       "title_match": "Target title",
       "region": "Noida",
       "location": "Noida, Uttar Pradesh",
-      "url": "https://jobviewtrack.com/v2/VowY094LTj8p5d1iVCFc25MabSB4kU_z_jD-MbMxn6c0AmgV_ytwH4hfBQZFrkB_sw_05UaTVyKqzc4Wy5t4-f2vlJyReNxajtW6SzFKYBiclTQitTxmBCsYuflEcoFe9UuQiWGSPMKiPHl435fMFQm5GdDAsIxEKgeggLOQ_8ZtT2AH1jxzCfMVITuAhQ4Qz6LCovHoAN_u1MPF3Wqlfw",
+      "url": "https://jobviewtrack.com/v2/Scx_GPtrwyXABqd-ErHQnK2Piu6LWG-4LrAz0QQLowSws_aJcyF6cyMtLffH6u2kmtEqfbOeUIj0qAyOyt89Bqdx0jOM9SWfdVtfI6mfSuGgulUFW6t9xnu8mdH84HNBPX0yvkS90YuyE-kep0OtHfsbqrEgz6yl7Tp31M0k11T9frwctL2-PiHGWQ0JzD8PgFwMMQxmF1snCnvcJwfWwA",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -4051,17 +3993,17 @@
         "location": {
           "kind": "Listing field",
           "text": "Noida, Uttar Pradesh",
-          "url": "https://jobviewtrack.com/v2/VowY094LTj8p5d1iVCFc25MabSB4kU_z_jD-MbMxn6c0AmgV_ytwH4hfBQZFrkB_sw_05UaTVyKqzc4Wy5t4-f2vlJyReNxajtW6SzFKYBiclTQitTxmBCsYuflEcoFe9UuQiWGSPMKiPHl435fMFQm5GdDAsIxEKgeggLOQ_8ZtT2AH1jxzCfMVITuAhQ4Qz6LCovHoAN_u1MPF3Wqlfw"
+          "url": "https://jobviewtrack.com/v2/Scx_GPtrwyXABqd-ErHQnK2Piu6LWG-4LrAz0QQLowSws_aJcyF6cyMtLffH6u2kmtEqfbOeUIj0qAyOyt89Bqdx0jOM9SWfdVtfI6mfSuGgulUFW6t9xnu8mdH84HNBPX0yvkS90YuyE-kep0OtHfsbqrEgz6yl7Tp31M0k11T9frwctL2-PiHGWQ0JzD8PgFwMMQxmF1snCnvcJwfWwA"
         },
         "pay": {
           "kind": "Listing field",
           "text": "Rs.35000 - 40000 per month",
-          "url": "https://jobviewtrack.com/v2/VowY094LTj8p5d1iVCFc25MabSB4kU_z_jD-MbMxn6c0AmgV_ytwH4hfBQZFrkB_sw_05UaTVyKqzc4Wy5t4-f2vlJyReNxajtW6SzFKYBiclTQitTxmBCsYuflEcoFe9UuQiWGSPMKiPHl435fMFQm5GdDAsIxEKgeggLOQ_8ZtT2AH1jxzCfMVITuAhQ4Qz6LCovHoAN_u1MPF3Wqlfw"
+          "url": "https://jobviewtrack.com/v2/Scx_GPtrwyXABqd-ErHQnK2Piu6LWG-4LrAz0QQLowSws_aJcyF6cyMtLffH6u2kmtEqfbOeUIj0qAyOyt89Bqdx0jOM9SWfdVtfI6mfSuGgulUFW6t9xnu8mdH84HNBPX0yvkS90YuyE-kep0OtHfsbqrEgz6yl7Tp31M0k11T9frwctL2-PiHGWQ0JzD8PgFwMMQxmF1snCnvcJwfWwA"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-09",
-          "url": "https://jobviewtrack.com/v2/VowY094LTj8p5d1iVCFc25MabSB4kU_z_jD-MbMxn6c0AmgV_ytwH4hfBQZFrkB_sw_05UaTVyKqzc4Wy5t4-f2vlJyReNxajtW6SzFKYBiclTQitTxmBCsYuflEcoFe9UuQiWGSPMKiPHl435fMFQm5GdDAsIxEKgeggLOQ_8ZtT2AH1jxzCfMVITuAhQ4Qz6LCovHoAN_u1MPF3Wqlfw"
+          "url": "https://jobviewtrack.com/v2/Scx_GPtrwyXABqd-ErHQnK2Piu6LWG-4LrAz0QQLowSws_aJcyF6cyMtLffH6u2kmtEqfbOeUIj0qAyOyt89Bqdx0jOM9SWfdVtfI6mfSuGgulUFW6t9xnu8mdH84HNBPX0yvkS90YuyE-kep0OtHfsbqrEgz6yl7Tp31M0k11T9frwctL2-PiHGWQ0JzD8PgFwMMQxmF1snCnvcJwfWwA"
         }
       },
       "posted_at": "2026-12-09",
@@ -4089,7 +4031,7 @@
         "experience": 4,
         "location": 6
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "HR Executive",
@@ -4150,7 +4092,7 @@
         "experience": 4,
         "location": 15
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "HR Executive",
@@ -4361,7 +4303,7 @@
         "experience": 20,
         "location": 6
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "Corporate Recruiter (Internal Hiring)",
@@ -4411,7 +4353,7 @@
         "experience": 20,
         "location": 6
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "Talent Acquisition Executive",
@@ -4461,7 +4403,7 @@
         "experience": 20,
         "location": 6
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "Domestic  IT & Non-IT Recruiter",
@@ -4521,7 +4463,7 @@
       "title_match": "Target title",
       "region": "Noida",
       "location": "Noida, Uttar Pradesh",
-      "url": "https://jobviewtrack.com/v2/k9zwicZJY0U1tG7wFNZ7Ai8fBWv0oyrM0hjtd_YAHKXnOJKOWil-zJ8uaNLdaMeoL3lWeHR3MpEtuWAE2320NSs9xVyW-tJUZ5ge1CdlmyMQjiT3xafhHiuktjNEAdluK19KsAWi3zz1ig1r1WJwwgIa2jMKN5_C79t59EmIqaP7jUPut748yooWgtPr-PFNXY9lk3IYu9lkfHOIdV2NdQ",
+      "url": "https://jobviewtrack.com/v2/EkYKYpmL9zFHXX0_F4xLlWm3Mz4dyUcCHEvlEwtRL8bh8Pl9k21u65eNRwFXgPtwAtPAsR3gRuNiP5j6j0I91434CXaZXQ2m-hPWPS8O-sLSItJsFCBLnuD7sgDvmvnOQDjxsTxs7Tn5Fxc3mRUFo-AUfr3zElffC1t7QVEs1ih4sRk6ukXrfPLiOccHy4YtQylal0FXa9T743DVZ2DVYg",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -4530,17 +4472,17 @@
         "location": {
           "kind": "Listing field",
           "text": "Noida, Uttar Pradesh",
-          "url": "https://jobviewtrack.com/v2/k9zwicZJY0U1tG7wFNZ7Ai8fBWv0oyrM0hjtd_YAHKXnOJKOWil-zJ8uaNLdaMeoL3lWeHR3MpEtuWAE2320NSs9xVyW-tJUZ5ge1CdlmyMQjiT3xafhHiuktjNEAdluK19KsAWi3zz1ig1r1WJwwgIa2jMKN5_C79t59EmIqaP7jUPut748yooWgtPr-PFNXY9lk3IYu9lkfHOIdV2NdQ"
+          "url": "https://jobviewtrack.com/v2/EkYKYpmL9zFHXX0_F4xLlWm3Mz4dyUcCHEvlEwtRL8bh8Pl9k21u65eNRwFXgPtwAtPAsR3gRuNiP5j6j0I91434CXaZXQ2m-hPWPS8O-sLSItJsFCBLnuD7sgDvmvnOQDjxsTxs7Tn5Fxc3mRUFo-AUfr3zElffC1t7QVEs1ih4sRk6ukXrfPLiOccHy4YtQylal0FXa9T743DVZ2DVYg"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-13",
-          "url": "https://jobviewtrack.com/v2/k9zwicZJY0U1tG7wFNZ7Ai8fBWv0oyrM0hjtd_YAHKXnOJKOWil-zJ8uaNLdaMeoL3lWeHR3MpEtuWAE2320NSs9xVyW-tJUZ5ge1CdlmyMQjiT3xafhHiuktjNEAdluK19KsAWi3zz1ig1r1WJwwgIa2jMKN5_C79t59EmIqaP7jUPut748yooWgtPr-PFNXY9lk3IYu9lkfHOIdV2NdQ"
+          "url": "https://jobviewtrack.com/v2/EkYKYpmL9zFHXX0_F4xLlWm3Mz4dyUcCHEvlEwtRL8bh8Pl9k21u65eNRwFXgPtwAtPAsR3gRuNiP5j6j0I91434CXaZXQ2m-hPWPS8O-sLSItJsFCBLnuD7sgDvmvnOQDjxsTxs7Tn5Fxc3mRUFo-AUfr3zElffC1t7QVEs1ih4sRk6ukXrfPLiOccHy4YtQylal0FXa9T743DVZ2DVYg"
         },
         "experience": {
           "kind": "Posting text",
           "text": "Job Description: Recruiter ( Talent Acquisition ) Experience: 0-1 year (freshers welcome) Education: B.Tech / B...",
-          "url": "https://jobviewtrack.com/v2/k9zwicZJY0U1tG7wFNZ7Ai8fBWv0oyrM0hjtd_YAHKXnOJKOWil-zJ8uaNLdaMeoL3lWeHR3MpEtuWAE2320NSs9xVyW-tJUZ5ge1CdlmyMQjiT3xafhHiuktjNEAdluK19KsAWi3zz1ig1r1WJwwgIa2jMKN5_C79t59EmIqaP7jUPut748yooWgtPr-PFNXY9lk3IYu9lkfHOIdV2NdQ"
+          "url": "https://jobviewtrack.com/v2/EkYKYpmL9zFHXX0_F4xLlWm3Mz4dyUcCHEvlEwtRL8bh8Pl9k21u65eNRwFXgPtwAtPAsR3gRuNiP5j6j0I91434CXaZXQ2m-hPWPS8O-sLSItJsFCBLnuD7sgDvmvnOQDjxsTxs7Tn5Fxc3mRUFo-AUfr3zElffC1t7QVEs1ih4sRk6ukXrfPLiOccHy4YtQylal0FXa9T743DVZ2DVYg"
         }
       },
       "posted_at": "2026-12-13",
@@ -4564,7 +4506,7 @@
         "experience": 20,
         "location": 6
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "It Recruiter / RPO",
@@ -4916,7 +4858,7 @@
         "experience": 4,
         "location": 0
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "Freelance Recruiter",
@@ -5152,7 +5094,7 @@
         "experience": 20,
         "location": 3
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "Recruiter, Contract",
@@ -5210,7 +5152,7 @@
         "experience": 8,
         "location": 15
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "HR Intern ( Recruitment) | Female |",
@@ -5313,7 +5255,7 @@
         "experience": 20,
         "location": 3
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "Human Resources Generalist",
@@ -5371,7 +5313,7 @@
         "experience": 8,
         "location": 15
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "HR Intern",
@@ -5546,6 +5488,107 @@
       "last_seen": "2026-12-14"
     },
     {
+      "title": "Bench Sales Recruiter - US Staffing",
+      "company": "Bright Vision Technologies",
+      "role": "Recruiter",
+      "role_family": "Recruiting & Talent Acquisition",
+      "title_match": "Target title",
+      "region": "Remote",
+      "location": "",
+      "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010354195121",
+      "source": "glassdoor",
+      "adzuna_attribution": false,
+      "employer_watch": "",
+      "employment_type": "",
+      "evidence": {
+        "posted_at": {
+          "kind": "Listing field",
+          "text": "2026-12-14",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010354195121"
+        },
+        "work_mode": {
+          "kind": "Listing field",
+          "text": "Remote",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010354195121"
+        }
+      },
+      "posted_at": "2026-12-14",
+      "pay": null,
+      "pay_text": "",
+      "pay_confirmed": false,
+      "working_days": null,
+      "schedule": "",
+      "experience": null,
+      "experience_max": null,
+      "experience_open": false,
+      "experience_band": "unknown",
+      "expectations": [
+        "**Bench Sales Recruiter - Remote**",
+        "As we continue to grow, we’re looking for a skilled Bench Sales Recruiter to join our dynamic team and contribute to our mission of transforming business processes through technology."
+      ],
+      "score": 27,
+      "score_breakdown": {
+        "pay": 0,
+        "workweek": 8,
+        "experience": 4,
+        "location": 15
+      },
+      "last_seen": "2026-12-15"
+    },
+    {
+      "title": "Bench Sales Recruiter - US Staffing",
+      "company": "BV Teck",
+      "role": "Recruiter",
+      "role_family": "Recruiting & Talent Acquisition",
+      "title_match": "Target title",
+      "region": "Remote",
+      "location": "Remote, India",
+      "url": "https://in.indeed.com/viewjob?jk=c45c4f0b37d74738",
+      "source": "indeed",
+      "adzuna_attribution": false,
+      "employer_watch": "",
+      "employment_type": "",
+      "evidence": {
+        "location": {
+          "kind": "Listing field",
+          "text": "Remote, India",
+          "url": "https://in.indeed.com/viewjob?jk=c45c4f0b37d74738"
+        },
+        "posted_at": {
+          "kind": "Listing field",
+          "text": "2026-12-14",
+          "url": "https://in.indeed.com/viewjob?jk=c45c4f0b37d74738"
+        },
+        "work_mode": {
+          "kind": "Listing field",
+          "text": "Remote",
+          "url": "https://in.indeed.com/viewjob?jk=c45c4f0b37d74738"
+        }
+      },
+      "posted_at": "2026-12-14",
+      "pay": null,
+      "pay_text": "",
+      "pay_confirmed": false,
+      "working_days": null,
+      "schedule": "",
+      "experience": null,
+      "experience_max": null,
+      "experience_open": false,
+      "experience_band": "unknown",
+      "expectations": [
+        "**Bench Sales Recruiter - Remote**",
+        "As we continue to grow, we’re looking for a skilled Bench Sales Recruiter to join our dynamic team and contribute to our mission of transforming business processes through technology."
+      ],
+      "score": 27,
+      "score_breakdown": {
+        "pay": 0,
+        "workweek": 8,
+        "experience": 4,
+        "location": 15
+      },
+      "last_seen": "2026-12-15"
+    },
+    {
       "title": "Associate Recruiter (8-10k/Target based/from Consultancy)",
       "company": "CAREERBLOC ~",
       "role": "Recruiter",
@@ -5697,7 +5740,7 @@
         "experience": 4,
         "location": 15
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "Internship HR Intern",
@@ -6049,6 +6092,51 @@
       "last_seen": "2026-12-14"
     },
     {
+      "title": "Tech Recruiter (upto 8-10k/Target based/from Consultancy)",
+      "company": "CAREERBLOC ~",
+      "role": "Recruiter",
+      "role_family": "Recruiting & Talent Acquisition",
+      "title_match": "Target title",
+      "region": "Delhi",
+      "location": "Delhi, Delhi, India",
+      "url": "https://www.linkedin.com/jobs/view/4500331091",
+      "source": "linkedin",
+      "adzuna_attribution": false,
+      "employer_watch": "",
+      "employment_type": "",
+      "evidence": {
+        "location": {
+          "kind": "Listing field",
+          "text": "Delhi, Delhi, India",
+          "url": "https://www.linkedin.com/jobs/view/4500331091"
+        },
+        "posted_at": {
+          "kind": "Listing field",
+          "text": "2026-12-14",
+          "url": "https://www.linkedin.com/jobs/view/4500331091"
+        }
+      },
+      "posted_at": "2026-12-14",
+      "pay": null,
+      "pay_text": "",
+      "pay_confirmed": false,
+      "working_days": null,
+      "schedule": "",
+      "experience": null,
+      "experience_max": null,
+      "experience_open": false,
+      "experience_band": "unknown",
+      "expectations": [],
+      "score": 24,
+      "score_breakdown": {
+        "pay": 0,
+        "workweek": 8,
+        "experience": 4,
+        "location": 12
+      },
+      "last_seen": "2026-12-15"
+    },
+    {
       "title": "Tech Recruiter (8-10k/Target based/from Consultancy)",
       "company": "CAREERBLOC ~",
       "role": "Recruiter",
@@ -6236,7 +6324,7 @@
       "title_match": "Target title",
       "region": "Delhi",
       "location": "New Delhi",
-      "url": "https://jobviewtrack.com/v2/Cj-89gqXPWlYXCDaBqsgnrwffPF5W93qtmFaAcSvRf40mL2_27IaYaILmyEHv9yNSBnk52gASC782dyGMa25OvnyVGoRao2FBbcOQc2oRgW-qjrZYZjn4Pg6KcQzPHM4gUZDxMXPFYqW3wM9hN5ztufopcDgRDhEvDoFdt4SEJgP61TqBWALvbAZRp3teuEp7R5f4__IwLDpJsi24I12ow",
+      "url": "https://jobviewtrack.com/v2/vJi8NF-gDj2LALEe_izX2NchjmXehcHi2S0KoG02cx48jT54vkgcwpugJyuXfcpKMcuf8cZbyMAoCNBY6aE-wCZ1MFzPc3CknTeJg37XgKQgrtwabkonvf9m89dVoN_TytWi-5yICeqrXXrdqMPqTIKaCuYArol1OfUUUVdoswMelCGe3GnVu6AbZgoVUSFGjwFZR3btENsU4kUt6rV8XQ",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -6245,12 +6333,12 @@
         "location": {
           "kind": "Listing field",
           "text": "New Delhi",
-          "url": "https://jobviewtrack.com/v2/Cj-89gqXPWlYXCDaBqsgnrwffPF5W93qtmFaAcSvRf40mL2_27IaYaILmyEHv9yNSBnk52gASC782dyGMa25OvnyVGoRao2FBbcOQc2oRgW-qjrZYZjn4Pg6KcQzPHM4gUZDxMXPFYqW3wM9hN5ztufopcDgRDhEvDoFdt4SEJgP61TqBWALvbAZRp3teuEp7R5f4__IwLDpJsi24I12ow"
+          "url": "https://jobviewtrack.com/v2/vJi8NF-gDj2LALEe_izX2NchjmXehcHi2S0KoG02cx48jT54vkgcwpugJyuXfcpKMcuf8cZbyMAoCNBY6aE-wCZ1MFzPc3CknTeJg37XgKQgrtwabkonvf9m89dVoN_TytWi-5yICeqrXXrdqMPqTIKaCuYArol1OfUUUVdoswMelCGe3GnVu6AbZgoVUSFGjwFZR3btENsU4kUt6rV8XQ"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-11",
-          "url": "https://jobviewtrack.com/v2/Cj-89gqXPWlYXCDaBqsgnrwffPF5W93qtmFaAcSvRf40mL2_27IaYaILmyEHv9yNSBnk52gASC782dyGMa25OvnyVGoRao2FBbcOQc2oRgW-qjrZYZjn4Pg6KcQzPHM4gUZDxMXPFYqW3wM9hN5ztufopcDgRDhEvDoFdt4SEJgP61TqBWALvbAZRp3teuEp7R5f4__IwLDpJsi24I12ow"
+          "url": "https://jobviewtrack.com/v2/vJi8NF-gDj2LALEe_izX2NchjmXehcHi2S0KoG02cx48jT54vkgcwpugJyuXfcpKMcuf8cZbyMAoCNBY6aE-wCZ1MFzPc3CknTeJg37XgKQgrtwabkonvf9m89dVoN_TytWi-5yICeqrXXrdqMPqTIKaCuYArol1OfUUUVdoswMelCGe3GnVu6AbZgoVUSFGjwFZR3btENsU4kUt6rV8XQ"
         }
       },
       "posted_at": "2026-12-11",
@@ -6274,7 +6362,7 @@
         "experience": 4,
         "location": 12
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "Associate Recruiter (8-10k/Target based)",
@@ -6419,7 +6507,7 @@
       "title_match": "Related title",
       "region": "Delhi",
       "location": "New Delhi",
-      "url": "https://jobviewtrack.com/v2/BccWmyxwPOI5Of33NU3pNJc3RsYze37XbglrJLiMto-H2PgbbvHf6TmvoLRFserZeUHEUUziNtMGiI3v_MYmp7xftAoeESG3moeerelvV8PZuNgzGqhEVCcqcdbW5SXFNq4EopDwJ9n1hc0__cM0NFqm0INKM5A7d6Xk1-wsRC4ZRlVi54aNLjG0lEFWWJceY91XPF1MKQCYYZ7gRIKSOQ",
+      "url": "https://jobviewtrack.com/v2/-k9UFaMgXE1LE4ykqIkEj3bSAN0xdx3xMe2gGiKLqIbxIn-15BZwC2M94HAzmCbLm8_IAgF8gb_iWIBn4mBI12tccanuMWDmayJUjSpfDVbwpKZItxtSgxhfTw7VEgkSIR7ARJjxcpudVeue7XcIc6ymbGeHcIBDYvRS7s9x8lJD2c4qB7NhiWTxyT9doB5jVEWxqPDwGkA1TKBzpbmiSg",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -6428,12 +6516,12 @@
         "location": {
           "kind": "Listing field",
           "text": "New Delhi",
-          "url": "https://jobviewtrack.com/v2/BccWmyxwPOI5Of33NU3pNJc3RsYze37XbglrJLiMto-H2PgbbvHf6TmvoLRFserZeUHEUUziNtMGiI3v_MYmp7xftAoeESG3moeerelvV8PZuNgzGqhEVCcqcdbW5SXFNq4EopDwJ9n1hc0__cM0NFqm0INKM5A7d6Xk1-wsRC4ZRlVi54aNLjG0lEFWWJceY91XPF1MKQCYYZ7gRIKSOQ"
+          "url": "https://jobviewtrack.com/v2/-k9UFaMgXE1LE4ykqIkEj3bSAN0xdx3xMe2gGiKLqIbxIn-15BZwC2M94HAzmCbLm8_IAgF8gb_iWIBn4mBI12tccanuMWDmayJUjSpfDVbwpKZItxtSgxhfTw7VEgkSIR7ARJjxcpudVeue7XcIc6ymbGeHcIBDYvRS7s9x8lJD2c4qB7NhiWTxyT9doB5jVEWxqPDwGkA1TKBzpbmiSg"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-13",
-          "url": "https://jobviewtrack.com/v2/BccWmyxwPOI5Of33NU3pNJc3RsYze37XbglrJLiMto-H2PgbbvHf6TmvoLRFserZeUHEUUziNtMGiI3v_MYmp7xftAoeESG3moeerelvV8PZuNgzGqhEVCcqcdbW5SXFNq4EopDwJ9n1hc0__cM0NFqm0INKM5A7d6Xk1-wsRC4ZRlVi54aNLjG0lEFWWJceY91XPF1MKQCYYZ7gRIKSOQ"
+          "url": "https://jobviewtrack.com/v2/-k9UFaMgXE1LE4ykqIkEj3bSAN0xdx3xMe2gGiKLqIbxIn-15BZwC2M94HAzmCbLm8_IAgF8gb_iWIBn4mBI12tccanuMWDmayJUjSpfDVbwpKZItxtSgxhfTw7VEgkSIR7ARJjxcpudVeue7XcIc6ymbGeHcIBDYvRS7s9x8lJD2c4qB7NhiWTxyT9doB5jVEWxqPDwGkA1TKBzpbmiSg"
         }
       },
       "posted_at": "2026-12-13",
@@ -6457,7 +6545,7 @@
         "experience": 4,
         "location": 12
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "Human Resources Generalist",
@@ -6467,7 +6555,7 @@
       "title_match": "Related title",
       "region": "Delhi",
       "location": "New Delhi",
-      "url": "https://jobviewtrack.com/v2/nQO0RduzOdSKCrI9KaAWPojmeR0c5VwYpNV5w8g_jPxFe3nIymwuHK0D_HDHigm3NThPkMferpd7KZPUz2Q0dhWHUB6sCR6SF46u5_F9m99i1wYFQD-Vozt4O_GWN_xTphAPOFVmB5F0Px_py9smy1MfWwslAaZp6VjNzcN9kUwVzj58CGg2uBsql9lgctf4YKjKNbzwEiv1Dqt_V9cMTA",
+      "url": "https://jobviewtrack.com/v2/rA7eH3UOV4SYoHFx_KmYKDH3yZ0yEOTDG4EKytCqz1wmDsTIyVunMY0vPzQx_9mXMwYYUfDwmowDzaKaBNeWuFPTlgf0Xr0FRerCFqpcpLiviuyLkbcNbjZgCT5BTbxugtW1zONDySf8vgflvQz4lP_kKq7njvXsrsbwgPy0JjJL77tDAfC2pVr6WFcULCoDaehwyRas9g--d6QMGuJTAQ",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -6476,12 +6564,12 @@
         "location": {
           "kind": "Listing field",
           "text": "New Delhi",
-          "url": "https://jobviewtrack.com/v2/nQO0RduzOdSKCrI9KaAWPojmeR0c5VwYpNV5w8g_jPxFe3nIymwuHK0D_HDHigm3NThPkMferpd7KZPUz2Q0dhWHUB6sCR6SF46u5_F9m99i1wYFQD-Vozt4O_GWN_xTphAPOFVmB5F0Px_py9smy1MfWwslAaZp6VjNzcN9kUwVzj58CGg2uBsql9lgctf4YKjKNbzwEiv1Dqt_V9cMTA"
+          "url": "https://jobviewtrack.com/v2/rA7eH3UOV4SYoHFx_KmYKDH3yZ0yEOTDG4EKytCqz1wmDsTIyVunMY0vPzQx_9mXMwYYUfDwmowDzaKaBNeWuFPTlgf0Xr0FRerCFqpcpLiviuyLkbcNbjZgCT5BTbxugtW1zONDySf8vgflvQz4lP_kKq7njvXsrsbwgPy0JjJL77tDAfC2pVr6WFcULCoDaehwyRas9g--d6QMGuJTAQ"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-13",
-          "url": "https://jobviewtrack.com/v2/nQO0RduzOdSKCrI9KaAWPojmeR0c5VwYpNV5w8g_jPxFe3nIymwuHK0D_HDHigm3NThPkMferpd7KZPUz2Q0dhWHUB6sCR6SF46u5_F9m99i1wYFQD-Vozt4O_GWN_xTphAPOFVmB5F0Px_py9smy1MfWwslAaZp6VjNzcN9kUwVzj58CGg2uBsql9lgctf4YKjKNbzwEiv1Dqt_V9cMTA"
+          "url": "https://jobviewtrack.com/v2/rA7eH3UOV4SYoHFx_KmYKDH3yZ0yEOTDG4EKytCqz1wmDsTIyVunMY0vPzQx_9mXMwYYUfDwmowDzaKaBNeWuFPTlgf0Xr0FRerCFqpcpLiviuyLkbcNbjZgCT5BTbxugtW1zONDySf8vgflvQz4lP_kKq7njvXsrsbwgPy0JjJL77tDAfC2pVr6WFcULCoDaehwyRas9g--d6QMGuJTAQ"
         }
       },
       "posted_at": "2026-12-13",
@@ -6505,7 +6593,7 @@
         "experience": 4,
         "location": 12
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "Human Resources Officer",
@@ -6515,7 +6603,7 @@
       "title_match": "Related title",
       "region": "Delhi",
       "location": "New Delhi",
-      "url": "https://jobviewtrack.com/v2/cfXI6IqPq54sCipokeiLSsjR9bShDYNL0VEk3dmA-fteFakJKIgAfcHqZBGC8OfGRosAP6wntBlxwEO8sWOXDId54nE7sZHoz0m3rzQl2kztDHDK7SP2AaQ-VXbmQgTqMHCQ5mcoa6GKdGgKsuNMWvb4WxW948J_zzgu-lu83FJYO7z5cjaQtHMlSwv1grTo530H15jDKRuwJ5yOxb4mcQ",
+      "url": "https://jobviewtrack.com/v2/qVpVAQpBA4gBbRjHS-D_CNHYImMGKOfFrdtWJ0zkXIn5-aLDYwAswM7Q6Y-R-VLMy0ELUKxL9svoPH4tiAj7-fXGjHeIlzEzOn4AHJ-CXVENN4Dh3becvgYVJFRjnthTxrJoELRz5yHo3vuhkbtstPT1_6FmHe8kWgL1CLttRDidDBWb0T7i2EIZ7gczR9iy7n4dlDYXfbWBT6VEvCh3lw",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -6524,12 +6612,12 @@
         "location": {
           "kind": "Listing field",
           "text": "New Delhi",
-          "url": "https://jobviewtrack.com/v2/cfXI6IqPq54sCipokeiLSsjR9bShDYNL0VEk3dmA-fteFakJKIgAfcHqZBGC8OfGRosAP6wntBlxwEO8sWOXDId54nE7sZHoz0m3rzQl2kztDHDK7SP2AaQ-VXbmQgTqMHCQ5mcoa6GKdGgKsuNMWvb4WxW948J_zzgu-lu83FJYO7z5cjaQtHMlSwv1grTo530H15jDKRuwJ5yOxb4mcQ"
+          "url": "https://jobviewtrack.com/v2/qVpVAQpBA4gBbRjHS-D_CNHYImMGKOfFrdtWJ0zkXIn5-aLDYwAswM7Q6Y-R-VLMy0ELUKxL9svoPH4tiAj7-fXGjHeIlzEzOn4AHJ-CXVENN4Dh3becvgYVJFRjnthTxrJoELRz5yHo3vuhkbtstPT1_6FmHe8kWgL1CLttRDidDBWb0T7i2EIZ7gczR9iy7n4dlDYXfbWBT6VEvCh3lw"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-10",
-          "url": "https://jobviewtrack.com/v2/cfXI6IqPq54sCipokeiLSsjR9bShDYNL0VEk3dmA-fteFakJKIgAfcHqZBGC8OfGRosAP6wntBlxwEO8sWOXDId54nE7sZHoz0m3rzQl2kztDHDK7SP2AaQ-VXbmQgTqMHCQ5mcoa6GKdGgKsuNMWvb4WxW948J_zzgu-lu83FJYO7z5cjaQtHMlSwv1grTo530H15jDKRuwJ5yOxb4mcQ"
+          "url": "https://jobviewtrack.com/v2/qVpVAQpBA4gBbRjHS-D_CNHYImMGKOfFrdtWJ0zkXIn5-aLDYwAswM7Q6Y-R-VLMy0ELUKxL9svoPH4tiAj7-fXGjHeIlzEzOn4AHJ-CXVENN4Dh3becvgYVJFRjnthTxrJoELRz5yHo3vuhkbtstPT1_6FmHe8kWgL1CLttRDidDBWb0T7i2EIZ7gczR9iy7n4dlDYXfbWBT6VEvCh3lw"
         }
       },
       "posted_at": "2026-12-10",
@@ -6550,7 +6638,7 @@
         "experience": 4,
         "location": 12
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "Human Resources Generalist cum GEM Executive",
@@ -6640,7 +6728,7 @@
         "experience": 4,
         "location": 12
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "Recruiter (Contractual - 3 Months)",
@@ -6778,7 +6866,7 @@
         "experience": 4,
         "location": 9
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "HR Intern",
@@ -6826,7 +6914,7 @@
         "experience": 4,
         "location": 9
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "Executive - Talent Acquisition (Supply Chain)",
@@ -6874,7 +6962,7 @@
         "experience": 4,
         "location": 9
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "Human Resources Intern",
@@ -6922,7 +7010,7 @@
         "experience": 4,
         "location": 9
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "Learning And Development Coordinator",
@@ -6982,7 +7070,7 @@
       "title_match": "Target title",
       "region": "Noida",
       "location": "Noida, Uttar Pradesh",
-      "url": "https://jobviewtrack.com/v2/cepRHr06QRsxvxMPE4abaUke3VM0LqHo5YTHkyKJXuYuECj8JRm9MVDFYBAercX6-kH9AsbKGri_4TG43twoHaD1x49FIVGSCSbGlKycakBC9ps18q0RobU_GxJT98KQMWbxBLeo2uqD5vQ9PmYp07xZGCA3sRIDEcPP9sW5GxwBcNynFGhfrAnY9l0cgCZ1kd_-6sAxZpT3mFMDIwLDBQ",
+      "url": "https://jobviewtrack.com/v2/3BiDYMVqkhW7SIvF4Gt7XBA2zp6wKV9LyhAyLDKXLcRTnw2giXZzJJse9EfwKqzJCFHHpQ5uaWxOOkbCGmK_Z_X_-2bdELpAY9wRdRRLO6AQdfGsXDq9I0w2myPn51FF7T7sIXSz5DQUcjP7RtHj6jnWlQOJK9dcGE0Pj7pniOai8Y_ghO3mrp92qmkaLChM3cF7BBiw9psGfR2yVCaKIg",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -6991,12 +7079,12 @@
         "location": {
           "kind": "Listing field",
           "text": "Noida, Uttar Pradesh",
-          "url": "https://jobviewtrack.com/v2/cepRHr06QRsxvxMPE4abaUke3VM0LqHo5YTHkyKJXuYuECj8JRm9MVDFYBAercX6-kH9AsbKGri_4TG43twoHaD1x49FIVGSCSbGlKycakBC9ps18q0RobU_GxJT98KQMWbxBLeo2uqD5vQ9PmYp07xZGCA3sRIDEcPP9sW5GxwBcNynFGhfrAnY9l0cgCZ1kd_-6sAxZpT3mFMDIwLDBQ"
+          "url": "https://jobviewtrack.com/v2/3BiDYMVqkhW7SIvF4Gt7XBA2zp6wKV9LyhAyLDKXLcRTnw2giXZzJJse9EfwKqzJCFHHpQ5uaWxOOkbCGmK_Z_X_-2bdELpAY9wRdRRLO6AQdfGsXDq9I0w2myPn51FF7T7sIXSz5DQUcjP7RtHj6jnWlQOJK9dcGE0Pj7pniOai8Y_ghO3mrp92qmkaLChM3cF7BBiw9psGfR2yVCaKIg"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-10",
-          "url": "https://jobviewtrack.com/v2/cepRHr06QRsxvxMPE4abaUke3VM0LqHo5YTHkyKJXuYuECj8JRm9MVDFYBAercX6-kH9AsbKGri_4TG43twoHaD1x49FIVGSCSbGlKycakBC9ps18q0RobU_GxJT98KQMWbxBLeo2uqD5vQ9PmYp07xZGCA3sRIDEcPP9sW5GxwBcNynFGhfrAnY9l0cgCZ1kd_-6sAxZpT3mFMDIwLDBQ"
+          "url": "https://jobviewtrack.com/v2/3BiDYMVqkhW7SIvF4Gt7XBA2zp6wKV9LyhAyLDKXLcRTnw2giXZzJJse9EfwKqzJCFHHpQ5uaWxOOkbCGmK_Z_X_-2bdELpAY9wRdRRLO6AQdfGsXDq9I0w2myPn51FF7T7sIXSz5DQUcjP7RtHj6jnWlQOJK9dcGE0Pj7pniOai8Y_ghO3mrp92qmkaLChM3cF7BBiw9psGfR2yVCaKIg"
         }
       },
       "posted_at": "2026-12-10",
@@ -7020,7 +7108,7 @@
         "experience": 4,
         "location": 6
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "Talent Acquisition Specialist",
@@ -7030,7 +7118,7 @@
       "title_match": "Target title",
       "region": "Noida",
       "location": "Noida, Uttar Pradesh",
-      "url": "https://jobviewtrack.com/v2/x003qeznf7yG9ly9zc4RZQ7lnejM8tPGOntWhlmxyr8ImOAsgjkDn80YlQh6rpCWsCP4tnNdWgUVtUdRu4M2Iv1gKJHKqh6NqPQ4W-BL1DKyq12uTCnn1EcnjUUac85h-gyL79x-CtPGX2alxecoDv4jbB_K_qR1lO9cq5Z1N080FGHYBap4okaDUwA5eoooADt9njT2x05OV1ZGLeJS9g",
+      "url": "https://jobviewtrack.com/v2/9lr453ejmuUtyE0RBMKIrnGvJEs2-O3VmmBmzsxgXCbkmyqahz_eyeDD_W3AhIhd__qh4EnSqPiCC7J5ZmlfxwTDAFQChQeeiulJSXkG1iDEF7oZ2HrAkSfFDjcg7czxtK_Bm-SZssD0tLbFktnjcLQhEnUoxP4DM4FmcyyX5QQs-LLqPY7y161WUK3Nx26LeTslBmBz545xpfGsNbE2zw",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -7039,12 +7127,12 @@
         "location": {
           "kind": "Listing field",
           "text": "Noida, Uttar Pradesh",
-          "url": "https://jobviewtrack.com/v2/x003qeznf7yG9ly9zc4RZQ7lnejM8tPGOntWhlmxyr8ImOAsgjkDn80YlQh6rpCWsCP4tnNdWgUVtUdRu4M2Iv1gKJHKqh6NqPQ4W-BL1DKyq12uTCnn1EcnjUUac85h-gyL79x-CtPGX2alxecoDv4jbB_K_qR1lO9cq5Z1N080FGHYBap4okaDUwA5eoooADt9njT2x05OV1ZGLeJS9g"
+          "url": "https://jobviewtrack.com/v2/9lr453ejmuUtyE0RBMKIrnGvJEs2-O3VmmBmzsxgXCbkmyqahz_eyeDD_W3AhIhd__qh4EnSqPiCC7J5ZmlfxwTDAFQChQeeiulJSXkG1iDEF7oZ2HrAkSfFDjcg7czxtK_Bm-SZssD0tLbFktnjcLQhEnUoxP4DM4FmcyyX5QQs-LLqPY7y161WUK3Nx26LeTslBmBz545xpfGsNbE2zw"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-09",
-          "url": "https://jobviewtrack.com/v2/x003qeznf7yG9ly9zc4RZQ7lnejM8tPGOntWhlmxyr8ImOAsgjkDn80YlQh6rpCWsCP4tnNdWgUVtUdRu4M2Iv1gKJHKqh6NqPQ4W-BL1DKyq12uTCnn1EcnjUUac85h-gyL79x-CtPGX2alxecoDv4jbB_K_qR1lO9cq5Z1N080FGHYBap4okaDUwA5eoooADt9njT2x05OV1ZGLeJS9g"
+          "url": "https://jobviewtrack.com/v2/9lr453ejmuUtyE0RBMKIrnGvJEs2-O3VmmBmzsxgXCbkmyqahz_eyeDD_W3AhIhd__qh4EnSqPiCC7J5ZmlfxwTDAFQChQeeiulJSXkG1iDEF7oZ2HrAkSfFDjcg7czxtK_Bm-SZssD0tLbFktnjcLQhEnUoxP4DM4FmcyyX5QQs-LLqPY7y161WUK3Nx26LeTslBmBz545xpfGsNbE2zw"
         }
       },
       "posted_at": "2026-12-09",
@@ -7065,55 +7153,7 @@
         "experience": 4,
         "location": 6
       },
-      "last_seen": "2026-12-14"
-    },
-    {
-      "title": "Fresher - US IT Recruiter for Noida Location",
-      "company": "Novia Infotech",
-      "role": "Recruiter",
-      "role_family": "Recruiting & Talent Acquisition",
-      "title_match": "Target title",
-      "region": "Noida",
-      "location": "Noida, India",
-      "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349144638",
-      "source": "glassdoor",
-      "adzuna_attribution": false,
-      "employer_watch": "",
-      "employment_type": "",
-      "evidence": {
-        "location": {
-          "kind": "Listing field",
-          "text": "Noida, India",
-          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349144638"
-        },
-        "posted_at": {
-          "kind": "Listing field",
-          "text": "2026-12-09",
-          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349144638"
-        }
-      },
-      "posted_at": "2026-12-09",
-      "pay": null,
-      "pay_text": "",
-      "pay_confirmed": false,
-      "working_days": null,
-      "schedule": "",
-      "experience": null,
-      "experience_max": null,
-      "experience_open": false,
-      "experience_band": "unknown",
-      "expectations": [
-        "**Job Title:** Fresher - US IT Recruiter",
-        "We are seeking a motivated and enthusiastic individual to join our team as a **US IT Recruiter**."
-      ],
-      "score": 18,
-      "score_breakdown": {
-        "pay": 0,
-        "workweek": 8,
-        "experience": 4,
-        "location": 6
-      },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "Recruiter",
@@ -7161,7 +7201,55 @@
         "experience": 4,
         "location": 6
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
+    },
+    {
+      "title": "Fresher - US IT Recruiter for Noida Location",
+      "company": "Novia Infotech",
+      "role": "Recruiter",
+      "role_family": "Recruiting & Talent Acquisition",
+      "title_match": "Target title",
+      "region": "Noida",
+      "location": "Noida, India",
+      "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349144638",
+      "source": "glassdoor",
+      "adzuna_attribution": false,
+      "employer_watch": "",
+      "employment_type": "",
+      "evidence": {
+        "location": {
+          "kind": "Listing field",
+          "text": "Noida, India",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349144638"
+        },
+        "posted_at": {
+          "kind": "Listing field",
+          "text": "2026-12-09",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010349144638"
+        }
+      },
+      "posted_at": "2026-12-09",
+      "pay": null,
+      "pay_text": "",
+      "pay_confirmed": false,
+      "working_days": null,
+      "schedule": "",
+      "experience": null,
+      "experience_max": null,
+      "experience_open": false,
+      "experience_band": "unknown",
+      "expectations": [
+        "**Job Title:** Fresher - US IT Recruiter",
+        "We are seeking a motivated and enthusiastic individual to join our team as a **US IT Recruiter**."
+      ],
+      "score": 18,
+      "score_breakdown": {
+        "pay": 0,
+        "workweek": 8,
+        "experience": 4,
+        "location": 6
+      },
+      "last_seen": "2026-12-15"
     },
     {
       "title": "IT Recruiter - System Integrators",
@@ -7171,7 +7259,7 @@
       "title_match": "Target title",
       "region": "Noida",
       "location": "Noida, Uttar Pradesh",
-      "url": "https://jobviewtrack.com/v2/aMqwTi5-8U7-F3qXXbJaQcObnDWpzn8xWKYpSGtb0IsLaJ5CXajbrYTEzPQu7C4VOGNlsGbMh-5xDRqXLMYRNkxyDmxGtaZ_sgBhrCPGGBUQ1QX63KChafTS7tl5n-K4hjchcsxY22ydrmt49BSfn_TPESwmhKxhSpDKVwmmmJj2dxRd-q3_fv4h9Ggsy7xegArs9GJ_Z4r6my65j7ybzA",
+      "url": "https://jobviewtrack.com/v2/qIkfqmssH6FCABO7RGu_QMQRx9O-um_B8DQlVdXoCTnatCvf5nLbJ-XCNYHTmNdK1fRs0pN_nrshx1SA9swT9lT5P275gXk-2wR2Pc0oBowmvwPA7V0X5ZtpKov55QH7zrI6eQpqcZlM1NXxXUK1k2xSS9MuZnoZrcizWmtirghzysUhCTH6Nj54zI2XmtlP27_oS_RDePQxjEvM79M2RA",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -7180,12 +7268,12 @@
         "location": {
           "kind": "Listing field",
           "text": "Noida, Uttar Pradesh",
-          "url": "https://jobviewtrack.com/v2/aMqwTi5-8U7-F3qXXbJaQcObnDWpzn8xWKYpSGtb0IsLaJ5CXajbrYTEzPQu7C4VOGNlsGbMh-5xDRqXLMYRNkxyDmxGtaZ_sgBhrCPGGBUQ1QX63KChafTS7tl5n-K4hjchcsxY22ydrmt49BSfn_TPESwmhKxhSpDKVwmmmJj2dxRd-q3_fv4h9Ggsy7xegArs9GJ_Z4r6my65j7ybzA"
+          "url": "https://jobviewtrack.com/v2/qIkfqmssH6FCABO7RGu_QMQRx9O-um_B8DQlVdXoCTnatCvf5nLbJ-XCNYHTmNdK1fRs0pN_nrshx1SA9swT9lT5P275gXk-2wR2Pc0oBowmvwPA7V0X5ZtpKov55QH7zrI6eQpqcZlM1NXxXUK1k2xSS9MuZnoZrcizWmtirghzysUhCTH6Nj54zI2XmtlP27_oS_RDePQxjEvM79M2RA"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-08",
-          "url": "https://jobviewtrack.com/v2/aMqwTi5-8U7-F3qXXbJaQcObnDWpzn8xWKYpSGtb0IsLaJ5CXajbrYTEzPQu7C4VOGNlsGbMh-5xDRqXLMYRNkxyDmxGtaZ_sgBhrCPGGBUQ1QX63KChafTS7tl5n-K4hjchcsxY22ydrmt49BSfn_TPESwmhKxhSpDKVwmmmJj2dxRd-q3_fv4h9Ggsy7xegArs9GJ_Z4r6my65j7ybzA"
+          "url": "https://jobviewtrack.com/v2/qIkfqmssH6FCABO7RGu_QMQRx9O-um_B8DQlVdXoCTnatCvf5nLbJ-XCNYHTmNdK1fRs0pN_nrshx1SA9swT9lT5P275gXk-2wR2Pc0oBowmvwPA7V0X5ZtpKov55QH7zrI6eQpqcZlM1NXxXUK1k2xSS9MuZnoZrcizWmtirghzysUhCTH6Nj54zI2XmtlP27_oS_RDePQxjEvM79M2RA"
         }
       },
       "posted_at": "2026-12-08",
@@ -7208,7 +7296,7 @@
         "experience": 4,
         "location": 6
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "Talent Acquisition Intern- Product  hiring",
@@ -7261,7 +7349,7 @@
         "experience": 4,
         "location": 6
       },
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-15"
     },
     {
       "title": "Recruiter (Upto 15K/ TARGET BASED)",
