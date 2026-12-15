@@ -123,3 +123,5 @@ footer { padding-block: 1.1rem 2rem; font-size: .9rem; }
 .job-group > summary { padding: .75rem 1rem; background: #e6f1e9; border-radius: .7rem; color: #184d3d; }
 .job-group[open] > summary { border-radius: .7rem .7rem 0 0; }
 .job-group > summary h3 { padding: 0 .3rem; background: transparent; }
+
+.job-action time { display: block; font-size: .83rem; color: #43544a; }

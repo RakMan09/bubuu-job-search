@@ -142,6 +142,23 @@ function renderEmployers(entries) {
 const familyStates = new Map();
 let defaultFamilyOpen = true;
 
+const calendarDate = new Intl.DateTimeFormat("en-IN", {dateStyle: "medium", timeZone: "UTC"});
+const indiaDateTime = new Intl.DateTimeFormat("en-IN", {
+  dateStyle: "medium", timeStyle: "medium", timeZone: "Asia/Kolkata",
+});
+
+function postingTime(job) {
+  if (!job.posted_at) return null;
+  const date = new Date(job.posted_at);
+  if (!Number.isFinite(date.getTime())) return null;
+  const dayOnly = job.posted_at.length === 10;
+  const formatted = dayOnly ? calendarDate.format(date) : `${indiaDateTime.format(date)} IST`;
+  const label = job.posted_at_estimated ? "Approx. posted" : "Posted";
+  const time = element("time", `${label} ${formatted}`);
+  time.dateTime = job.posted_at;
+  return time;
+}
+
 function jobRow(job) {
   const row = element("article", "", "job-row");
   const info = element("div", "", "job-info");
@@ -178,7 +195,9 @@ function jobRow(job) {
     link.setAttribute("aria-label", `View original listing for ${job.title}`);
     action.append(link);
   }
-  action.append(element("small", [sourceName(job.source), job.posted_at].filter(Boolean).join(" · ")));
+  action.append(element("small", sourceName(job.source)));
+  const posted = postingTime(job);
+  if (posted) action.append(posted);
   action.append(JobTracker.jobButton(job));
   row.append(
     info,
@@ -199,21 +218,24 @@ function groupRows(rows) {
     if (!groups.has(family)) groups.set(family, []);
     groups.get(family).push(job);
   }
+  byId("toggle-families").hidden = !grouped || !groups.size;
   return Array.from(groups, ([family, items]) => {
-    const section = element("details", "", "job-group");
-    section.open = familyStates.get(family) ?? defaultFamilyOpen;
-    section.addEventListener("toggle", () => {
-      if (section.isConnected) familyStates.set(family, section.open);
-    });
-    const summary = element("summary");
-    const heading = element("h3", `${family} · ${items.length}`);
+    const section = element(grouped ? "details" : "section", "", "job-group");
+    if (grouped) {
+      section.open = familyStates.get(family) ?? defaultFamilyOpen;
+      section.addEventListener("toggle", () => {
+        if (section.isConnected) familyStates.set(family, section.open);
+      });
+      const summary = element("summary");
+      summary.append(element("h3", `${family} · ${items.length}`));
+      section.append(summary);
+    }
     const columns = element("div", "", "job-columns");
     columns.setAttribute("aria-hidden", "true");
     for (const label of ["Job", "Match score", "Monthly pay", "Workweek", "Experience", "Listing"]) {
       columns.append(element("span", label));
     }
-    summary.append(heading);
-    section.append(summary, columns, ...items.map(jobRow));
+    section.append(columns, ...items.map(jobRow));
     return section;
   });
 }
@@ -271,9 +293,12 @@ function render() {
   if (!snapshot) return;
   const filtered = filteredJobs();
   const ordering = {
-    fit: (a, b) => JobTracker.score(b) - JobTracker.score(a),
     experience: (a, b) => (a.experience ?? Infinity) - (b.experience ?? Infinity),
-    recent: (a, b) => b.posted_at.localeCompare(a.posted_at),
+    recent: (a, b) => {
+      const left = a.posted_at || "";
+      const right = b.posted_at || "";
+      return left === right ? JobTracker.score(b) - JobTracker.score(a) : left < right ? 1 : -1;
+    },
     pay: (a, b) => (b.pay?.min ?? b.pay?.max ?? 0) - (a.pay?.min ?? a.pay?.max ?? 0),
   }[byId("sort").value];
   if (ordering) filtered.sort(ordering);
