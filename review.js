@@ -10,10 +10,10 @@ globalThis.JobReview = (() => {
   const instructions = [
     "Keep every id and listing url exactly as supplied. Use evidence for the same opening only.",
     "Return status verified when you could check the listing, with empty changes if all extracted fields are correct. Use inaccessible with empty changes if unable to check it; you may add a short note.",
-    "Return only fields that should change. For each change include value, a short verbatim quote, and source_url from the original listing or evidence URLs in the packet.",
+    "Return only fields that should change. For each change include value, a short verbatim quote, and source_url. Prefer the URLs in the packet. If they are inaccessible, use a public HTTPS employer or equivalent listing only when the title, employer, and location match the same opening.",
     "pay: {min,max,basis}. Monthly INR amounts, null for an unknown bound. basis: take-home, gross, or advertised. Convert stated annual amounts to monthly. Use take-home only if explicitly stated; never estimate deductions.",
     "experience: {min,max,open}. Years, including fractions for months. Use numeric nonnegative years or null, and set open to true only for an explicit minimum with no upper limit.",
-    "workweek: {days,schedule}. Pass a number from 1 to 7 or null, and a short schedule description. Do not infer working days from office hours.",
+    "workweek: {days,schedule}. Pass a number from 1 to 7 (including fractions such as 5.5) or null, and a short schedule description. Do not infer working days from office hours.",
     "expectations: an array of up to four short responsibilities. employment_type: a short string.",
     "Use a null value for pay, experience, or workweek only if the quote contradicts the existing extraction and provides no usable replacement. Leave uncertain and unsupported fields out.",
   ];
@@ -66,7 +66,9 @@ globalThis.JobReview = (() => {
   function reasons(job) {
     const flags = [];
     if (JobTracker.jobRecord(job).reviewRequested === job.url) flags.push("Flagged for review");
-    if (reviewFor(job)?.status === "inaccessible") flags.push("Previous review could not verify source");
+    const review = reviewFor(job);
+    if (review?.status === "inaccessible") flags.push("Previous review could not verify source");
+    for (const issue of review?.issues ?? []) flags.push(issue);
     if (!job.pay) flags.push("Pay missing or unclear");
     else if (!job.pay_confirmed) flags.push("Take-home unverified");
     if (job.experience == null) flags.push("Experience missing");
@@ -77,7 +79,7 @@ globalThis.JobReview = (() => {
   function queue() {
     return [...jobs.values()].filter(job => safeUrl(job.url) && (
       JobTracker.jobRecord(job).reviewRequested === job.url ||
-      reviewFor(job)?.status !== "verified"
+      reviewFor(job)?.status !== "verified" || reviewFor(job)?.issues?.length
     )).sort((a, b) =>
       Number(JobTracker.jobRecord(b).reviewRequested === b.url) - Number(JobTracker.jobRecord(a).reviewRequested === a.url) ||
       Number(reviewFor(a)?.status === "inaccessible") - Number(reviewFor(b)?.status === "inaccessible") ||
@@ -142,6 +144,7 @@ globalThis.JobReview = (() => {
         id: key(job), title: job.title, company: job.company, url: job.url, location: job.location,
         source: job.source, posted_at: job.posted_at, review_reasons: reasons(job),
         local: localValues(job), evidence: job.evidence ?? {},
+        pending_issues: reviewFor(job)?.issues ?? [],
       })),
     };
     const url = URL.createObjectURL(new Blob([JSON.stringify(packet, null, 2)], {type: "application/json"}));
@@ -182,10 +185,17 @@ globalThis.JobReview = (() => {
     }
     if (field === "workweek") {
       if (value === null) return null;
-      if (!plain(value) || (value.days !== null && (!Number.isInteger(value.days) || value.days < 1 || value.days > 7))) {
-        throw Error("Invalid workweek.");
-      }
-      return {days: value.days, schedule: value.schedule === "" && value.days ? "" : asText(value.schedule, 180)};
+      const numeric = entry => {
+        if (typeof entry === "number") return entry;
+        const match = typeof entry === "string" && entry.trim().match(/^(\d+(?:\.\d+)?)(?:\s+(?:working\s+)?days?(?:\s+(?:a|per)\s+week)?)?$/i);
+        return match ? Number(match[1]) : NaN;
+      };
+      const input = plain(value) ? value : Number.isFinite(numeric(value)) ? {days: value} : {schedule: value};
+      const days = input.days == null ? null : numeric(input.days);
+      if (days !== null && (!(days >= 1) || !(days <= 7))) throw Error("Workweek days must be between 1 and 7.");
+      const schedule = input.schedule == null || input.schedule === "" ? "" : asText(input.schedule, 180);
+      if (days === null && !schedule) throw Error("Workweek needs a day count or schedule.");
+      return {days, schedule};
     }
     if (field === "expectations") {
       if (!Array.isArray(value) || !value.length || value.length > 4) throw Error("Invalid responsibility list.");
@@ -196,21 +206,32 @@ globalThis.JobReview = (() => {
 
   function validate(result, seen) {
     const job = jobs.get(result?.id);
-    if (!job || job.url !== result.url || seen.has(result.id)) throw Error("Unknown, changed, or duplicate listing.");
+    if (!job || safeUrl(job.url) !== safeUrl(result.url) || seen.has(result.id)) {
+      throw Error("Unknown, changed, or duplicate listing.");
+    }
     if (!["verified", "inaccessible"].includes(result.status) || !plain(result.changes)) throw Error("Invalid result status or changes.");
     const entries = Object.entries(result.changes);
     if (result.status === "inaccessible" && entries.length) throw Error("An inaccessible result cannot change fields.");
     const urls = new Set([safeUrl(job.url), ...Object.values(job.evidence ?? {}).map(item => safeUrl(item.url))].filter(Boolean));
     const changes = {};
+    const issues = [];
     for (const [field, input] of entries) {
-      if (!fields.has(field) || !plain(input)) throw Error("Unsupported correction field.");
-      const url = safeUrl(input.source_url);
-      if (!urls.has(url)) throw Error("Evidence URL was not provided for this listing.");
-      changes[field] = {value: checkedValue(field, input.value), quote: asText(input.quote, 500), source_url: url};
+      try {
+        if (!fields.has(field) || !plain(input)) throw Error("Unsupported correction.");
+        const url = safeUrl(input.source_url);
+        const alternate = !urls.has(url);
+        if (!url || (alternate && !url.startsWith("https://"))) throw Error("Provide a valid public HTTPS evidence URL.");
+        changes[field] = {
+          value: checkedValue(field, input.value), quote: asText(input.quote, 500), source_url: url,
+          ...(alternate ? {alternate_source: true} : {}),
+        };
+      } catch (error) {
+        issues.push(`${field}: ${error.message}`);
+      }
     }
-    const note = result.note === undefined || result.note === "" ? "" : asText(result.note, 500);
+    const note = result.note == null || result.note === "" ? "" : asText(result.note, 500);
     seen.add(result.id);
-    return {key: result.id, job, status: result.status, changes, note};
+    return {key: result.id, job, status: result.status, changes, issues, note};
   }
 
   async function importResults(file) {
@@ -239,6 +260,7 @@ globalThis.JobReview = (() => {
       }
       const review = {status: result.status, url: result.job.url, reviewedAt: new Date().toISOString()};
       if (result.note) review.note = result.note;
+      if (result.issues.length) review.issues = result.issues;
       const changes = {...old?.changes, ...result.changes};
       const changedFields = Object.keys(changes);
       if (changedFields.length) {
@@ -256,23 +278,31 @@ globalThis.JobReview = (() => {
     }
     entries.forEach(([value]) => unselected.delete(value));
     renderQueue();
-    const verified = results.filter(result => result.status === "verified").length;
-    const summary = [`Applied ${verified} verified ${verified === 1 ? "result" : "results"}.`];
-    if (verified < results.length) summary.push(`${results.length - verified} inaccessible listings remain queued.`);
+    const verified = results.filter(result => result.status === "verified" && !result.issues.length).length;
+    const incomplete = results.filter(result => result.issues.length);
+    const inaccessible = results.filter(result => result.status === "inaccessible").length;
+    const summary = [`Read ${packet.results.length} rows. Applied ${verified} verified ${verified === 1 ? "result" : "results"}.`];
+    if (incomplete.length) {
+      summary.push(`${incomplete.length} listings still need field corrections. Valid fields were applied.`);
+    }
+    if (inaccessible) summary.push(`${inaccessible} inaccessible listings remain queued.`);
     tell([...summary, ...errors].join(" "));
   }
 
   function applyToJob(job, config) {
     const review = reviewFor(job);
     if (review?.status !== "verified") return job;
-    const row = {...job, reviewed: true, evidence: {...job.evidence}};
+    const row = {...job, reviewed: !review.issues?.length, evidence: {...job.evidence}};
     const changes = review.changes || {};
     const minPay = config.minimum_take_home ?? 35000;
     const payTarget = config.score_target_pay ?? 40000;
     const scores = {...job.score_breakdown};
     for (const [field, item] of Object.entries(changes)) {
       const value = item.value;
-      row.evidence[field] = {kind: "Reviewed source quote", text: item.quote, url: item.source_url};
+      row.evidence[field] = {
+        kind: item.alternate_source ? "Alternate source cited by ChatGPT" : "Reviewed source quote",
+        text: item.quote, url: item.source_url,
+      };
       if (field === "pay") {
         row.pay = value;
         row.pay_text = item.quote;
@@ -292,7 +322,9 @@ globalThis.JobReview = (() => {
       } else if (field === "workweek") {
         row.working_days = value?.days ?? null;
         row.schedule = value?.schedule || "";
-        scores.workweek = ({5: 25, 4: 22, 6: 5})[row.working_days] ?? 8;
+        scores.workweek = row.working_days > 5 && row.working_days < 6
+          ? Math.round(25 - 20 * (row.working_days - 5))
+          : ({5: 25, 4: 22, 6: 5})[row.working_days] ?? 8;
       } else if (field === "expectations" || field === "employment_type") {
         row[field] = value;
       }
