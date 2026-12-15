@@ -12,7 +12,7 @@ import requests
 
 from ..config import SearchConfig
 from ..models import Job
-from .base import USER_AGENT, log as base_log, parse_date, strip_html
+from .base import USER_AGENT, log as base_log, strip_html
 
 log = logging.getLogger("jobsearch.sources.jooble")
 
@@ -71,7 +71,7 @@ def fetch(search: SearchConfig, source_config: dict) -> list[Job]:
                         url=url,
                         location=loc,
                         description=strip_html(item.get("snippet", "")),
-                        posted_at=parse_date(item.get("updated")),
+                        # Jooble exposes last edit time rather than publication time.
                         salary=item.get("salary", "") or "",
                         remote="remote" in loc.lower(),
                     )

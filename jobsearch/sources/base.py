@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 import re
 from html import unescape
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from typing import Any, Optional
 
 import requests
@@ -80,7 +80,7 @@ def strip_html(text: Optional[str]) -> str:
 
 
 def parse_date(value: Any) -> Optional[datetime]:
-    if not value:
+    if not value or isinstance(value, bool):
         return None
     if isinstance(value, (int, float)):
         # Some APIs (e.g. Lever) return epoch milliseconds, not seconds.
@@ -97,6 +97,24 @@ def parse_date(value: Any) -> Optional[datetime]:
         return dt
     except (ValueError, OverflowError, TypeError):
         return None
+
+
+def posting_fields(value: Any, *, estimated: bool = False) -> dict:
+    """Keep source date precision and omit times without a known timezone."""
+    if isinstance(value, (date, datetime)):
+        value = value.isoformat()
+    if isinstance(value, str) and not re.match(
+        r"^\s*(?:\d{4}-\d{1,2}-\d{1,2}\b|\d{4}-\d{1,2}-\d{1,2}T|(?:[a-z]{3},\s*)?\d{1,2}\s+[a-z]{3}\s+\d{4}\b)",
+        value, flags=re.I,
+    ):
+        return {}
+    posted = parse_date(value)
+    if posted is None:
+        return {}
+    zoned_time = isinstance(value, (int, float)) or (
+        isinstance(value, str) and re.search(r"\d{1,2}:\d{2}.*(?:Z|UTC|GMT|[+-]\d{2}:?\d{2})$", value.rstrip(), re.I)
+    )
+    return {"posted_at": posted, "posted_date_only": not zoned_time, "posted_at_estimated": estimated}
 
 
 def title_matches_any(title: str, keywords: list[str]) -> bool:

@@ -18,7 +18,7 @@ from collections import Counter
 
 from ..config import SearchConfig
 from ..models import Job
-from .base import parse_date, strip_html
+from .base import posting_fields, strip_html
 
 log = logging.getLogger("jobsearch.sources.jobspy")
 
@@ -173,7 +173,7 @@ def _row_to_job(row) -> Job | None:
         url=str(_get(row, "job_url")),
         location=str(_get(row, "location")),
         description=strip_html(str(_get(row, "description"))),
-        posted_at=parse_date(_get(row, "date_posted", None)),
+        **posting_fields(_get(row, "date_posted", None), estimated=site in {"glassdoor", "google"}),
         salary=_salary(row),
         reported_experience=str(_get(row, "experience_range")),
         remote=bool(is_remote) if is_remote in (True, False) else None,

@@ -16,7 +16,7 @@ import xml.etree.ElementTree as ET
 
 from ..config import SearchConfig
 from ..models import Job
-from .base import http_get, parse_date, strip_html
+from .base import http_get, posting_fields, strip_html
 
 log = logging.getLogger("jobsearch.sources.rss")
 
@@ -63,7 +63,7 @@ def _parse_rss(root: ET.Element, src: str, company: str) -> list[Job]:
                 url=link,
                 location=_guess_location(item),
                 description=strip_html(item.findtext("description") or ""),
-                posted_at=parse_date(item.findtext("pubDate")),
+                **posting_fields(item.findtext("pubDate")),
             )
         )
     return out
@@ -84,7 +84,7 @@ def _parse_atom(root: ET.Element, src: str, company: str) -> list[Job]:
                 company=company,
                 url=link,
                 description=strip_html(entry.findtext(f"{_ATOM}summary") or ""),
-                posted_at=parse_date(entry.findtext(f"{_ATOM}updated")),
+                **posting_fields(entry.findtext(f"{_ATOM}published")),
             )
         )
     return out

@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Early-career HR, recruiting and workplace counselling jobs in Delhi NCR and remote.">
   <title>Delhi NCR &amp; Remote Job Search</title>
-  <link rel="stylesheet" href="./style.css?v=tracker">
-  <script src="./tracker-sync.js?v=tracker" defer></script>
-  <script src="./tracker.js?v=tracker" defer></script>
-  <script src="./app.js?v=tracker" defer></script>
+  <link rel="stylesheet" href="./style.css?v=posted">
+  <script src="./tracker-sync.js?v=posted" defer></script>
+  <script src="./tracker.js?v=posted" defer></script>
+  <script src="./app.js?v=posted" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -86,8 +86,8 @@
         </fieldset>
       </div>
       <div class="filter-actions">
-        <label class="group-toggle"><input id="group-by-family" type="checkbox" checked> Group by role family</label>
-        <button type="button" id="toggle-families">Collapse all</button>
+        <label class="group-toggle"><input id="group-by-family" type="checkbox"> Group by role family</label>
+        <button type="button" id="toggle-families" hidden>Collapse all</button>
         <button type="reset" class="reset">Reset filters</button>
       </div>
     </form>
@@ -95,10 +95,9 @@
       <div><h2>Openings</h2><p id="count" role="status"></p></div>
       <label>Sort by
         <select id="sort" form="filters">
-          <option value="fit">Match score</option>
+          <option value="recent">Newest posted</option>
           <option value="experience">Lowest experience</option>
           <option value="pay">Highest stated pay</option>
-          <option value="recent">Most recent</option>
         </select>
       </label>
     </div>

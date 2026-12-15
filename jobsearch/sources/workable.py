@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from ..config import SearchConfig
 from ..models import Job
-from .base import http_get, parse_date, strip_html
+from .base import http_get, posting_fields, strip_html
 
 API = "https://apply.workable.com/api/v1/widget/accounts/{account}"
 
@@ -49,7 +49,7 @@ def fetch(search: SearchConfig, source_config: dict) -> list[Job]:
                     url=url,
                     location=location,
                     description=strip_html(item.get("description", "")),
-                    posted_at=parse_date(item.get("published_on") or item.get("created_at")),
+                    **posting_fields(item.get("published_on") or item.get("created_at"), estimated=not item.get("published_on")),
                     remote=remote,
                     employment_type=item.get("employment_type") or "",
                     reported_experience=experience if isinstance(experience, str) else "",

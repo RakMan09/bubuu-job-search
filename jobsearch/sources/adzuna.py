@@ -11,7 +11,7 @@ import logging
 
 from ..config import SearchConfig
 from ..models import Job
-from .base import http_get, parse_date, strip_html
+from .base import http_get, posting_fields, strip_html
 
 log = logging.getLogger("jobsearch.sources.adzuna")
 
@@ -69,7 +69,7 @@ def fetch(search: SearchConfig, source_config: dict) -> list[Job]:
                             url=url,
                             location=(item.get("location") or {}).get("display_name", ""),
                             description=strip_html(item.get("description", "")),
-                            posted_at=parse_date(item.get("created")),
+                            **posting_fields(item.get("created"), estimated=True),
                             salary=_salary(item),
                             remote=None,
                         )

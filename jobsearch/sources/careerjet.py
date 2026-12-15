@@ -10,7 +10,7 @@ import logging
 
 from ..config import SearchConfig
 from ..models import Job
-from .base import http_get, parse_date, strip_html
+from .base import http_get, posting_fields, strip_html
 
 log = logging.getLogger("jobsearch.sources.careerjet")
 
@@ -83,7 +83,7 @@ def fetch(search: SearchConfig, source_config: dict) -> list[Job]:
                             url=url,
                             location=item.get("locations", ""),
                             description=strip_html(item.get("description", "")),
-                            posted_at=parse_date(item.get("date")),
+                            **posting_fields(item.get("date")),
                             salary=item.get("salary", "") or "",
                         )
                     )

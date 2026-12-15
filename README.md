@@ -42,7 +42,7 @@ The public dashboard has four tabs. **Jobs** includes collapsible role families,
 3. On the LinkedIn computer, download and extract the [updated post-hider extension](https://github.com/RakMan09/bubuu-job-tracker-data/blob/main/extensions/linkedin-post-hider-tracker.zip). Keep the existing unpacked extension path to preserve its local filters, then reload it in Chrome's extensions page. Open the extension popup, expand **Private saved posts**, connect using the same private repo permissions, and select **Save to tracker** on a LinkedIn post. Only the shareable URL, visible author/link, company if available, and up to 800 characters of visible text are saved.
 4. On the search Mac, sign in to `gh` with access to the private repo or set `JOB_TRACKER_READ_TOKEN` to a token with **Contents: Read** for that repo. The runner loads saved search titles and pay settings at the beginning of each scan. If GitHub is unavailable, it uses the local configuration. Leave Jooble and Adzuna credentials in the runner's terminal environment.
 
-Private records go directly to the private tracker repository, including when the search Mac is off. Connected dashboard tabs load the latest private data on open or return to focus. The extension uses a Chrome service worker, keeps only unsent posts locally, and retries queued posts while connected. Tokens stay in the browser or extension session. Follow-up reminders appear in the open dashboard and use the browser's local time. Git history in the private repository retains prior versions. In **Match score** sorting, structured skip reasons lower the rank of similar jobs within the role family. An optional free-text reason applies only to the same employer and role.
+Private records go directly to the private tracker repository, including when the search Mac is off. Connected dashboard tabs load the latest private data on open or return to focus. The extension uses a Chrome service worker, keeps only unsent posts locally, and retries queued posts while connected. Tokens stay in the browser or extension session. Follow-up reminders appear in the open dashboard and use the browser's local time. Git history in the private repository retains prior versions. Structured skip reasons lower the match score of similar jobs within the role family. The adjusted score breaks ties in posting time. An optional free-text reason applies only to the same employer and role.
 
 ## How listings are ranked
 
@@ -55,7 +55,11 @@ Private records go directly to the private tracker repository, including when th
 
 - The search excludes titles containing **Senior** or **Sr.**, stated take-home at or below ₹35,000, and advertised ranges capped at ₹35,000 or less. Six-day roles require at least ₹50,000 in stated take-home.
 - Experience minimums above two years and ranges starting at two and extending higher are excluded. A range such as 1–3 years remains eligible. The search also excludes an explicit requirement for HR or recruiting experience when the posting gives no indication that psychology or related experience is accepted.
-- Expand a listing’s score to see the breakdown. Clear **Group by role family** to compare scores across all roles in one list. The pay sliders match listings whose stated range overlaps the selected interval.
+- Expand a listing’s score to see the breakdown. Turn on **Group by role family** to view collapsible families with each family sorted independently. The pay sliders match listings whose stated range overlaps the selected interval.
+
+## Posting dates and times
+
+Listings open in **Newest posted** order across all families. The site shows a source-reported posting date and, when the source supplies a clock time and timezone, converts it to IST. Exact timestamps sort before date-only entries on the same calendar day. Match score breaks ties, including among undated jobs at the bottom. JobSpy may supply only a date, and dates derived from relative age on Glassdoor or Google are approximate. Adzuna and Lever creation dates are marked as estimates. Jooble's last-update timestamp, the scan time, and the time a listing was first observed are excluded from the posting date.
 
 ## Source coverage
 

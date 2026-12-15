@@ -181,3 +181,46 @@ def test_partial_source_preserves_pay_and_schedule(config):
     path = snapshot([current], config)
     row = json.loads(path.read_text())["jobs"][0]
     assert row["working_days"] == 5 and row["pay_confirmed"] and row["experience"] == 1
+
+
+def test_posting_timeline_prefers_recency_and_uses_score_for_ties(config):
+    from datetime import datetime, timedelta, timezone
+
+    from jobsearch.sources.base import posting_fields
+
+    today = datetime.now(timezone.utc).date()
+    old = (today - timedelta(days=1)).isoformat()
+    day = today.isoformat()
+    jobs = [
+        Job("test", "HR Recruiter", "Undated", "https://example.com/none", "Delhi", salary="in hand ₹70,000/month"),
+        Job("test", "HR Recruiter", "Undated low", "https://example.com/none-low", "Delhi"),
+        Job("test", "HR Recruiter", "Older", "https://example.com/old", "Delhi", salary="in hand ₹90,000/month",
+            **posting_fields(f"{old}T16:00:00Z")),
+        Job("test", "HR Recruiter", "Calendar day", "https://example.com/day", "Delhi", salary="in hand ₹60,000/month",
+            **posting_fields(day, estimated=True)),
+        Job("test", "HR Recruiter", "Same time low", "https://example.com/low", "Delhi",
+            **posting_fields(f"{day}T03:00:00Z")),
+        Job("test", "HR Recruiter", "Same time high", "https://example.com/high", "Delhi",
+            salary="in hand ₹45,000/month", **posting_fields(f"{day}T08:30:00+05:30")),
+    ]
+    data = json.loads(snapshot(jobs, config).read_text())
+    rows = data["jobs"]
+    assert [row["company"] for row in rows] == [
+        "Same time high", "Same time low", "Calendar day", "Older", "Undated", "Undated low",
+    ]
+    assert rows[0]["posted_at"] == rows[1]["posted_at"] == f"{day}T08:30:00.000+05:30"
+    assert rows[2]["posted_at"] == day and rows[2]["posted_at_estimated"]
+    assert rows[-1]["posted_at"] == ""
+    assert normalize_feed(data, config)["jobs"] == rows
+    assert not posting_fields("December 2026")
+    assert posting_fields(f"{day}T08:00:30")["posted_date_only"]
+
+
+def test_jooble_update_from_old_snapshot_is_removed(config):
+    row = evaluate(posting(), config)
+    row.update(source="jooble", posted_at="2026-12-12")
+    row.pop("posted_at_estimated")
+    row["evidence"]["posted_at"] = {"text": "2026-12-12"}
+    refreshed = normalize_feed({"jobs": [row]}, config)["jobs"][0]
+    assert not refreshed["posted_at"]
+    assert "posted_at" not in refreshed["evidence"]

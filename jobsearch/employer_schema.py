@@ -11,7 +11,7 @@ from urllib.robotparser import RobotFileParser
 
 import requests
 
-from .sources.base import parse_date, strip_html
+from .sources.base import parse_date, posting_fields, strip_html
 
 log = logging.getLogger("jobsearch.employer_schema")
 USER_AGENT = "jobsearch-bot"
@@ -163,9 +163,11 @@ def apply_posting(job, posting: dict) -> bool:
 
     if isinstance(posting.get("workHours"), str):
         job.structured_fields["workweek"] = strip_html(posting["workHours"])
-    if posted := parse_date(posting.get("datePosted")):
-        job.posted_at = posted
-        job.structured_fields["posted_at"] = posted.date().isoformat()
+    if fields := posting_fields(posting.get("datePosted")):
+        job.posted_at = fields["posted_at"]
+        job.posted_date_only = fields["posted_date_only"]
+        job.posted_at_estimated = False
+        job.structured_fields["posted_at"] = posting["datePosted"]
     types = [kind.replace("_", " ").title() for kind in _items(posting.get("employmentType")) if isinstance(kind, str)]
     if types:
         job.employment_type = " / ".join(types)

@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from ..config import SearchConfig
 from ..models import Job
-from .base import http_get, parse_date, strip_html
+from .base import http_get, posting_fields, strip_html
 
 API = "https://api.lever.co/v0/postings/{company}"
 
@@ -41,7 +41,7 @@ def fetch(search: SearchConfig, source_config: dict) -> list[Job]:
                     url=item.get("hostedUrl", ""),
                     location=loc,
                     description=strip_html(item.get("descriptionPlain") or item.get("description", "")),
-                    posted_at=parse_date(item.get("createdAt")),
+                    **posting_fields(item.get("createdAt"), estimated=True),
                     remote=item.get("workplaceType") == "remote" or "remote" in loc.lower(),
                     employment_type=categories.get("commitment") or "",
                     structured_fields={"work_mode": item["workplaceType"].title()} if item.get("workplaceType") not in (None, "", "unspecified") else {},

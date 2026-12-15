@@ -54,6 +54,8 @@ class Job:
     employer_watch: str = ""
     employment_type: str = ""
     structured_fields: dict[str, str] = field(default_factory=dict)
+    posted_date_only: bool = False
+    posted_at_estimated: bool = False
 
     @property
     def fingerprint(self) -> str:

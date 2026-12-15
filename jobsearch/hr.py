@@ -14,13 +14,16 @@ from html import unescape
 from itertools import chain
 from pathlib import Path
 from urllib.parse import urlsplit
+from zoneinfo import ZoneInfo
 
 from .config import Config
 from .hr_experience import Requirement, allows_candidate, band, requirement_from, requires_other_background
 from .models import Job
 from .scoring import FOREIGN_REMOTE
+from .sources.base import posting_fields
 
 log = logging.getLogger("jobsearch.hr")
+INDIA_TIME = ZoneInfo("Asia/Kolkata")
 
 AMOUNT = r"(\d[\d,]*(?:\.\d+)?)[ \t]*(lakhs?|lacs?|lpa|k)?"
 SALARY = re.compile(
@@ -222,13 +225,21 @@ def evidence_record(kind: str, value: str, url: str) -> dict:
     return {"kind": kind, "text": CONTACT.sub("[contact omitted]", " ".join(value.split()))[:220], "url": url}
 
 
+def posting_value(posted: datetime | None, date_only: bool) -> str:
+    if posted is None:
+        return ""
+    if date_only or posted.tzinfo is None:
+        return posted.date().isoformat()
+    return posted.astimezone(INDIA_TIME).isoformat(timespec="milliseconds")
+
+
 def listing_evidence(job: Job, lines: list[str], pay_text: str, schedule: str, requirement: Requirement | None) -> dict:
     evidence = {}
     for field, value in (
         ("location", job.location),
         ("pay", pay_text),
         ("workweek", schedule),
-        ("posted_at", job.posted_at.date().isoformat() if job.posted_at else ""),
+        ("posted_at", posting_value(job.posted_at, job.posted_date_only)),
         ("employment_type", job.employment_type),
         ("work_mode", job.structured_fields.get("work_mode") or ("Remote" if job.remote is True else "")),
     ):
@@ -238,6 +249,11 @@ def listing_evidence(job: Job, lines: list[str], pay_text: str, schedule: str, r
         if field in {"location", "posted_at", "employment_type", "work_mode"} or field == "pay" and value == job.salary:
             if kind == "Posting text":
                 kind = "Listing field"
+        if field == "posted_at":
+            if structured:
+                kind = "Employer structured data"
+            elif job.posted_at_estimated:
+                kind = "Source listing date estimate"
         if text:
             evidence[field] = evidence_record(kind, text, job.url)
     if requirement:
@@ -308,6 +324,16 @@ def normalize_feed(data: dict, config: Config) -> dict:
         if not allows_candidate(row["experience"], row["experience_max"]) or requires_other_background(lines):
             continue
         row["role_family"] = next((family for family, roles in families.items() if row["role"] in roles), "Other roles")
+        # Earlier snapshots used Jooble's last-update field as a posting date.
+        if row["source"] == "jooble" and "posted_at_estimated" not in row:
+            row["posted_at"] = ""
+            row["evidence"] = {key: field for key, field in row.get("evidence", {}).items() if key != "posted_at"}
+        fields = posting_fields(row.get("posted_at"))
+        row["posted_at"] = posting_value(fields.get("posted_at"), fields.get("posted_date_only", False))
+        row.setdefault(
+            "posted_at_estimated",
+            row["source"] in {"adzuna", "glassdoor", "google"} or row["source"].startswith("lever:"),
+        )
         row.setdefault("evidence", legacy_evidence(row))
         if row["source"] == "adzuna":
             row["adzuna_attribution"] = True
@@ -330,11 +356,30 @@ def acceptable_workweek(days: int | None, pay: dict | None, confirmed: bool, con
     return True
 
 
+def preserve_posting_time(row: dict, other: dict) -> None:
+    current, alternative = row.get("posted_at", ""), other.get("posted_at", "")
+    if not alternative:
+        return
+    estimate = other.get("posted_at_estimated", False)
+    finer = len(current) == 10 and len(alternative) > 10 and current == alternative[:10]
+    if not current or (not estimate and (row.get("posted_at_estimated") or finer)):
+        row.update(posted_at=alternative, posted_at_estimated=estimate)
+        evidence = dict(row.get("evidence", {}))
+        if other_evidence := other.get("evidence", {}).get("posted_at"):
+            evidence["posted_at"] = other_evidence
+            if other.get("adzuna_attribution") or other.get("source") == "adzuna":
+                row["adzuna_attribution"] = True
+        else:
+            evidence.pop("posted_at", None)
+        row["evidence"] = evidence
+
+
 def preserve_details(row: dict, old: dict, config: Config) -> dict | None:
     if identity(row) != identity(old):
         return row
     row["evidence"] = dict(row.get("evidence", {}))
     other_evidence = old.get("evidence", {})
+    preserve_posting_time(row, old)
 
     def pay_quality(listing):
         pay = listing.get("pay") or {}
@@ -421,7 +466,8 @@ def evaluate(job: Job, config: Config) -> dict | None:
         "employer_watch": job.employer_watch,
         "employment_type": job.employment_type,
         "evidence": listing_evidence(job, lines, evidence or job.salary, schedule, requirement),
-        "posted_at": job.posted_at.date().isoformat() if job.posted_at else "",
+        "posted_at": posting_value(job.posted_at, job.posted_date_only),
+        "posted_at_estimated": job.posted_at_estimated,
         "pay": amount,
         "pay_text": CONTACT.sub("[contact omitted]", evidence or job.salary)[:180],
         "pay_confirmed": confirmed,
@@ -435,6 +481,10 @@ def evaluate(job: Job, config: Config) -> dict | None:
 
 
 def rank(row: dict) -> tuple:
+    return row["posted_at"], row["score"]
+
+
+def match_quality(row: dict) -> tuple:
     return (
         row["score"],
         (row["pay"] or {}).get("min") or 0,
@@ -497,7 +547,7 @@ def snapshot(raw: list[Job], config: Config, watchlist: list[dict] | None = None
             rows[identity(row)] = row
 
     def quality(row: dict) -> tuple:
-        return bool(row.get("employer_watch")), row["pay_confirmed"], row["working_days"] is not None, len(row["expectations"]), rank(row)
+        return bool(row.get("employer_watch")), row["pay_confirmed"], row["working_days"] is not None, len(row["expectations"]), match_quality(row)
 
     fresh = {}
     for job in raw:
@@ -505,8 +555,11 @@ def snapshot(raw: list[Job], config: Config, watchlist: list[dict] | None = None
             continue
         try:
             row = evaluate(job, config)
-            if row and job.summary_only and job.url in prior_by_url and row["source"] == prior_by_url[job.url]["source"]:
-                row = preserve_details(row, prior_by_url[job.url], config)
+            if row and (earlier := prior_by_url.get(job.url)) and row["source"] == earlier["source"]:
+                if job.summary_only:
+                    row = preserve_details(row, earlier, config)
+                elif identity(row) == identity(earlier):
+                    preserve_posting_time(row, earlier)
         except (ValueError, OverflowError) as exc:
             log.warning("Skipping malformed posting %r: %s", job.title, exc)
             continue
@@ -525,6 +578,7 @@ def snapshot(raw: list[Job], config: Config, watchlist: list[dict] | None = None
                     row["last_seen"] = now.date().isoformat()
                 elif key in fresh:
                     row = preferred
+                    preserve_posting_time(row, other)
             fresh[key] = row
     rows.update(fresh)
     data = {
