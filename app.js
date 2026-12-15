@@ -75,6 +75,7 @@ function fact(label, value, note) {
 const evidenceNames = {
   pay: "Pay", workweek: "Workweek", experience: "Experience", location: "Location",
   work_mode: "Work arrangement", posted_at: "Posting date", employment_type: "Employment type",
+  expectations: "Responsibilities",
 };
 
 function jobDetails(job) {
@@ -244,6 +245,8 @@ function jobRow(job, clock) {
   if (job.region === "Location Unspecified") location = "Location unspecified";
   if (job.region === "Remote" && !/remote/i.test(location)) location = `Remote · ${location}`;
   info.append(element("p", [job.company, location].filter(Boolean).join(" · "), "location"));
+  if (job.reviewed) info.append(element("small", "Reviewed", "review-badge"));
+  if (job.reviewWarning) info.append(element("small", job.reviewWarning, "review-warning"));
   if (job.employer_watch || job.employment_type) {
     info.append(element("small", [job.employer_watch ? "Employer feed" : "", job.employment_type].filter(Boolean).join(" · ")));
   }
@@ -275,7 +278,7 @@ function jobRow(job, clock) {
   action.append(element("small", sourceName(job.source)));
   const posted = postingTime(job, clock);
   if (posted) action.append(posted);
-  action.append(JobTracker.jobButton(job));
+  action.append(JobTracker.jobButton(job), JobReview.jobButton(job));
   row.append(
     info,
     score,
@@ -345,7 +348,7 @@ function filteredJobs(clock, selection) {
     .map(key => [key, byId(key).value]));
   const bounds = payBounds();
   const payRangeActive = bounds.min > 0 || bounds.max < Infinity;
-  return snapshot.jobs.filter(job => {
+  return snapshot.jobs.map(job => JobReview.applyToJob(job, snapshot)).filter(job => {
     const schedule = job.working_days?.toString() ?? (job.schedule ? "variable" : "unknown");
     const experience = job.experience_band ?? "unknown";
     const source = sourceName(job.source);
@@ -445,6 +448,7 @@ async function start() {
     populateSelect(byId("family"), Array.from(families));
     populateSelect(byId("source"), Array.from(new Set(snapshot.jobs.map(job => job.source))).sort(), name => sourceName(name));
     JobTracker.setCatalog(snapshot);
+    JobReview.setCatalog(snapshot.jobs);
     renderEmployers(snapshot.employer_watchlist);
     populateRoles();
     renderRegions();
