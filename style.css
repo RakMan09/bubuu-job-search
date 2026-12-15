@@ -125,3 +125,10 @@ footer { padding-block: 1.1rem 2rem; font-size: .9rem; }
 .job-group > summary h3 { padding: 0 .3rem; background: transparent; }
 
 .job-action time { display: block; font-size: .83rem; color: #43544a; }
+
+.posting-filter, .posting-window { display: grid; gap: .35rem; min-width: 0; }
+.posting-window { padding-top: .15rem; }
+.posting-window label { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .15rem .5rem; }
+.posting-window output { color: var(--green); }
+.posting-window input { width: 100%; margin: 0; accent-color: var(--green); }
+.posting-window small { color: var(--muted); }

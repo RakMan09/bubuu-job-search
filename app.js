@@ -147,19 +147,96 @@ const indiaDateTime = new Intl.DateTimeFormat("en-IN", {
   dateStyle: "medium", timeStyle: "medium", timeZone: "Asia/Kolkata",
 });
 
-function postingTime(job) {
-  if (!job.posted_at) return null;
-  const date = new Date(job.posted_at);
+const indiaDay = new Intl.DateTimeFormat("en", {
+  timeZone: "Asia/Kolkata", year: "numeric", month: "numeric", day: "numeric",
+});
+const hourMs = 3600000;
+const dayMs = 24 * hourMs;
+let renderedPostingClock;
+
+function postingClock(now = Date.now()) {
+  const parts = Object.fromEntries(indiaDay.formatToParts(now).map(part => [part.type, Number(part.value)]));
+  return {now, today: Date.UTC(parts.year, parts.month - 1, parts.day)};
+}
+
+function postingDayLabel(days) {
+  if (days === 0) return "Today";
+  return days === 1 ? "Yesterday" : `${days} days ago`;
+}
+
+function postingSelection() {
+  const mode = byId("posting-age").value;
+  const amount = mode ? Number(byId(`posting-${mode}`).value) : 0;
+  return {mode, amount};
+}
+
+function updatePostingControls() {
+  const selection = postingSelection();
+  for (const unit of ["days", "hours"]) {
+    byId(`posting-${unit}-window`).hidden = selection.mode !== unit;
+  }
+  if (!selection.mode) return;
+  const label = selection.mode === "days" ? postingDayLabel(selection.amount)
+    : `Last ${selection.amount} ${selection.amount === 1 ? "hour" : "hours"}`;
+  byId(`posting-${selection.mode}-label`).value = label;
+  byId(`posting-${selection.mode}`).setAttribute("aria-valuetext", label);
+}
+
+function matchesPostingAge(value, selection, clock) {
+  if (!selection.mode) return true;
+  if (!value) return false;
+  if (selection.mode === "days") {
+    return clock.today - Date.parse(value.slice(0, 10)) === selection.amount * dayMs;
+  }
+  const elapsed = clock.now - Date.parse(value);
+  return value.length > 10 && elapsed >= 0 && elapsed <= selection.amount * hourMs;
+}
+
+function postingLabel(value, estimated, clock, absolute) {
+  // The feed expresses zoned timestamps in IST and leaves calendar-only dates intact.
+  const days = (clock.today - Date.parse(value.slice(0, 10))) / dayMs;
+  const elapsed = clock.now - Date.parse(value);
+  let label = days < 0 ? absolute : postingDayLabel(days);
+  if (days >= 0 && days <= 1 && value.length > 10 && elapsed >= 0) {
+    const hours = Math.floor(elapsed / hourMs);
+    const minutes = Math.floor(elapsed / 60000);
+    const age = hours ? `${hours} ${hours === 1 ? "hour" : "hours"} ago`
+      : minutes ? `${minutes} ${minutes === 1 ? "minute" : "minutes"} ago` : "Just now";
+    label += ` · ${age}`;
+  }
+  return estimated ? `${label} (approx.)` : label;
+}
+
+function postingTime(job, clock) {
+  const date = new Date(job.posted_at || NaN);
   if (!Number.isFinite(date.getTime())) return null;
-  const dayOnly = job.posted_at.length === 10;
-  const formatted = dayOnly ? calendarDate.format(date) : `${indiaDateTime.format(date)} IST`;
-  const label = job.posted_at_estimated ? "Approx. posted" : "Posted";
-  const time = element("time", `${label} ${formatted}`);
+  const time = element("time", "", "job-posted");
   time.dateTime = job.posted_at;
+  time.dataset.absolute = job.posted_at.length === 10 ? calendarDate.format(date) : `${indiaDateTime.format(date)} IST`;
+  time.dataset.estimated = String(Boolean(job.posted_at_estimated));
+  time.title = `Posted ${time.dataset.absolute}${job.posted_at_estimated ? " (approx.)" : ""}`;
+  time.textContent = postingLabel(time.dateTime, job.posted_at_estimated, clock, time.dataset.absolute);
   return time;
 }
 
-function jobRow(job) {
+function refreshPostingTimes() {
+  if (document.hidden || !renderedPostingClock) return;
+  const clock = postingClock();
+  const selection = postingSelection();
+  const resultChanged = selection.mode && snapshot.jobs.some(job =>
+    matchesPostingAge(job.posted_at, selection, clock) !== matchesPostingAge(job.posted_at, selection, renderedPostingClock));
+  if (resultChanged) {
+    render();
+    return;
+  }
+  for (const time of byId("list").querySelectorAll(".job-posted")) {
+    const next = postingLabel(time.dateTime, time.dataset.estimated === "true", clock, time.dataset.absolute);
+    if (next !== time.textContent) time.textContent = next;
+  }
+  renderedPostingClock = clock;
+}
+
+function jobRow(job, clock) {
   const row = element("article", "", "job-row");
   const info = element("div", "", "job-info");
   info.append(element("h4", job.title));
@@ -196,7 +273,7 @@ function jobRow(job) {
     action.append(link);
   }
   action.append(element("small", sourceName(job.source)));
-  const posted = postingTime(job);
+  const posted = postingTime(job, clock);
   if (posted) action.append(posted);
   action.append(JobTracker.jobButton(job));
   row.append(
@@ -210,7 +287,7 @@ function jobRow(job) {
   return row;
 }
 
-function groupRows(rows) {
+function groupRows(rows, clock) {
   const groups = new Map();
   const grouped = byId("group-by-family").checked;
   for (const job of rows) {
@@ -235,7 +312,7 @@ function groupRows(rows) {
     for (const label of ["Job", "Match score", "Monthly pay", "Workweek", "Experience", "Listing"]) {
       columns.append(element("span", label));
     }
-    section.append(columns, ...items.map(jobRow));
+    section.append(columns, ...items.map(job => jobRow(job, clock)));
     return section;
   });
 }
@@ -262,7 +339,7 @@ function updatePayLabels(event) {
   max.setAttribute("aria-valuetext", maxLabel);
 }
 
-function filteredJobs() {
+function filteredJobs(clock, selection) {
   const query = byId("query").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const filters = Object.fromEntries(["family", "role", "experience", "schedule", "pay-type", "source", "direct"]
     .map(key => [key, byId(key).value]));
@@ -275,7 +352,8 @@ function filteredJobs() {
     const text = [job.title, job.company, job.location, job.region, job.role, job.role_family, source,
       ...(job.expectations ?? [])].join(" ").toLowerCase();
     const payType = job.pay_confirmed ? "confirmed" : job.pay ? "advertised" : "unknown";
-    return JobTracker.matchesStatus(job, byId("job-status-filter").value) &&
+    return matchesPostingAge(job.posted_at, selection, clock) &&
+      JobTracker.matchesStatus(job, byId("job-status-filter").value) &&
       (selectedRegion === "All areas" || job.region === selectedRegion) &&
       (!filters.family || job.role_family === filters.family) &&
       (!filters.role || job.role === filters.role) &&
@@ -291,7 +369,8 @@ function filteredJobs() {
 
 function render() {
   if (!snapshot) return;
-  const filtered = filteredJobs();
+  const clock = postingClock();
+  const filtered = filteredJobs(clock, postingSelection());
   const ordering = {
     experience: (a, b) => (a.experience ?? Infinity) - (b.experience ?? Infinity),
     recent: (a, b) => {
@@ -302,7 +381,8 @@ function render() {
     pay: (a, b) => (b.pay?.min ?? b.pay?.max ?? 0) - (a.pay?.min ?? a.pay?.max ?? 0),
   }[byId("sort").value];
   if (ordering) filtered.sort(ordering);
-  byId("list").replaceChildren(...groupRows(filtered));
+  byId("list").replaceChildren(...groupRows(filtered, clock));
+  renderedPostingClock = clock;
   byId("count").textContent = `${filtered.length} of ${snapshot.jobs.length} listings`;
   byId("empty").hidden = filtered.length > 0;
   byId("empty").textContent = snapshot.jobs.length
@@ -381,11 +461,13 @@ byId("pay-min").max = unbounded - 1;
 byId("pay-max").max = unbounded;
 byId("pay-max").defaultValue = unbounded;
 updatePayLabels();
+updatePostingControls();
 byId("filters").addEventListener("submit", event => event.preventDefault());
 byId("filters").addEventListener("input", event => {
   if (!snapshot) return;
   if (event.target.id === "family") populateRoles();
-  if (event.target.type === "range") updatePayLabels(event);
+  if (event.target.id.startsWith("pay-") && event.target.type === "range") updatePayLabels(event);
+  if (event.target.id.startsWith("posting-")) updatePostingControls();
   render();
 });
 byId("sort").addEventListener("input", render);
@@ -396,6 +478,7 @@ byId("filters").addEventListener("reset", () => {
     populateRoles();
     renderRegions();
     updatePayLabels();
+    updatePostingControls();
     render();
   }, 0);
 });
@@ -406,4 +489,6 @@ byId("toggle-families").addEventListener("click", event => {
   render();
 });
 document.addEventListener("tracker:change", render);
+document.addEventListener("visibilitychange", refreshPostingTimes);
+setInterval(refreshPostingTimes, 60000);
 start();
