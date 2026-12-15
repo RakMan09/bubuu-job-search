@@ -61,6 +61,8 @@ Private records go directly to the private tracker repository, including when th
 
 Listings open in **Newest posted** order across all families. The site shows a source-reported posting date and, when the source supplies a clock time and timezone, converts it to IST. Exact timestamps sort before date-only entries on the same calendar day. Match score breaks ties, including among undated jobs at the bottom. JobSpy may supply only a date, and dates derived from relative age on Glassdoor or Google are approximate. Adzuna and Lever creation dates are marked as estimates. Jooble's last-update timestamp, the scan time, and the time a listing was first observed are excluded from the posting date.
 
+Listing labels update from today's calendar date in India. The exact date and available time appear when you hover over the label. Under **Posted**, use the day slider to choose today, yesterday, or a specific day up to 30 days ago. The hour slider covers the last 1–72 hours and uses source clock times. Clear the filter with **Any time** to include listings with no posting date.
+
 ## Source coverage
 
 The direct-board adapter searches LinkedIn, Indeed, Naukri, Google Jobs and Glassdoor. Optional API access uses `ADZUNA_APP_ID` and `ADZUNA_APP_KEY`, `RAPIDAPI_KEY` for JSearch, `JOOBLE_API_KEY`, or `CAREERJET_AFFID`. Set them in the terminal environment when available. RSS/Atom feeds can be added in `config.yaml`. Sources can rate-limit or omit fields, and some require permission or an API subscription. Use each source through access that permits automated retrieval and publication.
