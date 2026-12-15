@@ -20,7 +20,7 @@ let snapshot = null;
 
 function sourceName(source) {
   const [provider, board] = source.split(":");
-  const platforms = {lever: "Lever", workable: "Workable", greenhouse: "Greenhouse", ashby: "Ashby"};
+  const platforms = {lever: "Lever", workable: "Workable", greenhouse: "Greenhouse", ashby: "Ashby", smartrecruiters: "SmartRecruiters"};
   return sourceNames[source] ?? (board && platforms[provider] ? `${platforms[provider]} · ${board}` : source);
 }
 
@@ -131,7 +131,7 @@ function renderEmployers(entries) {
       }
       const status = employer.status === "manual" ? "Manual" : employer.status === "checked"
         ? `Automatic · ${employer.matches || 0} matching ${employer.matches === 1 ? "job" : "jobs"}`
-        : "Automatic · feed returned no data";
+        : employer.status === "partial" ? "Automatic · some details unavailable" : "Automatic · feed returned no data";
       row.append(link, element("small", status));
       list.append(row);
     }

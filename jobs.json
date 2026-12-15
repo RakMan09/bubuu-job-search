@@ -95,26 +95,6 @@
       "matches": 0
     },
     {
-      "name": "Randstad India",
-      "url": "https://www.randstad.in/jobs/",
-      "category": "Staffing",
-      "provider": null,
-      "status": "manual",
-      "checked_at": null,
-      "listings": 0,
-      "matches": 0
-    },
-    {
-      "name": "Adecco India",
-      "url": "https://www.adecco.com/en-in",
-      "category": "Staffing",
-      "provider": null,
-      "status": "manual",
-      "checked_at": null,
-      "listings": 0,
-      "matches": 0
-    },
-    {
       "name": "Paytm",
       "url": "https://jobs.lever.co/paytm",
       "category": "NCR employers",
@@ -168,6 +148,76 @@
       "name": "ZS India",
       "url": "https://www.zs.com/careers/where-we-work/india",
       "category": "NCR employers",
+      "provider": null,
+      "status": "manual",
+      "checked_at": null,
+      "listings": 0,
+      "matches": 0
+    },
+    {
+      "name": "Randstad India HR jobs",
+      "url": "https://www.randstad.in/jobs/s-hr/",
+      "category": "Staffing",
+      "provider": null,
+      "status": "manual",
+      "checked_at": null,
+      "listings": 0,
+      "matches": 0
+    },
+    {
+      "name": "Cielo",
+      "url": "https://careers.cielotalent.com/",
+      "category": "Staffing",
+      "provider": "smartrecruiters",
+      "status": "checked",
+      "checked_at": "2026-12-15T17:43:14+00:00",
+      "listings": 8,
+      "matches": 1
+    },
+    {
+      "name": "Allegis Global Solutions",
+      "url": "https://www.allegisglobalsolutions.com/en-au/about-us/jobs",
+      "category": "Staffing",
+      "provider": "smartrecruiters",
+      "status": "checked",
+      "checked_at": "2026-12-15T17:43:14+00:00",
+      "listings": 24,
+      "matches": 0
+    },
+    {
+      "name": "TeamLease",
+      "url": "https://www.teamlease.com/",
+      "category": "Staffing",
+      "provider": null,
+      "status": "manual",
+      "checked_at": null,
+      "listings": 0,
+      "matches": 0
+    },
+    {
+      "name": "CIEL HR",
+      "url": "https://www.cielhr.com/jobs",
+      "category": "Staffing",
+      "provider": null,
+      "status": "manual",
+      "checked_at": null,
+      "listings": 0,
+      "matches": 0
+    },
+    {
+      "name": "Quess",
+      "url": "https://careers.quesscorp.com/",
+      "category": "Staffing",
+      "provider": null,
+      "status": "manual",
+      "checked_at": null,
+      "listings": 0,
+      "matches": 0
+    },
+    {
+      "name": "Adecco India",
+      "url": "https://www.adecco.com/en-in",
+      "category": "Staffing",
       "provider": null,
       "status": "manual",
       "checked_at": null,
@@ -4968,6 +5018,74 @@
       "posted_at_estimated": false
     },
     {
+      "title": "Recruiter ( 6-month contract)",
+      "company": "Cielo",
+      "role": "Recruiter",
+      "role_family": "Recruiting & Talent Acquisition",
+      "title_match": "Target title",
+      "region": "Gurgaon",
+      "location": "Gurugram, HR, India",
+      "url": "https://jobs.smartrecruiters.com/Cielo2/744000166380639",
+      "source": "smartrecruiters:Cielo2",
+      "adzuna_attribution": false,
+      "employer_watch": "Cielo",
+      "employment_type": "Full-time",
+      "evidence": {
+        "location": {
+          "kind": "Employer structured data",
+          "text": "Gurugram, HR, India",
+          "url": "https://jobs.smartrecruiters.com/Cielo2/744000166380639"
+        },
+        "posted_at": {
+          "kind": "Employer structured data",
+          "text": "2026-12-10T12:38:09.510+05:30",
+          "url": "https://jobs.smartrecruiters.com/Cielo2/744000166380639"
+        },
+        "employment_type": {
+          "kind": "Employer structured data",
+          "text": "Full-time",
+          "url": "https://jobs.smartrecruiters.com/Cielo2/744000166380639"
+        },
+        "work_mode": {
+          "kind": "Employer structured data",
+          "text": "Hybrid",
+          "url": "https://jobs.smartrecruiters.com/Cielo2/744000166380639"
+        },
+        "pay": {
+          "kind": "Listing field",
+          "text": "Rs.600000 - 800000 per year",
+          "url": "https://jobviewtrack.com/v2/zclua8tScGYIJgmWPRNRjsBMdnouvGza7M9oNCy8wWkV-wWGjVl9Takx7-O9HJwWja6dzKwOLqYA-IrP3XQENxeRID8L8jj1aystDKYTs0zeqTBRWUDJVG3veIBkMjA0kwTznnbVlmOdFsMqt1CCbbhiZ_LGM6c46SWAQb6qIOasnYH2rN01Z8KptJ6wiAaAiQQDeEf8XZel6ONDZIqglQ"
+        }
+      },
+      "posted_at": "2026-12-10T12:38:09.510+05:30",
+      "posted_at_estimated": false,
+      "pay": {
+        "basis": "advertised",
+        "min": 50000.0,
+        "max": 66666.67
+      },
+      "pay_text": "Rs.600000 - 800000 per year",
+      "pay_confirmed": false,
+      "working_days": null,
+      "schedule": "",
+      "experience": null,
+      "experience_max": null,
+      "experience_open": false,
+      "experience_band": "unknown",
+      "expectations": [
+        "Duties and Responsibilities:",
+        "Lead detailed intake meetings with hiring managers to determine position specifications, providing relevant market data and recommendations."
+      ],
+      "score": 41,
+      "score_breakdown": {
+        "pay": 20,
+        "workweek": 8,
+        "experience": 4,
+        "location": 9
+      },
+      "last_seen": "2026-12-15"
+    },
+    {
       "title": "Walk-in || US IT Recruiter",
       "company": "Sysmind",
       "role": "Recruiter",
@@ -5508,61 +5626,6 @@
         "location": 15
       },
       "last_seen": "2026-12-11",
-      "posted_at_estimated": false
-    },
-    {
-      "title": "Recruiter ( 6-month contract)",
-      "company": "Cielo",
-      "role": "Recruiter",
-      "role_family": "Recruiting & Talent Acquisition",
-      "title_match": "Target title",
-      "region": "Gurgaon",
-      "location": "Gurgaon, Haryana",
-      "url": "https://jobviewtrack.com/v2/zclua8tScGYIJgmWPRNRjsBMdnouvGza7M9oNCy8wWkV-wWGjVl9Takx7-O9HJwWja6dzKwOLqYA-IrP3XQENxeRID8L8jj1aystDKYTs0zeqTBRWUDJVG3veIBkMjA0kwTznnbVlmOdFsMqt1CCbbhiZ_LGM6c46SWAQb6qIOasnYH2rN01Z8KptJ6wiAaAiQQDeEf8XZel6ONDZIqglQ",
-      "source": "careerjet",
-      "adzuna_attribution": false,
-      "employer_watch": "",
-      "employment_type": "",
-      "evidence": {
-        "location": {
-          "kind": "Listing field",
-          "text": "Gurgaon, Haryana",
-          "url": "https://jobviewtrack.com/v2/zclua8tScGYIJgmWPRNRjsBMdnouvGza7M9oNCy8wWkV-wWGjVl9Takx7-O9HJwWja6dzKwOLqYA-IrP3XQENxeRID8L8jj1aystDKYTs0zeqTBRWUDJVG3veIBkMjA0kwTznnbVlmOdFsMqt1CCbbhiZ_LGM6c46SWAQb6qIOasnYH2rN01Z8KptJ6wiAaAiQQDeEf8XZel6ONDZIqglQ"
-        },
-        "pay": {
-          "kind": "Listing field",
-          "text": "Rs.600000 - 800000 per year",
-          "url": "https://jobviewtrack.com/v2/zclua8tScGYIJgmWPRNRjsBMdnouvGza7M9oNCy8wWkV-wWGjVl9Takx7-O9HJwWja6dzKwOLqYA-IrP3XQENxeRID8L8jj1aystDKYTs0zeqTBRWUDJVG3veIBkMjA0kwTznnbVlmOdFsMqt1CCbbhiZ_LGM6c46SWAQb6qIOasnYH2rN01Z8KptJ6wiAaAiQQDeEf8XZel6ONDZIqglQ"
-        },
-        "posted_at": {
-          "kind": "Listing field",
-          "text": "2026-12-10",
-          "url": "https://jobviewtrack.com/v2/zclua8tScGYIJgmWPRNRjsBMdnouvGza7M9oNCy8wWkV-wWGjVl9Takx7-O9HJwWja6dzKwOLqYA-IrP3XQENxeRID8L8jj1aystDKYTs0zeqTBRWUDJVG3veIBkMjA0kwTznnbVlmOdFsMqt1CCbbhiZ_LGM6c46SWAQb6qIOasnYH2rN01Z8KptJ6wiAaAiQQDeEf8XZel6ONDZIqglQ"
-        }
-      },
-      "posted_at": "2026-12-10",
-      "pay": {
-        "basis": "advertised",
-        "min": 50000.0,
-        "max": 66666.67
-      },
-      "pay_text": "Rs.600000 - 800000 per year",
-      "pay_confirmed": false,
-      "working_days": null,
-      "schedule": "",
-      "experience": null,
-      "experience_max": null,
-      "experience_open": false,
-      "experience_band": "unknown",
-      "expectations": [],
-      "score": 41,
-      "score_breakdown": {
-        "pay": 20,
-        "workweek": 8,
-        "experience": 4,
-        "location": 9
-      },
-      "last_seen": "2026-12-15",
       "posted_at_estimated": false
     },
     {
