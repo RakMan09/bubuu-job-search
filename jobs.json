@@ -7972,8 +7972,8 @@
           "url": "https://jobs.lever.co/paytm/7da888f0-9a71-4941-a0c9-db906eb89447"
         },
         "posted_at": {
-          "kind": "Employer structured data",
-          "text": "2026-12-01",
+          "kind": "Source listing date estimate",
+          "value": "2026-12-01T10:30:24.281+05:30",
           "url": "https://jobs.lever.co/paytm/7da888f0-9a71-4941-a0c9-db906eb89447"
         },
         "employment_type": {
@@ -7987,7 +7987,7 @@
           "url": "https://jobs.lever.co/paytm/7da888f0-9a71-4941-a0c9-db906eb89447"
         }
       },
-      "posted_at": "2026-12-01",
+      "posted_at": "2026-12-01T10:30:24.281+05:30",
       "pay": null,
       "pay_text": "",
       "pay_confirmed": false,
@@ -8031,8 +8031,8 @@
           "url": "https://jobs.lever.co/paytm/088a2cf3-101d-4ce8-91a7-880551d9cfd1"
         },
         "posted_at": {
-          "kind": "Employer structured data",
-          "text": "2026-11-25",
+          "kind": "Source listing date estimate",
+          "value": "2026-11-25T12:37:37.669+05:30",
           "url": "https://jobs.lever.co/paytm/088a2cf3-101d-4ce8-91a7-880551d9cfd1"
         },
         "work_mode": {
@@ -8041,7 +8041,7 @@
           "url": "https://jobs.lever.co/paytm/088a2cf3-101d-4ce8-91a7-880551d9cfd1"
         }
       },
-      "posted_at": "2026-11-25",
+      "posted_at": "2026-11-25T12:37:37.669+05:30",
       "pay": null,
       "pay_text": "",
       "pay_confirmed": false,
