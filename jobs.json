@@ -7973,8 +7973,8 @@
         },
         "posted_at": {
           "kind": "Source listing date estimate",
-          "value": "2026-12-01T10:30:24.281+05:30",
-          "url": "https://jobs.lever.co/paytm/7da888f0-9a71-4941-a0c9-db906eb89447"
+          "url": "https://jobs.lever.co/paytm/7da888f0-9a71-4941-a0c9-db906eb89447",
+          "text": "2026-12-01T10:30:24.281+05:30"
         },
         "employment_type": {
           "kind": "Employer structured data",
@@ -8032,8 +8032,8 @@
         },
         "posted_at": {
           "kind": "Source listing date estimate",
-          "value": "2026-11-25T12:37:37.669+05:30",
-          "url": "https://jobs.lever.co/paytm/088a2cf3-101d-4ce8-91a7-880551d9cfd1"
+          "url": "https://jobs.lever.co/paytm/088a2cf3-101d-4ce8-91a7-880551d9cfd1",
+          "text": "2026-11-25T12:37:37.669+05:30"
         },
         "work_mode": {
           "kind": "Employer structured data",
