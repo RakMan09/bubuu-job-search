@@ -59,7 +59,12 @@ employer_watchlist:
     - {name: EAP India, category: EAP & wellbeing, url: "https://www.eap-india.com/associates/"}
     - {name: Max Healthcare, category: Healthcare, url: "https://www.maxhealthcare.in/career"}
     - {name: Fortis Healthcare, category: Healthcare, url: "https://fa-ermg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"}
-    - {name: Randstad India, category: Staffing, url: "https://www.randstad.in/jobs/"}
+    - {name: Randstad India HR jobs, category: Staffing, url: "https://www.randstad.in/jobs/s-hr/"}
+    - {name: Cielo, category: Staffing, url: "https://careers.cielotalent.com/", provider: smartrecruiters, board: Cielo2}
+    - {name: Allegis Global Solutions, category: Staffing, url: "https://www.allegisglobalsolutions.com/en-au/about-us/jobs", provider: smartrecruiters, board: AllegisGlobalSolutions}
+    - {name: TeamLease, category: Staffing, url: "https://www.teamlease.com/"}
+    - {name: CIEL HR, category: Staffing, url: "https://www.cielhr.com/jobs"}
+    - {name: Quess, category: Staffing, url: "https://careers.quesscorp.com/"}
     - {name: Adecco India, category: Staffing, url: "https://www.adecco.com/en-in"}
     - {name: Paytm, category: NCR employers, url: "https://jobs.lever.co/paytm", provider: lever, board: paytm, detail_schema: true}
     - {name: Paytm Payments Services, category: NCR employers, url: "https://jobs.lever.co/paytmpayments", provider: lever, board: paytmpayments, detail_schema: true}

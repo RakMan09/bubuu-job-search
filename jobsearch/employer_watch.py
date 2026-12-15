@@ -6,7 +6,7 @@ import json
 import logging
 import re
 import sqlite3
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from time import time
 
@@ -14,10 +14,13 @@ from . import employer_schema
 from .config import Config
 from .hr import excluded_title, region_for, title_match, words
 from .models import Job
-from .sources import REGISTRY
+from .sources import REGISTRY, smartrecruiters
 
 log = logging.getLogger("jobsearch.employer_watch")
-BOARD_KEYS = {"lever": "companies", "workable": "accounts", "greenhouse": "boards", "ashby": "orgs"}
+BOARD_KEYS = {
+    "lever": "companies", "workable": "accounts", "greenhouse": "boards",
+    "ashby": "orgs", "smartrecruiters": "companies",
+}
 COUNTRY_HINT = re.compile(r"\b(?:india|worldwide|work from anywhere)\b", re.I)
 
 
@@ -43,6 +46,8 @@ def collect(config: Config) -> tuple[list[Job], list[dict]]:
         return [], []
     now = datetime.now(timezone.utc)
     limit = int(watch.get("detail_requests_per_scan", 12))
+    max_age = int(watch.get("max_age_days", config.search.max_age_days))
+    cutoff = now - timedelta(days=max_age) if max_age > 0 else None
     detail_count = 0
     robots = {}
     path = Path(watch.get("cache", "output/hr/employer-evidence.sqlite"))
@@ -67,7 +72,10 @@ def collect(config: Config) -> tuple[list[Job], list[dict]]:
                 continue
             report["checked_at"] = now.isoformat(timespec="seconds")
             try:
-                collection = REGISTRY[provider](config.search, {BOARD_KEYS[provider]: [employer["board"]]})
+                options = {BOARD_KEYS[provider]: [employer["board"]]}
+                if provider == "smartrecruiters":
+                    options["country"] = employer.get("country", "in")
+                collection = REGISTRY[provider](config.search, options)
             except (KeyError, ValueError, TypeError) as exc:
                 log.warning("Employer board %s could not be read: %s", name, exc)
                 continue
@@ -91,19 +99,29 @@ def collect(config: Config) -> tuple[list[Job], list[dict]]:
                 if job.posted_at:
                     job.structured_fields.setdefault("posted_at", job.posted_at.date().isoformat())
 
-                if employer.get("detail_schema") and job.url:
+                is_smartrecruiters = provider == "smartrecruiters"
+                if is_smartrecruiters and cutoff and job.posted_at and job.posted_at < cutoff:
+                    continue
+                if (is_smartrecruiters or employer.get("detail_schema")) and job.url:
                     cached = cache.execute("SELECT data FROM evidence WHERE url = ?", (job.url,)).fetchone()
                     if cached:
                         metadata = json.loads(cached[0])
                     elif detail_count < limit:
-                        metadata = employer_schema.get_posting(job.url, robots)
+                        metadata = smartrecruiters.details(job) if is_smartrecruiters else employer_schema.get_posting(job.url, robots)
                         ttl = 24 * 3600 if metadata else 6 * 3600
                         cache.execute("INSERT OR REPLACE INTO evidence VALUES (?, ?, ?)",
                                       (job.url, time() + ttl, json.dumps(metadata)))
                         detail_count += 1
                     else:
                         metadata = {}
-                    if metadata and (not employer_schema.apply_posting(job, metadata) or not _in_market(job, config)):
+                    if is_smartrecruiters:
+                        if not metadata:
+                            report["status"] = "partial"
+                            continue
+                        if not metadata["active"]:
+                            continue
+                        job.description = metadata["description"]
+                    elif metadata and (not employer_schema.apply_posting(job, metadata) or not _in_market(job, config)):
                         continue
                 jobs.append(job)
         log.info("Employer watchlist read %d feeds, took %d detail requests, produced %d title and location matches.",

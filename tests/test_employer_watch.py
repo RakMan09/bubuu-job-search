@@ -89,3 +89,57 @@ def test_linkedin_link_wins_over_naukri_with_richer_pay(tmp_path):
     assert len(rows) == 1 and rows[0]["source"] == "linkedin"
     assert rows[0]["url"] == linkedin.url and rows[0]["pay_confirmed"]
     assert rows[0]["evidence"]["pay"]["url"] == naukri.url
+
+
+def test_staffing_board_fetches_india_and_screens_with_posting_details(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+
+    from jobsearch.sources import smartrecruiters
+
+    config = load_config(CONFIG)
+    config.raw["employer_watchlist"] = {
+        "cache": str(tmp_path / "staffing.sqlite"),
+        "max_age_days": 30,
+        "detail_requests_per_scan": 2,
+        "employers": [{"name": "Staffing Agency", "url": "https://jobs.smartrecruiters.com/StaffingAgency",
+                       "category": "Staffing", "provider": "smartrecruiters", "board": "StaffingAgency"}],
+    }
+    config.raw["hr"]["snapshot"] = str(tmp_path / "jobs.json")
+    released = datetime.now(timezone.utc).isoformat()
+    listings = [
+        {"id": "1", "name": "HR Recruiter", "releasedDate": released,
+         "location": {"fullLocation": "Delhi, India"}, "typeOfEmployment": {"label": "Full-time"}},
+        {"id": "2", "name": "HR Executive", "releasedDate": released, "location": {"fullLocation": "Noida, India"}},
+        {"id": "3", "name": "HR Recruiter", "releasedDate": released, "location": {"fullLocation": "Pune, India"}},
+    ]
+    calls = []
+
+    class Response:
+        def __init__(self, payload):
+            self.payload = payload
+
+        def json(self):
+            return self.payload
+
+    def api(url, params=None):
+        calls.append((url, params))
+        if params:
+            assert params["country"] == "in" and params["destination"] == "PUBLIC"
+            return Response({"content": listings})
+        posting_id = url.rsplit("/", 1)[-1]
+        description = "Minimum 1 year of experience." if posting_id == "1" else "Minimum 5 years of experience."
+        return Response({"id": posting_id, "active": True,
+                         "jobAd": {"sections": {"qualifications": {"text": description}}}})
+
+    monkeypatch.setattr(smartrecruiters, "http_get", api)
+    jobs, reports = collect(config)
+    assert reports[0]["status"] == "checked" and reports[0]["listings"] == 3
+    path = snapshot(jobs, config, reports)
+    rows = json.loads(path.read_text())["jobs"]
+    assert [(row["title"], row["experience"], row["employment_type"]) for row in rows] == [
+        ("HR Recruiter", 1, "Full-time"),
+    ]
+    assert rows[0]["region"] == "Delhi" and "T" in rows[0]["posted_at"]
+    collect(config)
+    assert len(calls) == 4
+    assert not any(url.endswith("/3") for url, _ in calls)
