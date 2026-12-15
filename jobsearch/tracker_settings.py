@@ -57,7 +57,7 @@ def load(config: Config) -> None:
 
     try:
         if count := write_review_feedback(data):
-            log.info("Saved %d approved review discrepancies for local extractor evaluation.", count)
+            log.info("Saved %d verified review discrepancies for local extractor evaluation.", count)
     except (OSError, ValueError, AttributeError, KeyError, TypeError):
         log.warning("Could not update local extractor review feedback.")
 

@@ -1,4 +1,4 @@
-"""Save approved job-review examples for local extractor evaluation."""
+"""Save verified job-review examples for local extractor evaluation."""
 
 from __future__ import annotations
 

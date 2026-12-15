@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Early-career HR, recruiting and workplace counselling jobs in Delhi NCR and remote.">
   <title>Delhi NCR &amp; Remote Job Search</title>
-  <link rel="stylesheet" href="./style.css?v=review-all">
-  <script src="./tracker-sync.js?v=review-all" defer></script>
-  <script src="./tracker.js?v=review-all" defer></script>
-  <script src="./review.js?v=review-all" defer></script>
-  <script src="./app.js?v=staffing" defer></script>
+  <link rel="stylesheet" href="./style.css?v=review-auto">
+  <script src="./tracker-sync.js?v=review-auto" defer></script>
+  <script src="./tracker.js?v=review-auto" defer></script>
+  <script src="./review.js?v=review-auto" defer></script>
+  <script src="./app.js?v=review-auto" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -129,7 +129,7 @@
     </section>
     <section id="panel-review" hidden>
       <h2>Review job details</h2>
-      <p>All unreviewed listings are selected by default. Download the review JSON, attach it in ChatGPT with the review prompt, then import the returned JSON to compare corrections with the original extraction.</p>
+      <p>All unreviewed listings are selected by default. Download the review JSON, attach it in ChatGPT with the review prompt, then import the returned JSON to apply verified corrections automatically.</p>
       <div class="tracker-card tracker-actions">
         <button type="button" id="review-select">Select all</button>
         <button type="button" id="review-download" disabled>Download review JSON</button>
@@ -138,13 +138,6 @@
         <input id="review-import" type="file" accept=".json,application/json">
       </div>
       <p id="review-status" role="status"></p>
-      <section id="review-preview" class="tracker-card" hidden>
-        <h3>Compare and approve</h3>
-        <p>Check each quote against its source before approving. Approved corrections sync through your private tracker.</p>
-        <div id="review-results"></div>
-        <button type="button" id="review-apply" disabled>Apply approved results</button>
-        <button type="button" id="review-cancel">Discard preview</button>
-      </section>
       <h3>Needs review</h3>
       <p id="review-count"></p>
       <div id="review-queue"></div>
