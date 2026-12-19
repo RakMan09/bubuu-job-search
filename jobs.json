@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-19T08:29:17+00:00",
+  "updated_at": "2026-12-19T11:28:28+00:00",
   "minimum_take_home": 35000,
   "six_day_minimum_take_home": 50000,
   "sources": {
     "adzuna": 929,
-    "careerjet": 1337,
+    "careerjet": 1325,
     "glassdoor": 328,
-    "indeed": 318,
+    "indeed": 312,
     "lever:lyrahealth": 1,
     "lever:paytm": 9,
     "lever:paytmpayments": 6,
     "linkedin": 20,
-    "naukri": 71,
+    "naukri": 42,
     "workable:intellecthq": 1
   },
   "employer_watchlist": [
@@ -21,7 +21,7 @@
       "category": "EAP & wellbeing",
       "provider": "lever",
       "status": "checked",
-      "checked_at": "2026-12-19T08:29:12+00:00",
+      "checked_at": "2026-12-19T11:28:22+00:00",
       "listings": 414,
       "matches": 0
     },
@@ -31,7 +31,7 @@
       "category": "EAP & wellbeing",
       "provider": "workable",
       "status": "checked",
-      "checked_at": "2026-12-19T08:29:12+00:00",
+      "checked_at": "2026-12-19T11:28:22+00:00",
       "listings": 399,
       "matches": 0
     },
@@ -111,7 +111,7 @@
       "category": "Staffing",
       "provider": "smartrecruiters",
       "status": "checked",
-      "checked_at": "2026-12-19T08:29:12+00:00",
+      "checked_at": "2026-12-19T11:28:22+00:00",
       "listings": 4,
       "matches": 0
     },
@@ -121,7 +121,7 @@
       "category": "Staffing",
       "provider": "smartrecruiters",
       "status": "checked",
-      "checked_at": "2026-12-19T08:29:12+00:00",
+      "checked_at": "2026-12-19T11:28:22+00:00",
       "listings": 24,
       "matches": 0
     },
@@ -171,7 +171,7 @@
       "category": "NCR employers",
       "provider": "lever",
       "status": "checked",
-      "checked_at": "2026-12-19T08:29:12+00:00",
+      "checked_at": "2026-12-19T11:28:22+00:00",
       "listings": 188,
       "matches": 2
     },
@@ -181,7 +181,7 @@
       "category": "NCR employers",
       "provider": "lever",
       "status": "checked",
-      "checked_at": "2026-12-19T08:29:12+00:00",
+      "checked_at": "2026-12-19T11:28:22+00:00",
       "listings": 1184,
       "matches": 0
     },
@@ -1378,7 +1378,7 @@
         },
         "posted_at": {
           "kind": "Source listing date estimate",
-          "text": "2026-12-18",
+          "text": "2026-12-17",
           "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010356791684"
         },
         "experience": {
@@ -1387,7 +1387,7 @@
           "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010356791684"
         }
       },
-      "posted_at": "2026-12-18",
+      "posted_at": "2026-12-17",
       "posted_at_estimated": true,
       "pay": {
         "basis": "advertised",
@@ -3057,7 +3057,7 @@
         },
         "posted_at": {
           "kind": "Source listing date estimate",
-          "text": "2026-12-19",
+          "text": "2026-12-18",
           "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010357964661"
         },
         "experience": {
@@ -3066,7 +3066,7 @@
           "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010357964661"
         }
       },
-      "posted_at": "2026-12-19",
+      "posted_at": "2026-12-18",
       "posted_at_estimated": true,
       "pay": {
         "basis": "advertised",
@@ -3507,11 +3507,11 @@
         },
         "posted_at": {
           "kind": "Source listing date estimate",
-          "text": "2026-12-17",
+          "text": "2026-12-16",
           "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010355627882"
         }
       },
-      "posted_at": "2026-12-17",
+      "posted_at": "2026-12-16",
       "posted_at_estimated": true,
       "pay": {
         "basis": "advertised",
@@ -5829,60 +5829,6 @@
       "posted_at_estimated": false
     },
     {
-      "title": "Executive - Recruitment",
-      "company": "Flexsin Technologies Pvt Ltd",
-      "role": "Recruitment Executive",
-      "role_family": "Recruiting & Talent Acquisition",
-      "title_match": "Related title",
-      "region": "Noida",
-      "location": "Noida, India",
-      "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010356809067",
-      "source": "glassdoor",
-      "adzuna_attribution": false,
-      "employer_watch": "",
-      "employment_type": "",
-      "evidence": {
-        "location": {
-          "kind": "Listing field",
-          "text": "Noida, India",
-          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010356809067"
-        },
-        "posted_at": {
-          "kind": "Source listing date estimate",
-          "text": "2026-12-18",
-          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010356809067"
-        },
-        "experience": {
-          "kind": "Posting text",
-          "text": "* Experience Range: 0 years to 3 years",
-          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010356809067"
-        }
-      },
-      "posted_at": "2026-12-18",
-      "posted_at_estimated": true,
-      "pay": null,
-      "pay_text": "",
-      "pay_confirmed": false,
-      "working_days": null,
-      "schedule": "",
-      "experience": 0.0,
-      "experience_max": 3.0,
-      "experience_open": false,
-      "experience_band": "under-one",
-      "expectations": [
-        "We are seeking **IT Recruiters** with a talent for identifying and engaging skilled professionals in the information technology sector.",
-        "This is a Work from the Office requirement."
-      ],
-      "score": 34,
-      "score_breakdown": {
-        "pay": 0,
-        "workweek": 8,
-        "experience": 20,
-        "location": 6
-      },
-      "last_seen": "2026-12-19"
-    },
-    {
       "title": "HR Executive (Recruitment & Administration)",
       "company": "Engimedi",
       "role": "Recruitment Executive",
@@ -5932,6 +5878,60 @@
         "location": 6
       },
       "last_seen": "2026-12-18"
+    },
+    {
+      "title": "Executive - Recruitment",
+      "company": "Flexsin Technologies Pvt Ltd",
+      "role": "Recruitment Executive",
+      "role_family": "Recruiting & Talent Acquisition",
+      "title_match": "Related title",
+      "region": "Noida",
+      "location": "Noida, India",
+      "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010356809067",
+      "source": "glassdoor",
+      "adzuna_attribution": false,
+      "employer_watch": "",
+      "employment_type": "",
+      "evidence": {
+        "location": {
+          "kind": "Listing field",
+          "text": "Noida, India",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010356809067"
+        },
+        "posted_at": {
+          "kind": "Source listing date estimate",
+          "text": "2026-12-17",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010356809067"
+        },
+        "experience": {
+          "kind": "Posting text",
+          "text": "* Experience Range: 0 years to 3 years",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010356809067"
+        }
+      },
+      "posted_at": "2026-12-17",
+      "posted_at_estimated": true,
+      "pay": null,
+      "pay_text": "",
+      "pay_confirmed": false,
+      "working_days": null,
+      "schedule": "",
+      "experience": 0.0,
+      "experience_max": 3.0,
+      "experience_open": false,
+      "experience_band": "under-one",
+      "expectations": [
+        "We are seeking **IT Recruiters** with a talent for identifying and engaging skilled professionals in the information technology sector.",
+        "This is a Work from the Office requirement."
+      ],
+      "score": 34,
+      "score_breakdown": {
+        "pay": 0,
+        "workweek": 8,
+        "experience": 20,
+        "location": 6
+      },
+      "last_seen": "2026-12-19"
     },
     {
       "title": "Executive - Recruitment",
@@ -6402,65 +6402,6 @@
     },
     {
       "title": "Recruiter",
-      "company": "Zillow.com",
-      "role": "Recruiter",
-      "role_family": "Recruiting & Talent Acquisition",
-      "title_match": "Target title",
-      "region": "Remote",
-      "location": "Bengaluru, India",
-      "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010356812118",
-      "source": "glassdoor",
-      "adzuna_attribution": false,
-      "employer_watch": "",
-      "employment_type": "",
-      "evidence": {
-        "location": {
-          "kind": "Listing field",
-          "text": "Bengaluru, India",
-          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010356812118"
-        },
-        "posted_at": {
-          "kind": "Source listing date estimate",
-          "text": "2026-12-18",
-          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010356812118"
-        },
-        "work_mode": {
-          "kind": "Listing field",
-          "text": "Remote",
-          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010356812118"
-        },
-        "experience": {
-          "kind": "Posting text",
-          "text": "* **2+ years Mortgage industry experience is mandatory.**",
-          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010356812118"
-        }
-      },
-      "posted_at": "2026-12-18",
-      "posted_at_estimated": true,
-      "pay": null,
-      "pay_text": "",
-      "pay_confirmed": false,
-      "working_days": null,
-      "schedule": "",
-      "experience": 2.0,
-      "experience_max": null,
-      "experience_open": true,
-      "experience_band": "one-to-two",
-      "expectations": [
-        "**Zillow Group is a strategic, mission-driven organization focused on delivering exceptional experiences and measurable outcomes.** Our work spans cross-functional partnership, scalable programs and operational excellenc",
-        "We bring deep experience working across diverse teams in a dynamic, high-growth environment, balancing strategic thinking with hands-on execution to drive meaningful business impact."
-      ],
-      "score": 31,
-      "score_breakdown": {
-        "pay": 0,
-        "workweek": 8,
-        "experience": 8,
-        "location": 15
-      },
-      "last_seen": "2026-12-19"
-    },
-    {
-      "title": "Recruiter",
       "company": "Zillow",
       "role": "Recruiter",
       "role_family": "Recruiting & Talent Acquisition",
@@ -6496,6 +6437,65 @@
       },
       "posted_at": "2026-12-17",
       "posted_at_estimated": false,
+      "pay": null,
+      "pay_text": "",
+      "pay_confirmed": false,
+      "working_days": null,
+      "schedule": "",
+      "experience": 2.0,
+      "experience_max": null,
+      "experience_open": true,
+      "experience_band": "one-to-two",
+      "expectations": [
+        "**Zillow Group is a strategic, mission-driven organization focused on delivering exceptional experiences and measurable outcomes.** Our work spans cross-functional partnership, scalable programs and operational excellenc",
+        "We bring deep experience working across diverse teams in a dynamic, high-growth environment, balancing strategic thinking with hands-on execution to drive meaningful business impact."
+      ],
+      "score": 31,
+      "score_breakdown": {
+        "pay": 0,
+        "workweek": 8,
+        "experience": 8,
+        "location": 15
+      },
+      "last_seen": "2026-12-19"
+    },
+    {
+      "title": "Recruiter",
+      "company": "Zillow.com",
+      "role": "Recruiter",
+      "role_family": "Recruiting & Talent Acquisition",
+      "title_match": "Target title",
+      "region": "Remote",
+      "location": "Bengaluru, India",
+      "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010356812118",
+      "source": "glassdoor",
+      "adzuna_attribution": false,
+      "employer_watch": "",
+      "employment_type": "",
+      "evidence": {
+        "location": {
+          "kind": "Listing field",
+          "text": "Bengaluru, India",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010356812118"
+        },
+        "posted_at": {
+          "kind": "Source listing date estimate",
+          "text": "2026-12-17",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010356812118"
+        },
+        "work_mode": {
+          "kind": "Listing field",
+          "text": "Remote",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010356812118"
+        },
+        "experience": {
+          "kind": "Posting text",
+          "text": "* **2+ years Mortgage industry experience is mandatory.**",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010356812118"
+        }
+      },
+      "posted_at": "2026-12-17",
+      "posted_at_estimated": true,
       "pay": null,
       "pay_text": "",
       "pay_confirmed": false,
@@ -6809,7 +6809,7 @@
         },
         "posted_at": {
           "kind": "Source listing date estimate",
-          "text": "2026-12-16",
+          "text": "2026-12-15",
           "url": "https://www.glassdoor.co.in/job-listing/j?jl=1006545446419"
         },
         "experience": {
@@ -6818,7 +6818,7 @@
           "url": "https://www.glassdoor.co.in/job-listing/j?jl=1006545446419"
         }
       },
-      "posted_at": "2026-12-16",
+      "posted_at": "2026-12-15",
       "posted_at_estimated": true,
       "pay": null,
       "pay_text": "",
@@ -6850,7 +6850,7 @@
       "title_match": "Target title",
       "region": "Remote",
       "location": "New Delhi",
-      "url": "https://jobviewtrack.com/v2/8EmIDRE3qvpRvA4pFO4kZluNE7Q2sVuKVIdCB8d_RcKdutv1W80L7-tvKSLR51gDClSZw5e6Iu--L2SHRN-91ZctEXVXiJqXARWbP_6N6c9s0ajqp3-OXUoc9gYJrruXnQx2fcH1k9ftWEHFNTMn8hThjyCFoMCIGVIJ-ca33v5SMZ26kc6jjggUQ_NB8megZdffnKlCTovOiKuJrokP6g",
+      "url": "https://jobviewtrack.com/v2/E3wDUPtSwCz2kqxjJwqM6MzblgzKSSPFawS9yeYj5N5m2gbcXJ5252_LDkYTyCJtc5Fq-Y8SkPub7-yJ0JQSaCT8laNiIO0p30Nj9VAd_DE-OvPnR5XqjCv-YVlQfEp0DI2cPCOcxSqn2tLVLVPCti57ZPSH4cxRApctEUKNocGvG992DsU9sSHcy7CJXqWKwwimEa2ay-UF2a5UHCW_jA",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -6859,12 +6859,12 @@
         "location": {
           "kind": "Listing field",
           "text": "New Delhi",
-          "url": "https://jobviewtrack.com/v2/8EmIDRE3qvpRvA4pFO4kZluNE7Q2sVuKVIdCB8d_RcKdutv1W80L7-tvKSLR51gDClSZw5e6Iu--L2SHRN-91ZctEXVXiJqXARWbP_6N6c9s0ajqp3-OXUoc9gYJrruXnQx2fcH1k9ftWEHFNTMn8hThjyCFoMCIGVIJ-ca33v5SMZ26kc6jjggUQ_NB8megZdffnKlCTovOiKuJrokP6g"
+          "url": "https://jobviewtrack.com/v2/E3wDUPtSwCz2kqxjJwqM6MzblgzKSSPFawS9yeYj5N5m2gbcXJ5252_LDkYTyCJtc5Fq-Y8SkPub7-yJ0JQSaCT8laNiIO0p30Nj9VAd_DE-OvPnR5XqjCv-YVlQfEp0DI2cPCOcxSqn2tLVLVPCti57ZPSH4cxRApctEUKNocGvG992DsU9sSHcy7CJXqWKwwimEa2ay-UF2a5UHCW_jA"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-19T04:43:15.000+05:30",
-          "url": "https://jobviewtrack.com/v2/8EmIDRE3qvpRvA4pFO4kZluNE7Q2sVuKVIdCB8d_RcKdutv1W80L7-tvKSLR51gDClSZw5e6Iu--L2SHRN-91ZctEXVXiJqXARWbP_6N6c9s0ajqp3-OXUoc9gYJrruXnQx2fcH1k9ftWEHFNTMn8hThjyCFoMCIGVIJ-ca33v5SMZ26kc6jjggUQ_NB8megZdffnKlCTovOiKuJrokP6g"
+          "url": "https://jobviewtrack.com/v2/E3wDUPtSwCz2kqxjJwqM6MzblgzKSSPFawS9yeYj5N5m2gbcXJ5252_LDkYTyCJtc5Fq-Y8SkPub7-yJ0JQSaCT8laNiIO0p30Nj9VAd_DE-OvPnR5XqjCv-YVlQfEp0DI2cPCOcxSqn2tLVLVPCti57ZPSH4cxRApctEUKNocGvG992DsU9sSHcy7CJXqWKwwimEa2ay-UF2a5UHCW_jA"
         }
       },
       "posted_at": "2026-12-19T04:43:15.000+05:30",
@@ -7412,7 +7412,7 @@
       "title_match": "Target title",
       "region": "Delhi",
       "location": "Delhi",
-      "url": "https://jobviewtrack.com/v2/AUm85z8q-RSEsXueCDTobw3olvJQUFblDFQMuRbRF_sRmR5V9nccb7FiAowMLwtLh21-fXFtQ1Okx2QnDdTOYadV4fdZjIeYun5MRWIViqvt-Ta25e-L0L31siHV68DukqGizpzpT2q1T3yAODZh5b6tirFnDZoHXz6UtG9j-_bkIilLB8HjPR4Z6zEtkysS6Kg7xe4Te_wnUhQl5NcIlA",
+      "url": "https://jobviewtrack.com/v2/pzNUUm4K3BQ2ONlF7l6cjeuj79lJmQQuVgJ02Ue-QGkQsy4dZLlKsBo50QRA67MrkCocxB4uQ-Mam_9p1SVVzIC8XQ8rQB-aDNnNSjx_7XO71hpFmhtFHifhwVmElvo5mbtU97K1mUVosio9Das7HWyKM_WPOe2Fwm-Br59akQPyzhhEUMq9WiuOl-OaGC0m8ATJPHsmj51PosjP1atKOQ",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -7421,12 +7421,12 @@
         "location": {
           "kind": "Listing field",
           "text": "Delhi",
-          "url": "https://jobviewtrack.com/v2/AUm85z8q-RSEsXueCDTobw3olvJQUFblDFQMuRbRF_sRmR5V9nccb7FiAowMLwtLh21-fXFtQ1Okx2QnDdTOYadV4fdZjIeYun5MRWIViqvt-Ta25e-L0L31siHV68DukqGizpzpT2q1T3yAODZh5b6tirFnDZoHXz6UtG9j-_bkIilLB8HjPR4Z6zEtkysS6Kg7xe4Te_wnUhQl5NcIlA"
+          "url": "https://jobviewtrack.com/v2/pzNUUm4K3BQ2ONlF7l6cjeuj79lJmQQuVgJ02Ue-QGkQsy4dZLlKsBo50QRA67MrkCocxB4uQ-Mam_9p1SVVzIC8XQ8rQB-aDNnNSjx_7XO71hpFmhtFHifhwVmElvo5mbtU97K1mUVosio9Das7HWyKM_WPOe2Fwm-Br59akQPyzhhEUMq9WiuOl-OaGC0m8ATJPHsmj51PosjP1atKOQ"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-18T05:03:31.000+05:30",
-          "url": "https://jobviewtrack.com/v2/AUm85z8q-RSEsXueCDTobw3olvJQUFblDFQMuRbRF_sRmR5V9nccb7FiAowMLwtLh21-fXFtQ1Okx2QnDdTOYadV4fdZjIeYun5MRWIViqvt-Ta25e-L0L31siHV68DukqGizpzpT2q1T3yAODZh5b6tirFnDZoHXz6UtG9j-_bkIilLB8HjPR4Z6zEtkysS6Kg7xe4Te_wnUhQl5NcIlA"
+          "url": "https://jobviewtrack.com/v2/pzNUUm4K3BQ2ONlF7l6cjeuj79lJmQQuVgJ02Ue-QGkQsy4dZLlKsBo50QRA67MrkCocxB4uQ-Mam_9p1SVVzIC8XQ8rQB-aDNnNSjx_7XO71hpFmhtFHifhwVmElvo5mbtU97K1mUVosio9Das7HWyKM_WPOe2Fwm-Br59akQPyzhhEUMq9WiuOl-OaGC0m8ATJPHsmj51PosjP1atKOQ"
         }
       },
       "posted_at": "2026-12-18T05:03:31.000+05:30",
@@ -7595,55 +7595,6 @@
       "last_seen": "2026-12-18"
     },
     {
-      "title": "HR Intern",
-      "company": "CAARA INDIA",
-      "role": "HR Intern",
-      "role_family": "HR & People Operations",
-      "title_match": "Target title",
-      "region": "Delhi",
-      "location": "Okhla, India",
-      "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010354576216",
-      "source": "glassdoor",
-      "adzuna_attribution": false,
-      "employer_watch": "",
-      "employment_type": "",
-      "evidence": {
-        "location": {
-          "kind": "Listing field",
-          "text": "Okhla, India",
-          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010354576216"
-        },
-        "posted_at": {
-          "kind": "Source listing date estimate",
-          "text": "2026-12-16",
-          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010354576216"
-        }
-      },
-      "posted_at": "2026-12-16",
-      "posted_at_estimated": true,
-      "pay": null,
-      "pay_text": "",
-      "pay_confirmed": false,
-      "working_days": null,
-      "schedule": "",
-      "experience": null,
-      "experience_max": null,
-      "experience_open": false,
-      "experience_band": "unknown",
-      "expectations": [
-        "We are looking for a motivated and enthusiastic HR Fresher / Intern who is eager to learn and gain practical experience in end-to-end HR operations.",
-        "The candidate will assist the HR team in recruitment, employee engagement, onboarding, documentation, attendance management, and other day-to-day HR activities across our outlets."
-      ],
-      "score": 24,
-      "score_breakdown": {
-        "pay": 0,
-        "workweek": 8,
-        "experience": 4,
-        "location": 12
-      },
-      "last_seen": "2026-12-19"
-    },
-    {
       "title": "Immediate joiner Recruiter-HR ( 8k-10k)",
       "company": "Organo Mart",
       "role": "Recruiter",
@@ -7688,6 +7639,55 @@
       },
       "last_seen": "2026-12-15",
       "posted_at_estimated": false
+    },
+    {
+      "title": "HR Intern",
+      "company": "CAARA INDIA",
+      "role": "HR Intern",
+      "role_family": "HR & People Operations",
+      "title_match": "Target title",
+      "region": "Delhi",
+      "location": "Okhla, India",
+      "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010354576216",
+      "source": "glassdoor",
+      "adzuna_attribution": false,
+      "employer_watch": "",
+      "employment_type": "",
+      "evidence": {
+        "location": {
+          "kind": "Listing field",
+          "text": "Okhla, India",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010354576216"
+        },
+        "posted_at": {
+          "kind": "Source listing date estimate",
+          "text": "2026-12-15",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010354576216"
+        }
+      },
+      "posted_at": "2026-12-15",
+      "posted_at_estimated": true,
+      "pay": null,
+      "pay_text": "",
+      "pay_confirmed": false,
+      "working_days": null,
+      "schedule": "",
+      "experience": null,
+      "experience_max": null,
+      "experience_open": false,
+      "experience_band": "unknown",
+      "expectations": [
+        "We are looking for a motivated and enthusiastic HR Fresher / Intern who is eager to learn and gain practical experience in end-to-end HR operations.",
+        "The candidate will assist the HR team in recruitment, employee engagement, onboarding, documentation, attendance management, and other day-to-day HR activities across our outlets."
+      ],
+      "score": 24,
+      "score_breakdown": {
+        "pay": 0,
+        "workweek": 8,
+        "experience": 4,
+        "location": 12
+      },
+      "last_seen": "2026-12-19"
     },
     {
       "title": "Tech Recruiter (8-10k/Target based)",
@@ -7976,7 +7976,7 @@
       "title_match": "Related title",
       "region": "Delhi",
       "location": "New Delhi",
-      "url": "https://jobviewtrack.com/v2/nAIVSTSqlsQqdRQ0kZLUpfuzZp3SbN_Zi22fSjVwun5lCfSoRJjYEIgXw14hDRtZKBJeDp6NzjNWf9O2llQagY5s7jOHrbM8cHsJuiycm1AnXVTcTv8BhVxd2oFgGHn17WVF_4e_UexJINwVgFFuWeB_kOz__AYeYVLL6Z74JTbZlJbrXJF9G4qyE2XxcDXY1wbahHnpmQu6KSor0cji0A",
+      "url": "https://jobviewtrack.com/v2/JOrmtJ_QQhHgBbIJEvywDZfKHUXFv_hp-0Md-aN1jw5VXd4OkOOssTHxelziGAJNgGTZsaFdgGgZh_1KIXZWKqsVxgFfWDoMI5bExs2dCeRJaOofphCqFeASE8NPszU7UhLO19YUnIF4O6cTf_y3RGqkEQA1Jg0BVWl1IKFQUqSJM7oNjirSE9h3Ll-zxqohZoKYCB_qQGoNVYOM88MKGw",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -7985,12 +7985,12 @@
         "location": {
           "kind": "Listing field",
           "text": "New Delhi",
-          "url": "https://jobviewtrack.com/v2/nAIVSTSqlsQqdRQ0kZLUpfuzZp3SbN_Zi22fSjVwun5lCfSoRJjYEIgXw14hDRtZKBJeDp6NzjNWf9O2llQagY5s7jOHrbM8cHsJuiycm1AnXVTcTv8BhVxd2oFgGHn17WVF_4e_UexJINwVgFFuWeB_kOz__AYeYVLL6Z74JTbZlJbrXJF9G4qyE2XxcDXY1wbahHnpmQu6KSor0cji0A"
+          "url": "https://jobviewtrack.com/v2/JOrmtJ_QQhHgBbIJEvywDZfKHUXFv_hp-0Md-aN1jw5VXd4OkOOssTHxelziGAJNgGTZsaFdgGgZh_1KIXZWKqsVxgFfWDoMI5bExs2dCeRJaOofphCqFeASE8NPszU7UhLO19YUnIF4O6cTf_y3RGqkEQA1Jg0BVWl1IKFQUqSJM7oNjirSE9h3Ll-zxqohZoKYCB_qQGoNVYOM88MKGw"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-14T05:07:41.000+05:30",
-          "url": "https://jobviewtrack.com/v2/nAIVSTSqlsQqdRQ0kZLUpfuzZp3SbN_Zi22fSjVwun5lCfSoRJjYEIgXw14hDRtZKBJeDp6NzjNWf9O2llQagY5s7jOHrbM8cHsJuiycm1AnXVTcTv8BhVxd2oFgGHn17WVF_4e_UexJINwVgFFuWeB_kOz__AYeYVLL6Z74JTbZlJbrXJF9G4qyE2XxcDXY1wbahHnpmQu6KSor0cji0A"
+          "url": "https://jobviewtrack.com/v2/JOrmtJ_QQhHgBbIJEvywDZfKHUXFv_hp-0Md-aN1jw5VXd4OkOOssTHxelziGAJNgGTZsaFdgGgZh_1KIXZWKqsVxgFfWDoMI5bExs2dCeRJaOofphCqFeASE8NPszU7UhLO19YUnIF4O6cTf_y3RGqkEQA1Jg0BVWl1IKFQUqSJM7oNjirSE9h3Ll-zxqohZoKYCB_qQGoNVYOM88MKGw"
         }
       },
       "posted_at": "2026-12-14T05:07:41.000+05:30",
@@ -8137,7 +8137,7 @@
       "title_match": "Target title",
       "region": "Gurgaon",
       "location": "Gurgaon, Haryana",
-      "url": "https://jobviewtrack.com/v2/pI_FwWkch40otVPynCa4aqkw9ZIN5XmdRQthTRyHVitK_HFv6DISPYvLrg2W4txBCBGUOHwVN-GQP1AVrmNNHBsn4bQ5VY8lBwO5FpoP4XL7-V0mUdUwyL0gaAWibxp8TN7cqRlnJH7cEPFOuZZFYU5huig4_6QLa3fOeXa57TaGjXcZXOkgqB9kQco5g3UBxXe7nR0RoV4zVQBosGOx_w",
+      "url": "https://jobviewtrack.com/v2/tA9-7L_hCF6kWT6FFoQWdyrF6OKz_lbUYLv1-RFyYMWwlnf5I_PtMbvWy_VuWmxbcBg9sYENlgQ8pL-BYLExdx7OvCLZay1c4GueSUi8QWaxgbFX8HlWv-G3pP0tut1DBzJb-0nxlRiTo5sxWqruCDH73tQ2rpzRYbeR_kMVlBUXJELvlYpymhqCqYJ0f0NDe_xkl1Lu5Jk897AqyiB9sw",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -8146,12 +8146,12 @@
         "location": {
           "kind": "Listing field",
           "text": "Gurgaon, Haryana",
-          "url": "https://jobviewtrack.com/v2/pI_FwWkch40otVPynCa4aqkw9ZIN5XmdRQthTRyHVitK_HFv6DISPYvLrg2W4txBCBGUOHwVN-GQP1AVrmNNHBsn4bQ5VY8lBwO5FpoP4XL7-V0mUdUwyL0gaAWibxp8TN7cqRlnJH7cEPFOuZZFYU5huig4_6QLa3fOeXa57TaGjXcZXOkgqB9kQco5g3UBxXe7nR0RoV4zVQBosGOx_w"
+          "url": "https://jobviewtrack.com/v2/tA9-7L_hCF6kWT6FFoQWdyrF6OKz_lbUYLv1-RFyYMWwlnf5I_PtMbvWy_VuWmxbcBg9sYENlgQ8pL-BYLExdx7OvCLZay1c4GueSUi8QWaxgbFX8HlWv-G3pP0tut1DBzJb-0nxlRiTo5sxWqruCDH73tQ2rpzRYbeR_kMVlBUXJELvlYpymhqCqYJ0f0NDe_xkl1Lu5Jk897AqyiB9sw"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-19T05:25:36.000+05:30",
-          "url": "https://jobviewtrack.com/v2/pI_FwWkch40otVPynCa4aqkw9ZIN5XmdRQthTRyHVitK_HFv6DISPYvLrg2W4txBCBGUOHwVN-GQP1AVrmNNHBsn4bQ5VY8lBwO5FpoP4XL7-V0mUdUwyL0gaAWibxp8TN7cqRlnJH7cEPFOuZZFYU5huig4_6QLa3fOeXa57TaGjXcZXOkgqB9kQco5g3UBxXe7nR0RoV4zVQBosGOx_w"
+          "url": "https://jobviewtrack.com/v2/tA9-7L_hCF6kWT6FFoQWdyrF6OKz_lbUYLv1-RFyYMWwlnf5I_PtMbvWy_VuWmxbcBg9sYENlgQ8pL-BYLExdx7OvCLZay1c4GueSUi8QWaxgbFX8HlWv-G3pP0tut1DBzJb-0nxlRiTo5sxWqruCDH73tQ2rpzRYbeR_kMVlBUXJELvlYpymhqCqYJ0f0NDe_xkl1Lu5Jk897AqyiB9sw"
         }
       },
       "posted_at": "2026-12-19T05:25:36.000+05:30",
@@ -8281,7 +8281,7 @@
       "title_match": "Related title",
       "region": "Gurgaon",
       "location": "Gurgaon, Haryana",
-      "url": "https://jobviewtrack.com/v2/sYQl2QBQqfkrfSEB5bYlb3bsN929nQTV1qilfn9hwhjgSp3hXbPHOGc7VI27qDKHsjmMCh8vTehDk7AxhXwjPPXeuY4ZSELzDHkh8UXF6TpH3ihOOTV6quxU7O_AiOktw-8hS042QYZx3Hn_mdGXhrZRpoIe0_lJxSjjhwFi_aXZQJJ8TOF685rhrFc_n3JnVpVjnYdF0T-DV6FxopL7Qg",
+      "url": "https://jobviewtrack.com/v2/q05ShyYTz5hN9UmbY-f4LDzhFfmI3ExzON8QDmZlSQssxYVQv6dMGV3WhTjlNpuJDfoFnZQXG_CLtyzmWju-TsJDfLHeCKAiJ_xfYkUu4BTAZBgxjdM3Qau44SWaQ1gY3nEyNJnZTepmQoDWwH3oSIgxB3oHxi0SFkajOo9ZV96NoZCruX4Hm8C_QJ7RH-C_jUMP9dKVaLBNcX4okTTsTQ",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -8290,15 +8290,15 @@
         "location": {
           "kind": "Listing field",
           "text": "Gurgaon, Haryana",
-          "url": "https://jobviewtrack.com/v2/sYQl2QBQqfkrfSEB5bYlb3bsN929nQTV1qilfn9hwhjgSp3hXbPHOGc7VI27qDKHsjmMCh8vTehDk7AxhXwjPPXeuY4ZSELzDHkh8UXF6TpH3ihOOTV6quxU7O_AiOktw-8hS042QYZx3Hn_mdGXhrZRpoIe0_lJxSjjhwFi_aXZQJJ8TOF685rhrFc_n3JnVpVjnYdF0T-DV6FxopL7Qg"
+          "url": "https://jobviewtrack.com/v2/q05ShyYTz5hN9UmbY-f4LDzhFfmI3ExzON8QDmZlSQssxYVQv6dMGV3WhTjlNpuJDfoFnZQXG_CLtyzmWju-TsJDfLHeCKAiJ_xfYkUu4BTAZBgxjdM3Qau44SWaQ1gY3nEyNJnZTepmQoDWwH3oSIgxB3oHxi0SFkajOo9ZV96NoZCruX4Hm8C_QJ7RH-C_jUMP9dKVaLBNcX4okTTsTQ"
         },
         "posted_at": {
           "kind": "Listing field",
-          "text": "2026-12-19T13:54:32.000+05:30",
-          "url": "https://jobviewtrack.com/v2/sYQl2QBQqfkrfSEB5bYlb3bsN929nQTV1qilfn9hwhjgSp3hXbPHOGc7VI27qDKHsjmMCh8vTehDk7AxhXwjPPXeuY4ZSELzDHkh8UXF6TpH3ihOOTV6quxU7O_AiOktw-8hS042QYZx3Hn_mdGXhrZRpoIe0_lJxSjjhwFi_aXZQJJ8TOF685rhrFc_n3JnVpVjnYdF0T-DV6FxopL7Qg"
+          "text": "2026-12-19T14:27:43.000+05:30",
+          "url": "https://jobviewtrack.com/v2/q05ShyYTz5hN9UmbY-f4LDzhFfmI3ExzON8QDmZlSQssxYVQv6dMGV3WhTjlNpuJDfoFnZQXG_CLtyzmWju-TsJDfLHeCKAiJ_xfYkUu4BTAZBgxjdM3Qau44SWaQ1gY3nEyNJnZTepmQoDWwH3oSIgxB3oHxi0SFkajOo9ZV96NoZCruX4Hm8C_QJ7RH-C_jUMP9dKVaLBNcX4okTTsTQ"
         }
       },
-      "posted_at": "2026-12-19T13:54:32.000+05:30",
+      "posted_at": "2026-12-19T14:27:43.000+05:30",
       "posted_at_estimated": false,
       "pay": null,
       "pay_text": "",
