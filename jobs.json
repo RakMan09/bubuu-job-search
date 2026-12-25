@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-25T20:29:02+00:00",
+  "updated_at": "2026-12-25T23:28:13+00:00",
   "minimum_take_home": 35000,
   "six_day_minimum_take_home": 50000,
   "sources": {
     "adzuna": 928,
-    "careerjet": 1295,
-    "glassdoor": 249,
-    "indeed": 243,
+    "careerjet": 1283,
+    "glassdoor": 251,
+    "indeed": 251,
     "lever:lyrahealth": 1,
     "lever:paytm": 9,
     "lever:paytmpayments": 6,
     "linkedin": 20,
-    "naukri": 146,
+    "naukri": 28,
     "workable:intellecthq": 1
   },
   "employer_watchlist": [
@@ -21,7 +21,7 @@
       "category": "EAP & wellbeing",
       "provider": "lever",
       "status": "checked",
-      "checked_at": "2026-12-25T20:28:52+00:00",
+      "checked_at": "2026-12-25T23:28:07+00:00",
       "listings": 423,
       "matches": 0
     },
@@ -31,7 +31,7 @@
       "category": "EAP & wellbeing",
       "provider": "workable",
       "status": "checked",
-      "checked_at": "2026-12-25T20:28:52+00:00",
+      "checked_at": "2026-12-25T23:28:07+00:00",
       "listings": 398,
       "matches": 0
     },
@@ -111,7 +111,7 @@
       "category": "Staffing",
       "provider": "smartrecruiters",
       "status": "checked",
-      "checked_at": "2026-12-25T20:28:52+00:00",
+      "checked_at": "2026-12-25T23:28:07+00:00",
       "listings": 4,
       "matches": 0
     },
@@ -121,7 +121,7 @@
       "category": "Staffing",
       "provider": "smartrecruiters",
       "status": "checked",
-      "checked_at": "2026-12-25T20:28:52+00:00",
+      "checked_at": "2026-12-25T23:28:07+00:00",
       "listings": 21,
       "matches": 0
     },
@@ -171,7 +171,7 @@
       "category": "NCR employers",
       "provider": "lever",
       "status": "checked",
-      "checked_at": "2026-12-25T20:28:52+00:00",
+      "checked_at": "2026-12-25T23:28:07+00:00",
       "listings": 188,
       "matches": 1
     },
@@ -181,7 +181,7 @@
       "category": "NCR employers",
       "provider": "lever",
       "status": "checked",
-      "checked_at": "2026-12-25T20:28:52+00:00",
+      "checked_at": "2026-12-25T23:28:07+00:00",
       "listings": 1190,
       "matches": 0
     },
@@ -260,74 +260,6 @@
   },
   "jobs": [
     {
-      "title": "Talent Acquisition Specialist",
-      "company": "Farefuzz Travels",
-      "role": "Talent Acquisition Specialist",
-      "role_family": "Recruiting & Talent Acquisition",
-      "title_match": "Target title",
-      "region": "Gurgaon",
-      "location": "Gurgaon, India",
-      "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010362235644",
-      "source": "glassdoor",
-      "adzuna_attribution": false,
-      "employer_watch": "",
-      "employment_type": "",
-      "evidence": {
-        "location": {
-          "kind": "Listing field",
-          "text": "Gurgaon, India",
-          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010362235644"
-        },
-        "pay": {
-          "kind": "Listing field",
-          "text": "INR 40,000.00 - 60,000.00 monthly",
-          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010362235644"
-        },
-        "workweek": {
-          "kind": "Posting text",
-          "text": "5-day work",
-          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010362235644"
-        },
-        "posted_at": {
-          "kind": "Source listing date estimate",
-          "text": "2026-12-24",
-          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010362235644"
-        },
-        "experience": {
-          "kind": "Posting text",
-          "text": "* Minimum 1 year of HR / recruitment experience in the US travel market.",
-          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010362235644"
-        }
-      },
-      "posted_at": "2026-12-24",
-      "posted_at_estimated": true,
-      "pay": {
-        "basis": "advertised",
-        "min": 40000.0,
-        "max": 60000.0
-      },
-      "pay_text": "INR 40,000.00 - 60,000.00 monthly",
-      "pay_confirmed": false,
-      "working_days": 5,
-      "schedule": "5-day work",
-      "experience": 1.0,
-      "experience_max": null,
-      "experience_open": true,
-      "experience_band": "one",
-      "expectations": [
-        "**Key Responsibilities**",
-        "* Handle end-to-end recruitment, from sourcing and screening to interviews, offers and joining."
-      ],
-      "score": 72,
-      "score_breakdown": {
-        "pay": 18,
-        "workweek": 25,
-        "experience": 20,
-        "location": 9
-      },
-      "last_seen": "2026-12-25"
-    },
-    {
       "title": "HR Recruiter",
       "company": "FareFuzz Travels",
       "role": "HR Recruiter",
@@ -385,6 +317,74 @@
       "expectations": [
         "We are growing our Gurugram team and are looking for an HR Recruiter who knows how to hire for the US travel market.",
         "**Key Responsibilities**"
+      ],
+      "score": 72,
+      "score_breakdown": {
+        "pay": 18,
+        "workweek": 25,
+        "experience": 20,
+        "location": 9
+      },
+      "last_seen": "2026-12-25"
+    },
+    {
+      "title": "Talent Acquisition Specialist",
+      "company": "Farefuzz Travels",
+      "role": "Talent Acquisition Specialist",
+      "role_family": "Recruiting & Talent Acquisition",
+      "title_match": "Target title",
+      "region": "Gurgaon",
+      "location": "Gurgaon, India",
+      "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010362235644",
+      "source": "glassdoor",
+      "adzuna_attribution": false,
+      "employer_watch": "",
+      "employment_type": "",
+      "evidence": {
+        "location": {
+          "kind": "Listing field",
+          "text": "Gurgaon, India",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010362235644"
+        },
+        "pay": {
+          "kind": "Listing field",
+          "text": "INR 40,000.00 - 60,000.00 monthly",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010362235644"
+        },
+        "workweek": {
+          "kind": "Posting text",
+          "text": "5-day work",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010362235644"
+        },
+        "posted_at": {
+          "kind": "Source listing date estimate",
+          "text": "2026-12-23",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010362235644"
+        },
+        "experience": {
+          "kind": "Posting text",
+          "text": "* Minimum 1 year of HR / recruitment experience in the US travel market.",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010362235644"
+        }
+      },
+      "posted_at": "2026-12-23",
+      "posted_at_estimated": true,
+      "pay": {
+        "basis": "advertised",
+        "min": 40000.0,
+        "max": 60000.0
+      },
+      "pay_text": "INR 40,000.00 - 60,000.00 monthly",
+      "pay_confirmed": false,
+      "working_days": 5,
+      "schedule": "5-day work",
+      "experience": 1.0,
+      "experience_max": null,
+      "experience_open": true,
+      "experience_band": "one",
+      "expectations": [
+        "**Key Responsibilities**",
+        "* Handle end-to-end recruitment, from sourcing and screening to interviews, offers and joining."
       ],
       "score": 72,
       "score_breakdown": {
@@ -2492,65 +2492,6 @@
         "location": 6
       },
       "last_seen": "2026-12-22"
-    },
-    {
-      "title": "Remote - Junior US Healthcare Recruiter",
-      "company": "Strivector Corp",
-      "role": "Recruiter",
-      "role_family": "Recruiting & Talent Acquisition",
-      "title_match": "Target title",
-      "region": "Remote",
-      "location": "Greater Hyderabad Area",
-      "url": "https://www.linkedin.com/jobs/view/4503546473",
-      "source": "linkedin",
-      "adzuna_attribution": false,
-      "employer_watch": "",
-      "employment_type": "",
-      "evidence": {
-        "location": {
-          "kind": "Listing field",
-          "text": "Greater Hyderabad Area",
-          "url": "https://www.linkedin.com/jobs/view/4503546473"
-        },
-        "posted_at": {
-          "kind": "Listing field",
-          "text": "2026-12-22",
-          "url": "https://www.linkedin.com/jobs/view/4503546473"
-        },
-        "work_mode": {
-          "kind": "Listing field",
-          "text": "Remote",
-          "url": "https://www.linkedin.com/jobs/view/4503546473"
-        },
-        "experience": {
-          "kind": "Posting text",
-          "text": "The ideal candidate will have 6 months to 1 year of experience in US healthcare recruitment or staffing and be interested in recruiting healthcare professionals for positions across the United States.",
-          "url": "https://www.linkedin.com/jobs/view/4503546473"
-        }
-      },
-      "posted_at": "2026-12-22",
-      "posted_at_estimated": false,
-      "pay": null,
-      "pay_text": "",
-      "pay_confirmed": false,
-      "working_days": null,
-      "schedule": "",
-      "experience": 0.5,
-      "experience_max": 1.0,
-      "experience_open": false,
-      "experience_band": "under-one",
-      "expectations": [
-        "We are looking for an enthusiastic Junior US Healthcare Recruiter to join our team.",
-        "The ideal candidate will have 6 months to 1 year of experience in US healthcare recruitment or staffing and be interested in recruiting healthcare professionals for positions across the United States."
-      ],
-      "score": 43,
-      "score_breakdown": {
-        "pay": 0,
-        "workweek": 8,
-        "experience": 20,
-        "location": 15
-      },
-      "last_seen": "2026-12-25"
     },
     {
       "title": "HR Intern Opportunity - WFH",
@@ -5549,7 +5490,7 @@
         },
         "posted_at": {
           "kind": "Source listing date estimate",
-          "text": "2026-12-24",
+          "text": "2026-12-23",
           "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010362240497"
         },
         "work_mode": {
@@ -5558,7 +5499,7 @@
           "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010362240497"
         }
       },
-      "posted_at": "2026-12-24",
+      "posted_at": "2026-12-23",
       "posted_at_estimated": true,
       "pay": {
         "basis": "advertised",
@@ -5657,7 +5598,7 @@
       "title_match": "Target title",
       "region": "Remote",
       "location": "New Delhi",
-      "url": "https://jobviewtrack.com/v2/_6DkLe5UPuMjbHlgJUW5J0BIIAKhWXk6ZM9M68U0FNFms-xsW1aoe_nQ1DByMi37Hv3JnlF3qv7Ov1k_3qjt39yY0g6NAQtm54rdHY-fdsGK8z1GmKuIACesCrrSrjHp0QAUmiEz358FWU4L5wWBCOwW3mRUq1ScfHShRuHy165jibNSxV266gkDstJf9-n4rKVLky2PXrxtaAe1W4ZQFQ",
+      "url": "https://jobviewtrack.com/v2/i65aWDsH9aWapVJaJe54hQ4CDnFKrxG0GWP-CyQ1mdDb6Pua91JyKp9VCT-wr-3Ob86F1gVwoC_7iMGuBerVyNgFU69fgStrdJfH-_TGHlm3_GQ6yYV_Y9DWmrbL8L1tejitBq6BWifU9kGzMvOT_NxKivTaK32XBQa1EapSfe1Ht_fkiTUxIokFlyY1QSov90ra-R_0fSDiBw2SD2Oa7w",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -5666,12 +5607,12 @@
         "location": {
           "kind": "Listing field",
           "text": "New Delhi",
-          "url": "https://jobviewtrack.com/v2/_6DkLe5UPuMjbHlgJUW5J0BIIAKhWXk6ZM9M68U0FNFms-xsW1aoe_nQ1DByMi37Hv3JnlF3qv7Ov1k_3qjt39yY0g6NAQtm54rdHY-fdsGK8z1GmKuIACesCrrSrjHp0QAUmiEz358FWU4L5wWBCOwW3mRUq1ScfHShRuHy165jibNSxV266gkDstJf9-n4rKVLky2PXrxtaAe1W4ZQFQ"
+          "url": "https://jobviewtrack.com/v2/i65aWDsH9aWapVJaJe54hQ4CDnFKrxG0GWP-CyQ1mdDb6Pua91JyKp9VCT-wr-3Ob86F1gVwoC_7iMGuBerVyNgFU69fgStrdJfH-_TGHlm3_GQ6yYV_Y9DWmrbL8L1tejitBq6BWifU9kGzMvOT_NxKivTaK32XBQa1EapSfe1Ht_fkiTUxIokFlyY1QSov90ra-R_0fSDiBw2SD2Oa7w"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-25T05:07:30.000+05:30",
-          "url": "https://jobviewtrack.com/v2/_6DkLe5UPuMjbHlgJUW5J0BIIAKhWXk6ZM9M68U0FNFms-xsW1aoe_nQ1DByMi37Hv3JnlF3qv7Ov1k_3qjt39yY0g6NAQtm54rdHY-fdsGK8z1GmKuIACesCrrSrjHp0QAUmiEz358FWU4L5wWBCOwW3mRUq1ScfHShRuHy165jibNSxV266gkDstJf9-n4rKVLky2PXrxtaAe1W4ZQFQ"
+          "url": "https://jobviewtrack.com/v2/i65aWDsH9aWapVJaJe54hQ4CDnFKrxG0GWP-CyQ1mdDb6Pua91JyKp9VCT-wr-3Ob86F1gVwoC_7iMGuBerVyNgFU69fgStrdJfH-_TGHlm3_GQ6yYV_Y9DWmrbL8L1tejitBq6BWifU9kGzMvOT_NxKivTaK32XBQa1EapSfe1Ht_fkiTUxIokFlyY1QSov90ra-R_0fSDiBw2SD2Oa7w"
         }
       },
       "posted_at": "2026-12-25T05:07:30.000+05:30",
@@ -5949,6 +5890,57 @@
       "last_seen": "2026-12-22"
     },
     {
+      "title": "Remote - Junior US Healthcare Recruiter",
+      "company": "Strivector Corp",
+      "role": "Recruiter",
+      "role_family": "Recruiting & Talent Acquisition",
+      "title_match": "Target title",
+      "region": "Remote",
+      "location": "Greater Hyderabad Area",
+      "url": "https://www.linkedin.com/jobs/view/4503546473",
+      "source": "linkedin",
+      "adzuna_attribution": false,
+      "employer_watch": "",
+      "employment_type": "",
+      "evidence": {
+        "location": {
+          "kind": "Listing field",
+          "text": "Greater Hyderabad Area",
+          "url": "https://www.linkedin.com/jobs/view/4503546473"
+        },
+        "posted_at": {
+          "kind": "Listing field",
+          "text": "2026-12-22",
+          "url": "https://www.linkedin.com/jobs/view/4503546473"
+        },
+        "work_mode": {
+          "kind": "Listing field",
+          "text": "Remote",
+          "url": "https://www.linkedin.com/jobs/view/4503546473"
+        }
+      },
+      "posted_at": "2026-12-22",
+      "posted_at_estimated": false,
+      "pay": null,
+      "pay_text": "",
+      "pay_confirmed": false,
+      "working_days": null,
+      "schedule": "",
+      "experience": null,
+      "experience_max": null,
+      "experience_open": false,
+      "experience_band": "unknown",
+      "expectations": [],
+      "score": 27,
+      "score_breakdown": {
+        "pay": 0,
+        "workweek": 8,
+        "experience": 4,
+        "location": 15
+      },
+      "last_seen": "2026-12-25"
+    },
+    {
       "title": "HR Executive (Remote)",
       "company": "BrezQ",
       "role": "HR Executive",
@@ -6203,7 +6195,7 @@
       "title_match": "Target title",
       "region": "Delhi",
       "location": "Delhi - West Bengal",
-      "url": "https://jobviewtrack.com/v2/XXeVzuKgXACxyNqmWSdjOBjO2BUBID_H6h3gTyRX80aojUHZ6P2fYLQmt_KD1ciGMOTCed_kAPN9r29yH3q-jM6mYtC78XwD9XDVA7s7bk1o3tyt5nuaf75cxDImTaIYI-n6b3sH71vnqQOlgCVQbaz7kbpbXjBrwWwN4tzAPpOGkup58Mb7612L9RcvvX-hmuaShyoa2AV-kT4XORmH2w",
+      "url": "https://jobviewtrack.com/v2/q1WdHhBz1QaUbm8_UauTvhoQHZIjvBoJEIu4ADxk7MTuW_cz0rflkNmIABVrpggTFY_bHz7iqwCZ5-M46CTuBWsvctvUAJ2mV07dKQMMeZ5hFOZVAhtQpLSwwkRGdBR5lMeHtSCg5dqBEBfGfUKp80hZaSgbU8Y5Y7ccLaYgfEhWaPfFSzozl4SebJRp-VJmqONLIaE86t5WpKSIaP2VeQ",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -6212,12 +6204,12 @@
         "location": {
           "kind": "Listing field",
           "text": "Delhi - West Bengal",
-          "url": "https://jobviewtrack.com/v2/XXeVzuKgXACxyNqmWSdjOBjO2BUBID_H6h3gTyRX80aojUHZ6P2fYLQmt_KD1ciGMOTCed_kAPN9r29yH3q-jM6mYtC78XwD9XDVA7s7bk1o3tyt5nuaf75cxDImTaIYI-n6b3sH71vnqQOlgCVQbaz7kbpbXjBrwWwN4tzAPpOGkup58Mb7612L9RcvvX-hmuaShyoa2AV-kT4XORmH2w"
+          "url": "https://jobviewtrack.com/v2/q1WdHhBz1QaUbm8_UauTvhoQHZIjvBoJEIu4ADxk7MTuW_cz0rflkNmIABVrpggTFY_bHz7iqwCZ5-M46CTuBWsvctvUAJ2mV07dKQMMeZ5hFOZVAhtQpLSwwkRGdBR5lMeHtSCg5dqBEBfGfUKp80hZaSgbU8Y5Y7ccLaYgfEhWaPfFSzozl4SebJRp-VJmqONLIaE86t5WpKSIaP2VeQ"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-21T08:40:27.000+05:30",
-          "url": "https://jobviewtrack.com/v2/XXeVzuKgXACxyNqmWSdjOBjO2BUBID_H6h3gTyRX80aojUHZ6P2fYLQmt_KD1ciGMOTCed_kAPN9r29yH3q-jM6mYtC78XwD9XDVA7s7bk1o3tyt5nuaf75cxDImTaIYI-n6b3sH71vnqQOlgCVQbaz7kbpbXjBrwWwN4tzAPpOGkup58Mb7612L9RcvvX-hmuaShyoa2AV-kT4XORmH2w"
+          "url": "https://jobviewtrack.com/v2/q1WdHhBz1QaUbm8_UauTvhoQHZIjvBoJEIu4ADxk7MTuW_cz0rflkNmIABVrpggTFY_bHz7iqwCZ5-M46CTuBWsvctvUAJ2mV07dKQMMeZ5hFOZVAhtQpLSwwkRGdBR5lMeHtSCg5dqBEBfGfUKp80hZaSgbU8Y5Y7ccLaYgfEhWaPfFSzozl4SebJRp-VJmqONLIaE86t5WpKSIaP2VeQ"
         }
       },
       "posted_at": "2026-12-21T08:40:27.000+05:30",
@@ -7829,6 +7821,102 @@
     },
     {
       "title": "Learning & Development Associate",
+      "company": "",
+      "role": "Learning & Development Executive",
+      "role_family": "Learning & Employee Engagement",
+      "title_match": "Related title",
+      "region": "Delhi",
+      "location": "New Delhi",
+      "url": "https://jobviewtrack.com/v2/OvnBsjcnPMPJ_ZAJKxJng2mSkHJD_bpg7fAvAab2F45Ursj42ZWM1_cS9HLE0P7lN8OImBGDmPSt0epujuFNP-f9Q26CEYxTe3_D6XSS3iBLN5v8ErOEPyYriVQHcYgAQC7P02d1gJksoUeBtiwZXYrnogawhxYs_lg8uOTrzuDMwjBfPO0Ay54WXo8LvJvFnLmksOdlLuWiZww4klZZlA",
+      "source": "careerjet",
+      "adzuna_attribution": false,
+      "employer_watch": "",
+      "employment_type": "",
+      "evidence": {
+        "location": {
+          "kind": "Listing field",
+          "text": "New Delhi",
+          "url": "https://jobviewtrack.com/v2/OvnBsjcnPMPJ_ZAJKxJng2mSkHJD_bpg7fAvAab2F45Ursj42ZWM1_cS9HLE0P7lN8OImBGDmPSt0epujuFNP-f9Q26CEYxTe3_D6XSS3iBLN5v8ErOEPyYriVQHcYgAQC7P02d1gJksoUeBtiwZXYrnogawhxYs_lg8uOTrzuDMwjBfPO0Ay54WXo8LvJvFnLmksOdlLuWiZww4klZZlA"
+        },
+        "posted_at": {
+          "kind": "Listing field",
+          "text": "2026-12-24T04:37:33.000+05:30",
+          "url": "https://jobviewtrack.com/v2/OvnBsjcnPMPJ_ZAJKxJng2mSkHJD_bpg7fAvAab2F45Ursj42ZWM1_cS9HLE0P7lN8OImBGDmPSt0epujuFNP-f9Q26CEYxTe3_D6XSS3iBLN5v8ErOEPyYriVQHcYgAQC7P02d1gJksoUeBtiwZXYrnogawhxYs_lg8uOTrzuDMwjBfPO0Ay54WXo8LvJvFnLmksOdlLuWiZww4klZZlA"
+        }
+      },
+      "posted_at": "2026-12-24T04:37:33.000+05:30",
+      "posted_at_estimated": false,
+      "pay": null,
+      "pay_text": "",
+      "pay_confirmed": false,
+      "working_days": null,
+      "schedule": "",
+      "experience": null,
+      "experience_max": null,
+      "experience_open": false,
+      "experience_band": "unknown",
+      "expectations": [
+        "Job Category: Human Resources Job Description: Human Resources Coordinator Create and maintain filing systems...."
+      ],
+      "score": 24,
+      "score_breakdown": {
+        "pay": 0,
+        "workweek": 8,
+        "experience": 4,
+        "location": 12
+      },
+      "last_seen": "2026-12-25"
+    },
+    {
+      "title": "Learning & Development Associate",
+      "company": "",
+      "role": "Learning & Development Executive",
+      "role_family": "Learning & Employee Engagement",
+      "title_match": "Related title",
+      "region": "Delhi",
+      "location": "New Delhi",
+      "url": "https://jobviewtrack.com/v2/HYFRocnagtgiN_kQVYu6hGNxaYbLx1JiUqsPtcV8NUkjV6DxwlGDyJqEo6fAGb8gprymBpuo_iQIOp-UVC3DJ44twElHl0wrlZYVnstRdQ5AjGE97kDmaGSA8huaqQmJ7lQ4GOXVgItNBs889pjY0HwJI2eeFQAcUQVN4sYGG5bH-RLdN1OBueqfgrI5Jq-M2imhvr-0WfaV-XqBNSEzLQ",
+      "source": "careerjet",
+      "adzuna_attribution": false,
+      "employer_watch": "",
+      "employment_type": "",
+      "evidence": {
+        "location": {
+          "kind": "Listing field",
+          "text": "New Delhi",
+          "url": "https://jobviewtrack.com/v2/HYFRocnagtgiN_kQVYu6hGNxaYbLx1JiUqsPtcV8NUkjV6DxwlGDyJqEo6fAGb8gprymBpuo_iQIOp-UVC3DJ44twElHl0wrlZYVnstRdQ5AjGE97kDmaGSA8huaqQmJ7lQ4GOXVgItNBs889pjY0HwJI2eeFQAcUQVN4sYGG5bH-RLdN1OBueqfgrI5Jq-M2imhvr-0WfaV-XqBNSEzLQ"
+        },
+        "posted_at": {
+          "kind": "Listing field",
+          "text": "2026-12-24T04:37:33.000+05:30",
+          "url": "https://jobviewtrack.com/v2/HYFRocnagtgiN_kQVYu6hGNxaYbLx1JiUqsPtcV8NUkjV6DxwlGDyJqEo6fAGb8gprymBpuo_iQIOp-UVC3DJ44twElHl0wrlZYVnstRdQ5AjGE97kDmaGSA8huaqQmJ7lQ4GOXVgItNBs889pjY0HwJI2eeFQAcUQVN4sYGG5bH-RLdN1OBueqfgrI5Jq-M2imhvr-0WfaV-XqBNSEzLQ"
+        }
+      },
+      "posted_at": "2026-12-24T04:37:33.000+05:30",
+      "posted_at_estimated": false,
+      "pay": null,
+      "pay_text": "",
+      "pay_confirmed": false,
+      "working_days": null,
+      "schedule": "",
+      "experience": null,
+      "experience_max": null,
+      "experience_open": false,
+      "experience_band": "unknown",
+      "expectations": [
+        "Job Category: Human Resources Job Description: Human Resources Coordinator Create and maintain filing systems."
+      ],
+      "score": 24,
+      "score_breakdown": {
+        "pay": 0,
+        "workweek": 8,
+        "experience": 4,
+        "location": 12
+      },
+      "last_seen": "2026-12-25"
+    },
+    {
+      "title": "Learning & Development Associate",
       "company": "Marriott Hotels Resorts",
       "role": "Learning & Development Executive",
       "role_family": "Learning & Employee Engagement",
@@ -7933,7 +8021,7 @@
       "title_match": "Target title",
       "region": "Gurgaon",
       "location": "Gurgaon, Haryana",
-      "url": "https://jobviewtrack.com/v2/5XFRGCa8d1AlVg1UaCrn5uRu3d_QQh5lhLvGJIviKRbxh7jxKCISVHxW4h_OT_D6daj9WupRkh9GXPm0KQCtBdArysmLRO28bS2wAtrutJF5uTmwkmhTBsYfRMgoo3K_0IeYEIm6WCHlnNUdLJyitRMoCnBc4ltIhIxNH1jPMKUq6xYxAI71gNV93BMjeLJeY6xhOHyiBp1drjjra6mr8A",
+      "url": "https://jobviewtrack.com/v2/xgqqzJ-7q9lJaoKDHYe-1Ya-OPme3TZ9tuAIdLtkWplkOp3RbF4f3SSfC3ZKARLKHc8zRTorbw79UAJJyh6j5sHR_0ZE_rTpOJtGvt9wNyFjzEm4fH-pQg40MS6Vr_HAIC5zxQenFgROO_kT2j5IoD4ioXof2bjAnYwDl_eJ4y0IzA4lq-MKqeON1kz0sX2goCiEx6f15FkCHC8XAx0fLA",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -7942,12 +8030,12 @@
         "location": {
           "kind": "Listing field",
           "text": "Gurgaon, Haryana",
-          "url": "https://jobviewtrack.com/v2/5XFRGCa8d1AlVg1UaCrn5uRu3d_QQh5lhLvGJIviKRbxh7jxKCISVHxW4h_OT_D6daj9WupRkh9GXPm0KQCtBdArysmLRO28bS2wAtrutJF5uTmwkmhTBsYfRMgoo3K_0IeYEIm6WCHlnNUdLJyitRMoCnBc4ltIhIxNH1jPMKUq6xYxAI71gNV93BMjeLJeY6xhOHyiBp1drjjra6mr8A"
+          "url": "https://jobviewtrack.com/v2/xgqqzJ-7q9lJaoKDHYe-1Ya-OPme3TZ9tuAIdLtkWplkOp3RbF4f3SSfC3ZKARLKHc8zRTorbw79UAJJyh6j5sHR_0ZE_rTpOJtGvt9wNyFjzEm4fH-pQg40MS6Vr_HAIC5zxQenFgROO_kT2j5IoD4ioXof2bjAnYwDl_eJ4y0IzA4lq-MKqeON1kz0sX2goCiEx6f15FkCHC8XAx0fLA"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-25T04:49:20.000+05:30",
-          "url": "https://jobviewtrack.com/v2/5XFRGCa8d1AlVg1UaCrn5uRu3d_QQh5lhLvGJIviKRbxh7jxKCISVHxW4h_OT_D6daj9WupRkh9GXPm0KQCtBdArysmLRO28bS2wAtrutJF5uTmwkmhTBsYfRMgoo3K_0IeYEIm6WCHlnNUdLJyitRMoCnBc4ltIhIxNH1jPMKUq6xYxAI71gNV93BMjeLJeY6xhOHyiBp1drjjra6mr8A"
+          "url": "https://jobviewtrack.com/v2/xgqqzJ-7q9lJaoKDHYe-1Ya-OPme3TZ9tuAIdLtkWplkOp3RbF4f3SSfC3ZKARLKHc8zRTorbw79UAJJyh6j5sHR_0ZE_rTpOJtGvt9wNyFjzEm4fH-pQg40MS6Vr_HAIC5zxQenFgROO_kT2j5IoD4ioXof2bjAnYwDl_eJ4y0IzA4lq-MKqeON1kz0sX2goCiEx6f15FkCHC8XAx0fLA"
         }
       },
       "posted_at": "2026-12-25T04:49:20.000+05:30",
@@ -8128,7 +8216,7 @@
       "title_match": "Related title",
       "region": "Gurgaon",
       "location": "Gurgaon, Haryana",
-      "url": "https://jobviewtrack.com/v2/QObhze4blzAFjkhsRcdOW1zyjXe8Iai3G-gfBwaYYbOkF8nFCm9NGSGj2MQFrDiVMntyl53OOsXmKxesK-QdnYCwXrQvvtHGWz9HQs_QqD2AHidyqUjTob4XMc9Oz_7H3pnVpjBjmfOHbkHJqNtBs2UOCvdO12yVoam2F2I5ACENpLIZYnQJh9xzhAcgC-Bbkd5mU4SG-CZ_omqJM4DHkg",
+      "url": "https://jobviewtrack.com/v2/J7L06MLFr3aDZcSeNH33TtmoNQj4t1KVaz8C2FsH4PBCo2r4MRxzuz-dyxqr0gpSD03fWBY2AOQLACzzqhfQhChkjc2GZe2tJXiezXxoK8o_qveU5rULn1rUl8L4Ab_6tlM93uCfC33xL47T00ji0hqJF7gJWdBetOuoYqBWiVKmKxF5i1VilxB0Te6cJUBgl3VhTMvf2sk0PP16XU5m1A",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -8137,12 +8225,12 @@
         "location": {
           "kind": "Listing field",
           "text": "Gurgaon, Haryana",
-          "url": "https://jobviewtrack.com/v2/QObhze4blzAFjkhsRcdOW1zyjXe8Iai3G-gfBwaYYbOkF8nFCm9NGSGj2MQFrDiVMntyl53OOsXmKxesK-QdnYCwXrQvvtHGWz9HQs_QqD2AHidyqUjTob4XMc9Oz_7H3pnVpjBjmfOHbkHJqNtBs2UOCvdO12yVoam2F2I5ACENpLIZYnQJh9xzhAcgC-Bbkd5mU4SG-CZ_omqJM4DHkg"
+          "url": "https://jobviewtrack.com/v2/J7L06MLFr3aDZcSeNH33TtmoNQj4t1KVaz8C2FsH4PBCo2r4MRxzuz-dyxqr0gpSD03fWBY2AOQLACzzqhfQhChkjc2GZe2tJXiezXxoK8o_qveU5rULn1rUl8L4Ab_6tlM93uCfC33xL47T00ji0hqJF7gJWdBetOuoYqBWiVKmKxF5i1VilxB0Te6cJUBgl3VhTMvf2sk0PP16XU5m1A"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-25T10:04:07.000+05:30",
-          "url": "https://jobviewtrack.com/v2/QObhze4blzAFjkhsRcdOW1zyjXe8Iai3G-gfBwaYYbOkF8nFCm9NGSGj2MQFrDiVMntyl53OOsXmKxesK-QdnYCwXrQvvtHGWz9HQs_QqD2AHidyqUjTob4XMc9Oz_7H3pnVpjBjmfOHbkHJqNtBs2UOCvdO12yVoam2F2I5ACENpLIZYnQJh9xzhAcgC-Bbkd5mU4SG-CZ_omqJM4DHkg"
+          "url": "https://jobviewtrack.com/v2/J7L06MLFr3aDZcSeNH33TtmoNQj4t1KVaz8C2FsH4PBCo2r4MRxzuz-dyxqr0gpSD03fWBY2AOQLACzzqhfQhChkjc2GZe2tJXiezXxoK8o_qveU5rULn1rUl8L4Ab_6tlM93uCfC33xL47T00ji0hqJF7gJWdBetOuoYqBWiVKmKxF5i1VilxB0Te6cJUBgl3VhTMvf2sk0PP16XU5m1A"
         }
       },
       "posted_at": "2026-12-25T10:04:07.000+05:30",
@@ -8176,7 +8264,7 @@
       "title_match": "Related title",
       "region": "Gurgaon",
       "location": "Gurgaon, Haryana",
-      "url": "https://jobviewtrack.com/v2/ZI2fDUSDzGc_ekExZHSyxxlmfgBxe88qlhZVMOu1TfmcdnOlYqdYHzy5ZCjcwTcCBvggoiCHtW05-NOeunV5jUqYN2okATD6AjTbfah0-cScZJGJhKs5aT8MHnxEbeFlGw5E7E1B9iyv4Qctnnt-k4udrSf21rWEBZ4w6po4fM_wgdjK8dUGY00EqnYLI0285DC1Kpyf_1QmRyKfaVhcsQ",
+      "url": "https://jobviewtrack.com/v2/TNMarF4wSOTlwRdIfdAO6Mvs3nBcLJWK-J0x-LSTFxloLVYXP97rJJnf8fLNfv7xlSAWZnp4xqOaA3jOLmHx0-xgWsQnq_4mBt5srTv299bJfOKv1XdATNkTIiYkbBJghQCrFkVnS_Xc_NWEHp6M5A4u5m0DbEHvKhtBMldFobzr1axdxN-L1PKTHQVvD-hllFh8Tn3gfR8Oa1Joupp1kA",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -8185,12 +8273,12 @@
         "location": {
           "kind": "Listing field",
           "text": "Gurgaon, Haryana",
-          "url": "https://jobviewtrack.com/v2/ZI2fDUSDzGc_ekExZHSyxxlmfgBxe88qlhZVMOu1TfmcdnOlYqdYHzy5ZCjcwTcCBvggoiCHtW05-NOeunV5jUqYN2okATD6AjTbfah0-cScZJGJhKs5aT8MHnxEbeFlGw5E7E1B9iyv4Qctnnt-k4udrSf21rWEBZ4w6po4fM_wgdjK8dUGY00EqnYLI0285DC1Kpyf_1QmRyKfaVhcsQ"
+          "url": "https://jobviewtrack.com/v2/TNMarF4wSOTlwRdIfdAO6Mvs3nBcLJWK-J0x-LSTFxloLVYXP97rJJnf8fLNfv7xlSAWZnp4xqOaA3jOLmHx0-xgWsQnq_4mBt5srTv299bJfOKv1XdATNkTIiYkbBJghQCrFkVnS_Xc_NWEHp6M5A4u5m0DbEHvKhtBMldFobzr1axdxN-L1PKTHQVvD-hllFh8Tn3gfR8Oa1Joupp1kA"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-20T10:23:34.000+05:30",
-          "url": "https://jobviewtrack.com/v2/ZI2fDUSDzGc_ekExZHSyxxlmfgBxe88qlhZVMOu1TfmcdnOlYqdYHzy5ZCjcwTcCBvggoiCHtW05-NOeunV5jUqYN2okATD6AjTbfah0-cScZJGJhKs5aT8MHnxEbeFlGw5E7E1B9iyv4Qctnnt-k4udrSf21rWEBZ4w6po4fM_wgdjK8dUGY00EqnYLI0285DC1Kpyf_1QmRyKfaVhcsQ"
+          "url": "https://jobviewtrack.com/v2/TNMarF4wSOTlwRdIfdAO6Mvs3nBcLJWK-J0x-LSTFxloLVYXP97rJJnf8fLNfv7xlSAWZnp4xqOaA3jOLmHx0-xgWsQnq_4mBt5srTv299bJfOKv1XdATNkTIiYkbBJghQCrFkVnS_Xc_NWEHp6M5A4u5m0DbEHvKhtBMldFobzr1axdxN-L1PKTHQVvD-hllFh8Tn3gfR8Oa1Joupp1kA"
         }
       },
       "posted_at": "2026-12-20T10:23:34.000+05:30",
@@ -8273,7 +8361,7 @@
       "title_match": "Related title",
       "region": "Gurgaon",
       "location": "Gurgaon, Haryana",
-      "url": "https://jobviewtrack.com/v2/bSIVjfgUjqp6CLQVquT5tkqHf8_uNMdZCuG5YElB4QPeo0kyACpzMx2aqK-wtBVyICO6d_Ko80iGpRhWLfujSnR8asxD6ucV09dxMRD9SY909P4ukS_D7td_8pAivpgPf9kIfGIuCLV3zmRxsFC4rJdun1jR6TQvyguwnYsNlw5VuLu3-22AkTsgaAAFnCu5xuVHYGOIL2hZM57YYmoRiQ",
+      "url": "https://jobviewtrack.com/v2/sVccrux5pgR_aQkIodb8-iNh7K6k_ZryB374uyKgi-9sR_1DGX31phaUI-HZx_5Dv9F8hWxR5YUeRzzzUJMTIwm-vIiLSKdRPOrK1_J7Krdz-8wETkjfO7kn8jmVuME4cZcfUsztj-itZErKWmKs7d9fxNLfwU7nxJQTIAOgYRAi_xFjFepGMlVVaN2Px4UCD3YiesN8GuQSSY9j0jlGLA",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -8282,12 +8370,12 @@
         "location": {
           "kind": "Listing field",
           "text": "Gurgaon, Haryana",
-          "url": "https://jobviewtrack.com/v2/bSIVjfgUjqp6CLQVquT5tkqHf8_uNMdZCuG5YElB4QPeo0kyACpzMx2aqK-wtBVyICO6d_Ko80iGpRhWLfujSnR8asxD6ucV09dxMRD9SY909P4ukS_D7td_8pAivpgPf9kIfGIuCLV3zmRxsFC4rJdun1jR6TQvyguwnYsNlw5VuLu3-22AkTsgaAAFnCu5xuVHYGOIL2hZM57YYmoRiQ"
+          "url": "https://jobviewtrack.com/v2/sVccrux5pgR_aQkIodb8-iNh7K6k_ZryB374uyKgi-9sR_1DGX31phaUI-HZx_5Dv9F8hWxR5YUeRzzzUJMTIwm-vIiLSKdRPOrK1_J7Krdz-8wETkjfO7kn8jmVuME4cZcfUsztj-itZErKWmKs7d9fxNLfwU7nxJQTIAOgYRAi_xFjFepGMlVVaN2Px4UCD3YiesN8GuQSSY9j0jlGLA"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-19T10:28:58.000+05:30",
-          "url": "https://jobviewtrack.com/v2/bSIVjfgUjqp6CLQVquT5tkqHf8_uNMdZCuG5YElB4QPeo0kyACpzMx2aqK-wtBVyICO6d_Ko80iGpRhWLfujSnR8asxD6ucV09dxMRD9SY909P4ukS_D7td_8pAivpgPf9kIfGIuCLV3zmRxsFC4rJdun1jR6TQvyguwnYsNlw5VuLu3-22AkTsgaAAFnCu5xuVHYGOIL2hZM57YYmoRiQ"
+          "url": "https://jobviewtrack.com/v2/sVccrux5pgR_aQkIodb8-iNh7K6k_ZryB374uyKgi-9sR_1DGX31phaUI-HZx_5Dv9F8hWxR5YUeRzzzUJMTIwm-vIiLSKdRPOrK1_J7Krdz-8wETkjfO7kn8jmVuME4cZcfUsztj-itZErKWmKs7d9fxNLfwU7nxJQTIAOgYRAi_xFjFepGMlVVaN2Px4UCD3YiesN8GuQSSY9j0jlGLA"
         }
       },
       "posted_at": "2026-12-19T10:28:58.000+05:30",
@@ -8322,7 +8410,7 @@
       "title_match": "Target title",
       "region": "Noida",
       "location": "Noida, Uttar Pradesh",
-      "url": "https://jobviewtrack.com/v2/U8oewvx0s820cJWvTTyHO13pm8JHeqHF9Hm5_ievqpTh2eTn7Fdjaah80PNfD-RbNccNzZuEs-qBuQO9oVPM98-L0tMWqEQu6yK0zp-g40SWlrL-ilQkm7CfpwMh_QNleAFCuisOWttih837R9A674RXh0UExIm9DApBIkbI5a-QfZPKtRnvLDk1vp_4Q8mv33eIeKKKFFVMSXZLBj9ohw",
+      "url": "https://jobviewtrack.com/v2/gcNZSrMoI_AH7EkeKqDzh_tePIjYdXH5x9KoctjLJZETXbx1SUH8hWHxZ2f0RWza5QDdVQAVf5GEMl2q8NCJxQbIcOS09dsNNhpGt3NVANHLXEQEP8zyhZqLRIoNP0w2anCaWLH5uiU93bhl6ab6iv426O7gsNvaeAuBBjB_8zy1Cpb0Y4zT5fDwTdnt866nRMSs77K0cxqmcvYbDnJpqw",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -8331,12 +8419,12 @@
         "location": {
           "kind": "Listing field",
           "text": "Noida, Uttar Pradesh",
-          "url": "https://jobviewtrack.com/v2/U8oewvx0s820cJWvTTyHO13pm8JHeqHF9Hm5_ievqpTh2eTn7Fdjaah80PNfD-RbNccNzZuEs-qBuQO9oVPM98-L0tMWqEQu6yK0zp-g40SWlrL-ilQkm7CfpwMh_QNleAFCuisOWttih837R9A674RXh0UExIm9DApBIkbI5a-QfZPKtRnvLDk1vp_4Q8mv33eIeKKKFFVMSXZLBj9ohw"
+          "url": "https://jobviewtrack.com/v2/gcNZSrMoI_AH7EkeKqDzh_tePIjYdXH5x9KoctjLJZETXbx1SUH8hWHxZ2f0RWza5QDdVQAVf5GEMl2q8NCJxQbIcOS09dsNNhpGt3NVANHLXEQEP8zyhZqLRIoNP0w2anCaWLH5uiU93bhl6ab6iv426O7gsNvaeAuBBjB_8zy1Cpb0Y4zT5fDwTdnt866nRMSs77K0cxqmcvYbDnJpqw"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-25T05:25:57.000+05:30",
-          "url": "https://jobviewtrack.com/v2/U8oewvx0s820cJWvTTyHO13pm8JHeqHF9Hm5_ievqpTh2eTn7Fdjaah80PNfD-RbNccNzZuEs-qBuQO9oVPM98-L0tMWqEQu6yK0zp-g40SWlrL-ilQkm7CfpwMh_QNleAFCuisOWttih837R9A674RXh0UExIm9DApBIkbI5a-QfZPKtRnvLDk1vp_4Q8mv33eIeKKKFFVMSXZLBj9ohw"
+          "url": "https://jobviewtrack.com/v2/gcNZSrMoI_AH7EkeKqDzh_tePIjYdXH5x9KoctjLJZETXbx1SUH8hWHxZ2f0RWza5QDdVQAVf5GEMl2q8NCJxQbIcOS09dsNNhpGt3NVANHLXEQEP8zyhZqLRIoNP0w2anCaWLH5uiU93bhl6ab6iv426O7gsNvaeAuBBjB_8zy1Cpb0Y4zT5fDwTdnt866nRMSs77K0cxqmcvYbDnJpqw"
         }
       },
       "posted_at": "2026-12-25T05:25:57.000+05:30",
@@ -8371,7 +8459,7 @@
       "title_match": "Target title",
       "region": "Noida",
       "location": "Noida, Uttar Pradesh",
-      "url": "https://jobviewtrack.com/v2/juManlPdVwn0L7vAwDPrpQKMX_Ls7wLM2X_TZj_9pxtY5EdBhlFLtjQO2mxvfS89ATToNRkuGQKvXVOBZIRfEoxpc-UI4VeYRIkuJB6bRgzGKTrzc60JQD8q-ouKAdcAZiiu-Ez9UxlRAj00OD0vfclwnvyWohcDDjCQIr1LhebkObu-Sl7KaqvHlPheXjUZf8IoSHeDFRiUDyrq0IhkIw",
+      "url": "https://jobviewtrack.com/v2/udFp51LrvMxMPzAPZbCQWYiO2Z-OEu8D9uZoAl_jzWnODnEEUv_GgXfmxGhNSrv2IuHwcxBdhid_E3piG63l3LCMTYwZChfIi5Arw5NJdO97tzLp3Ffcmb5FO31L9E9HUuRc_IVXSt6Fann7_oHlZPKvvYU9z3rNiJNaC6Q7g-69e8z7cGeeimSqJ55E1gylethlOAcS4veUal9DKMAq-w",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -8380,12 +8468,12 @@
         "location": {
           "kind": "Listing field",
           "text": "Noida, Uttar Pradesh",
-          "url": "https://jobviewtrack.com/v2/juManlPdVwn0L7vAwDPrpQKMX_Ls7wLM2X_TZj_9pxtY5EdBhlFLtjQO2mxvfS89ATToNRkuGQKvXVOBZIRfEoxpc-UI4VeYRIkuJB6bRgzGKTrzc60JQD8q-ouKAdcAZiiu-Ez9UxlRAj00OD0vfclwnvyWohcDDjCQIr1LhebkObu-Sl7KaqvHlPheXjUZf8IoSHeDFRiUDyrq0IhkIw"
+          "url": "https://jobviewtrack.com/v2/udFp51LrvMxMPzAPZbCQWYiO2Z-OEu8D9uZoAl_jzWnODnEEUv_GgXfmxGhNSrv2IuHwcxBdhid_E3piG63l3LCMTYwZChfIi5Arw5NJdO97tzLp3Ffcmb5FO31L9E9HUuRc_IVXSt6Fann7_oHlZPKvvYU9z3rNiJNaC6Q7g-69e8z7cGeeimSqJ55E1gylethlOAcS4veUal9DKMAq-w"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-23T09:51:11.000+05:30",
-          "url": "https://jobviewtrack.com/v2/juManlPdVwn0L7vAwDPrpQKMX_Ls7wLM2X_TZj_9pxtY5EdBhlFLtjQO2mxvfS89ATToNRkuGQKvXVOBZIRfEoxpc-UI4VeYRIkuJB6bRgzGKTrzc60JQD8q-ouKAdcAZiiu-Ez9UxlRAj00OD0vfclwnvyWohcDDjCQIr1LhebkObu-Sl7KaqvHlPheXjUZf8IoSHeDFRiUDyrq0IhkIw"
+          "url": "https://jobviewtrack.com/v2/udFp51LrvMxMPzAPZbCQWYiO2Z-OEu8D9uZoAl_jzWnODnEEUv_GgXfmxGhNSrv2IuHwcxBdhid_E3piG63l3LCMTYwZChfIi5Arw5NJdO97tzLp3Ffcmb5FO31L9E9HUuRc_IVXSt6Fann7_oHlZPKvvYU9z3rNiJNaC6Q7g-69e8z7cGeeimSqJ55E1gylethlOAcS4veUal9DKMAq-w"
         }
       },
       "posted_at": "2026-12-23T09:51:11.000+05:30",
@@ -8406,6 +8494,52 @@
         "workweek": 8,
         "experience": 4,
         "location": 6
+      },
+      "last_seen": "2026-12-25"
+    },
+    {
+      "title": "Human Resources Executive",
+      "company": "BookMyTourNow",
+      "role": "Human Resources Executive",
+      "role_family": "HR & People Operations",
+      "title_match": "Target title",
+      "region": "Location Unspecified",
+      "location": "India",
+      "url": "https://www.linkedin.com/jobs/view/4503396967",
+      "source": "linkedin",
+      "adzuna_attribution": false,
+      "employer_watch": "",
+      "employment_type": "",
+      "evidence": {
+        "location": {
+          "kind": "Listing field",
+          "text": "India",
+          "url": "https://www.linkedin.com/jobs/view/4503396967"
+        },
+        "posted_at": {
+          "kind": "Listing field",
+          "text": "2026-12-20",
+          "url": "https://www.linkedin.com/jobs/view/4503396967"
+        }
+      },
+      "posted_at": "2026-12-20",
+      "posted_at_estimated": false,
+      "pay": null,
+      "pay_text": "",
+      "pay_confirmed": false,
+      "working_days": null,
+      "schedule": "",
+      "experience": null,
+      "experience_max": null,
+      "experience_open": false,
+      "experience_band": "unknown",
+      "expectations": [],
+      "score": 12,
+      "score_breakdown": {
+        "pay": 0,
+        "workweek": 8,
+        "experience": 4,
+        "location": 0
       },
       "last_seen": "2026-12-25"
     }
