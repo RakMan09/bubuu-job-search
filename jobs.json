@@ -1,17 +1,18 @@
 {
-  "updated_at": "2026-12-29T02:28:20+00:00",
+  "updated_at": "2026-12-29T05:27:59+00:00",
   "minimum_take_home": 35000,
   "six_day_minimum_take_home": 50000,
   "sources": {
-    "adzuna": 931,
-    "careerjet": 1267,
-    "glassdoor": 262,
+    "adzuna": 933,
+    "careerjet": 1270,
+    "glassdoor": 251,
     "indeed": 246,
-    "jooble": 148,
+    "jooble": 142,
     "lever:lyrahealth": 1,
     "lever:paytm": 9,
     "lever:paytmpayments": 6,
     "linkedin": 20,
+    "naukri": 61,
     "workable:intellecthq": 1
   },
   "employer_watchlist": [
@@ -21,7 +22,7 @@
       "category": "EAP & wellbeing",
       "provider": "lever",
       "status": "checked",
-      "checked_at": "2026-12-29T02:28:02+00:00",
+      "checked_at": "2026-12-29T05:27:55+00:00",
       "listings": 420,
       "matches": 0
     },
@@ -31,7 +32,7 @@
       "category": "EAP & wellbeing",
       "provider": "workable",
       "status": "checked",
-      "checked_at": "2026-12-29T02:28:02+00:00",
+      "checked_at": "2026-12-29T05:27:55+00:00",
       "listings": 398,
       "matches": 0
     },
@@ -111,7 +112,7 @@
       "category": "Staffing",
       "provider": "smartrecruiters",
       "status": "checked",
-      "checked_at": "2026-12-29T02:28:02+00:00",
+      "checked_at": "2026-12-29T05:27:55+00:00",
       "listings": 4,
       "matches": 0
     },
@@ -121,7 +122,7 @@
       "category": "Staffing",
       "provider": "smartrecruiters",
       "status": "checked",
-      "checked_at": "2026-12-29T02:28:02+00:00",
+      "checked_at": "2026-12-29T05:27:55+00:00",
       "listings": 21,
       "matches": 0
     },
@@ -171,7 +172,7 @@
       "category": "NCR employers",
       "provider": "lever",
       "status": "checked",
-      "checked_at": "2026-12-29T02:28:02+00:00",
+      "checked_at": "2026-12-29T05:27:55+00:00",
       "listings": 187,
       "matches": 1
     },
@@ -181,7 +182,7 @@
       "category": "NCR employers",
       "provider": "lever",
       "status": "checked",
-      "checked_at": "2026-12-29T02:28:02+00:00",
+      "checked_at": "2026-12-29T05:27:55+00:00",
       "listings": 1192,
       "matches": 0
     },
@@ -893,66 +894,6 @@
         "location": 9
       },
       "last_seen": "2026-12-28"
-    },
-    {
-      "title": "Walk-in || Talent Acquisition Executive",
-      "company": "Manipal Hospitals",
-      "role": "Talent Acquisition Executive",
-      "role_family": "Recruiting & Talent Acquisition",
-      "title_match": "Target title",
-      "region": "Nearby NCR",
-      "location": "Ghaziabad, India",
-      "url": "https://www.naukri.com/job-listings-talent-acquisition-executive-manipal-hospitals-ghaziabad-1-to-6-years-211226010150",
-      "source": "naukri",
-      "adzuna_attribution": false,
-      "employer_watch": "",
-      "employment_type": "",
-      "evidence": {
-        "location": {
-          "kind": "Listing field",
-          "text": "Ghaziabad, India",
-          "url": "https://www.naukri.com/job-listings-talent-acquisition-executive-manipal-hospitals-ghaziabad-1-to-6-years-211226010150"
-        },
-        "pay": {
-          "kind": "Listing field",
-          "text": "INR 600,000.00 - 800,000.00 yearly",
-          "url": "https://www.naukri.com/job-listings-talent-acquisition-executive-manipal-hospitals-ghaziabad-1-to-6-years-211226010150"
-        },
-        "posted_at": {
-          "kind": "Listing field",
-          "text": "2026-12-21",
-          "url": "https://www.naukri.com/job-listings-talent-acquisition-executive-manipal-hospitals-ghaziabad-1-to-6-years-211226010150"
-        },
-        "experience": {
-          "kind": "Listing field",
-          "text": "1-6 Yrs",
-          "url": "https://www.naukri.com/job-listings-talent-acquisition-executive-manipal-hospitals-ghaziabad-1-to-6-years-211226010150"
-        }
-      },
-      "posted_at": "2026-12-21",
-      "posted_at_estimated": false,
-      "pay": {
-        "basis": "advertised",
-        "min": 50000.0,
-        "max": 66666.67
-      },
-      "pay_text": "INR 600,000.00 - 800,000.00 yearly",
-      "pay_confirmed": false,
-      "working_days": null,
-      "schedule": "",
-      "experience": 1.0,
-      "experience_max": 6.0,
-      "experience_open": false,
-      "experience_band": "one",
-      "expectations": [],
-      "score": 51,
-      "score_breakdown": {
-        "pay": 20,
-        "workweek": 8,
-        "experience": 20,
-        "location": 3
-      },
-      "last_seen": "2026-12-24"
     },
     {
       "title": "HR Executive Real Estate Recruitment and HR Operations",
@@ -1866,6 +1807,62 @@
       "last_seen": "2026-12-26"
     },
     {
+      "title": "It Recruiter -1.5 To 2 yrs",
+      "company": "Advent Talent Solutions",
+      "role": "Recruiter",
+      "role_family": "Recruiting & Talent Acquisition",
+      "title_match": "Target title",
+      "region": "Remote",
+      "location": "India",
+      "url": "https://www.naukri.com/job-listings-it-recruiter-1-5-to-2-yrs-advent-talent-solutions-bengaluru-1-to-2-years-291226010372",
+      "source": "naukri",
+      "adzuna_attribution": false,
+      "employer_watch": "",
+      "employment_type": "",
+      "evidence": {
+        "location": {
+          "kind": "Listing field",
+          "text": "India",
+          "url": "https://www.naukri.com/job-listings-it-recruiter-1-5-to-2-yrs-advent-talent-solutions-bengaluru-1-to-2-years-291226010372"
+        },
+        "posted_at": {
+          "kind": "Listing field",
+          "text": "2026-12-29",
+          "url": "https://www.naukri.com/job-listings-it-recruiter-1-5-to-2-yrs-advent-talent-solutions-bengaluru-1-to-2-years-291226010372"
+        },
+        "work_mode": {
+          "kind": "Listing field",
+          "text": "Remote",
+          "url": "https://www.naukri.com/job-listings-it-recruiter-1-5-to-2-yrs-advent-talent-solutions-bengaluru-1-to-2-years-291226010372"
+        },
+        "experience": {
+          "kind": "Listing field",
+          "text": "1-2 Yrs",
+          "url": "https://www.naukri.com/job-listings-it-recruiter-1-5-to-2-yrs-advent-talent-solutions-bengaluru-1-to-2-years-291226010372"
+        }
+      },
+      "posted_at": "2026-12-29",
+      "posted_at_estimated": false,
+      "pay": null,
+      "pay_text": "",
+      "pay_confirmed": false,
+      "working_days": null,
+      "schedule": "",
+      "experience": 1.0,
+      "experience_max": 2.0,
+      "experience_open": false,
+      "experience_band": "one",
+      "expectations": [],
+      "score": 43,
+      "score_breakdown": {
+        "pay": 0,
+        "workweek": 8,
+        "experience": 20,
+        "location": 15
+      },
+      "last_seen": "2026-12-29"
+    },
+    {
       "title": "IT Recruiter - 6months- 2 year- Permanent Work from home- Female Only",
       "company": "Group Name Visioncraft Consulting Gurgoan",
       "role": "Recruiter",
@@ -1919,7 +1916,7 @@
         "experience": 20,
         "location": 15
       },
-      "last_seen": "2026-12-28"
+      "last_seen": "2026-12-29"
     },
     {
       "title": "Hiring For Freelancer Recruiter WFH",
@@ -2666,66 +2663,6 @@
       "last_seen": "2026-12-28"
     },
     {
-      "title": "HR Recruiter",
-      "company": "Msafe Equipment",
-      "role": "HR Recruiter",
-      "role_family": "Recruiting & Talent Acquisition",
-      "title_match": "Target title",
-      "region": "Noida",
-      "location": "Noida(Sector 136), India",
-      "url": "https://www.naukri.com/job-listings-hr-recruiter-msafe-equipment-noida-0-to-2-years-211226023217",
-      "source": "naukri",
-      "adzuna_attribution": false,
-      "employer_watch": "",
-      "employment_type": "",
-      "evidence": {
-        "location": {
-          "kind": "Listing field",
-          "text": "Noida(Sector 136), India",
-          "url": "https://www.naukri.com/job-listings-hr-recruiter-msafe-equipment-noida-0-to-2-years-211226023217"
-        },
-        "pay": {
-          "kind": "Listing field",
-          "text": "INR 150,000.00 - 450,000.00 yearly",
-          "url": "https://www.naukri.com/job-listings-hr-recruiter-msafe-equipment-noida-0-to-2-years-211226023217"
-        },
-        "posted_at": {
-          "kind": "Listing field",
-          "text": "2026-12-21",
-          "url": "https://www.naukri.com/job-listings-hr-recruiter-msafe-equipment-noida-0-to-2-years-211226023217"
-        },
-        "experience": {
-          "kind": "Listing field",
-          "text": "0-2 Yrs",
-          "url": "https://www.naukri.com/job-listings-hr-recruiter-msafe-equipment-noida-0-to-2-years-211226023217"
-        }
-      },
-      "posted_at": "2026-12-21",
-      "posted_at_estimated": false,
-      "pay": {
-        "basis": "advertised",
-        "min": 12500.0,
-        "max": 37500.0
-      },
-      "pay_text": "INR 150,000.00 - 450,000.00 yearly",
-      "pay_confirmed": false,
-      "working_days": null,
-      "schedule": "",
-      "experience": 0.0,
-      "experience_max": 2.0,
-      "experience_open": false,
-      "experience_band": "under-one",
-      "expectations": [],
-      "score": 40,
-      "score_breakdown": {
-        "pay": 6,
-        "workweek": 8,
-        "experience": 20,
-        "location": 6
-      },
-      "last_seen": "2026-12-22"
-    },
-    {
       "title": "HR Recruiter | Recruitment Consultancy Exp. Required | Janakpuri",
       "company": "The Progressive Consulting",
       "role": "HR Recruiter",
@@ -3429,108 +3366,6 @@
       "last_seen": "2026-12-26"
     },
     {
-      "title": "Technical Recruiter (US Shifts)",
-      "company": "Learnfly",
-      "role": "Recruiter",
-      "role_family": "Recruiting & Talent Acquisition",
-      "title_match": "Target title",
-      "region": "Gurgaon",
-      "location": "Gurugram, India",
-      "url": "https://www.naukri.com/job-listings-technical-recruiter-us-shifts-learnfly-gurugram-0-to-5-years-190226001782",
-      "source": "naukri",
-      "adzuna_attribution": false,
-      "employer_watch": "",
-      "employment_type": "",
-      "evidence": {
-        "location": {
-          "kind": "Listing field",
-          "text": "Gurugram, India",
-          "url": "https://www.naukri.com/job-listings-technical-recruiter-us-shifts-learnfly-gurugram-0-to-5-years-190226001782"
-        },
-        "posted_at": {
-          "kind": "Listing field",
-          "text": "2026-12-21",
-          "url": "https://www.naukri.com/job-listings-technical-recruiter-us-shifts-learnfly-gurugram-0-to-5-years-190226001782"
-        },
-        "experience": {
-          "kind": "Listing field",
-          "text": "0-5 Yrs",
-          "url": "https://www.naukri.com/job-listings-technical-recruiter-us-shifts-learnfly-gurugram-0-to-5-years-190226001782"
-        }
-      },
-      "posted_at": "2026-12-21",
-      "posted_at_estimated": false,
-      "pay": null,
-      "pay_text": "",
-      "pay_confirmed": false,
-      "working_days": null,
-      "schedule": "",
-      "experience": 0.0,
-      "experience_max": 5.0,
-      "experience_open": false,
-      "experience_band": "under-one",
-      "expectations": [],
-      "score": 37,
-      "score_breakdown": {
-        "pay": 0,
-        "workweek": 8,
-        "experience": 20,
-        "location": 9
-      },
-      "last_seen": "2026-12-22"
-    },
-    {
-      "title": "Talent Acquisition Specialist",
-      "company": "Talent Corner Hr Services",
-      "role": "Talent Acquisition Specialist",
-      "role_family": "Recruiting & Talent Acquisition",
-      "title_match": "Target title",
-      "region": "Gurgaon",
-      "location": "Gurugram, India",
-      "url": "https://www.naukri.com/job-listings-talent-acquisition-specialist-talent-corner-hr-services-gurugram-1-to-3-years-231126017564",
-      "source": "naukri",
-      "adzuna_attribution": false,
-      "employer_watch": "",
-      "employment_type": "",
-      "evidence": {
-        "location": {
-          "kind": "Listing field",
-          "text": "Gurugram, India",
-          "url": "https://www.naukri.com/job-listings-talent-acquisition-specialist-talent-corner-hr-services-gurugram-1-to-3-years-231126017564"
-        },
-        "posted_at": {
-          "kind": "Listing field",
-          "text": "2026-12-21",
-          "url": "https://www.naukri.com/job-listings-talent-acquisition-specialist-talent-corner-hr-services-gurugram-1-to-3-years-231126017564"
-        },
-        "experience": {
-          "kind": "Listing field",
-          "text": "1-3 Yrs",
-          "url": "https://www.naukri.com/job-listings-talent-acquisition-specialist-talent-corner-hr-services-gurugram-1-to-3-years-231126017564"
-        }
-      },
-      "posted_at": "2026-12-21",
-      "posted_at_estimated": false,
-      "pay": null,
-      "pay_text": "",
-      "pay_confirmed": false,
-      "working_days": null,
-      "schedule": "",
-      "experience": 1.0,
-      "experience_max": 3.0,
-      "experience_open": false,
-      "experience_band": "one",
-      "expectations": [],
-      "score": 37,
-      "score_breakdown": {
-        "pay": 0,
-        "workweek": 8,
-        "experience": 20,
-        "location": 9
-      },
-      "last_seen": "2026-12-22"
-    },
-    {
       "title": "Talent Acquisition Specialist",
       "company": "Weekday AI",
       "role": "Talent Acquisition Specialist",
@@ -3707,6 +3542,57 @@
       "last_seen": "2026-12-26"
     },
     {
+      "title": "HR Executive",
+      "company": "ARM Infotech",
+      "role": "HR Executive",
+      "role_family": "HR & People Operations",
+      "title_match": "Target title",
+      "region": "Noida",
+      "location": "Noida, India",
+      "url": "https://www.naukri.com/job-listings-hr-executive-arm-infotech-noida-1-to-3-years-291226908818",
+      "source": "naukri",
+      "adzuna_attribution": false,
+      "employer_watch": "",
+      "employment_type": "",
+      "evidence": {
+        "location": {
+          "kind": "Listing field",
+          "text": "Noida, India",
+          "url": "https://www.naukri.com/job-listings-hr-executive-arm-infotech-noida-1-to-3-years-291226908818"
+        },
+        "posted_at": {
+          "kind": "Listing field",
+          "text": "2026-12-29",
+          "url": "https://www.naukri.com/job-listings-hr-executive-arm-infotech-noida-1-to-3-years-291226908818"
+        },
+        "experience": {
+          "kind": "Listing field",
+          "text": "1-3 Yrs",
+          "url": "https://www.naukri.com/job-listings-hr-executive-arm-infotech-noida-1-to-3-years-291226908818"
+        }
+      },
+      "posted_at": "2026-12-29",
+      "posted_at_estimated": false,
+      "pay": null,
+      "pay_text": "",
+      "pay_confirmed": false,
+      "working_days": null,
+      "schedule": "",
+      "experience": 1.0,
+      "experience_max": 3.0,
+      "experience_open": false,
+      "experience_band": "one",
+      "expectations": [],
+      "score": 34,
+      "score_breakdown": {
+        "pay": 0,
+        "workweek": 8,
+        "experience": 20,
+        "location": 6
+      },
+      "last_seen": "2026-12-29"
+    },
+    {
       "title": "BPO - Recruiter",
       "company": "Mount Talent Consulting",
       "role": "Recruiter",
@@ -3798,108 +3684,6 @@
       "experience_max": 1.0,
       "experience_open": false,
       "experience_band": "under-one",
-      "expectations": [],
-      "score": 34,
-      "score_breakdown": {
-        "pay": 0,
-        "workweek": 8,
-        "experience": 20,
-        "location": 6
-      },
-      "last_seen": "2026-12-28"
-    },
-    {
-      "title": "Canada It Recruiter",
-      "company": "Opusing Information Services",
-      "role": "Recruiter",
-      "role_family": "Recruiting & Talent Acquisition",
-      "title_match": "Target title",
-      "region": "Noida",
-      "location": "Noida(Sector 62), India",
-      "url": "https://www.naukri.com/job-listings-canada-it-recruiter-opusing-information-services-noida-1-to-4-years-150626020305",
-      "source": "naukri",
-      "adzuna_attribution": false,
-      "employer_watch": "",
-      "employment_type": "",
-      "evidence": {
-        "location": {
-          "kind": "Listing field",
-          "text": "Noida(Sector 62), India",
-          "url": "https://www.naukri.com/job-listings-canada-it-recruiter-opusing-information-services-noida-1-to-4-years-150626020305"
-        },
-        "posted_at": {
-          "kind": "Listing field",
-          "text": "2026-12-28",
-          "url": "https://www.naukri.com/job-listings-canada-it-recruiter-opusing-information-services-noida-1-to-4-years-150626020305"
-        },
-        "experience": {
-          "kind": "Listing field",
-          "text": "1-4 Yrs",
-          "url": "https://www.naukri.com/job-listings-canada-it-recruiter-opusing-information-services-noida-1-to-4-years-150626020305"
-        }
-      },
-      "posted_at": "2026-12-28",
-      "posted_at_estimated": false,
-      "pay": null,
-      "pay_text": "",
-      "pay_confirmed": false,
-      "working_days": null,
-      "schedule": "",
-      "experience": 1.0,
-      "experience_max": 4.0,
-      "experience_open": false,
-      "experience_band": "one",
-      "expectations": [],
-      "score": 34,
-      "score_breakdown": {
-        "pay": 0,
-        "workweek": 8,
-        "experience": 20,
-        "location": 6
-      },
-      "last_seen": "2026-12-28"
-    },
-    {
-      "title": "Non It Recruiter",
-      "company": "Opusing Information Services",
-      "role": "Recruiter",
-      "role_family": "Recruiting & Talent Acquisition",
-      "title_match": "Target title",
-      "region": "Noida",
-      "location": "Noida(Sector 62), India",
-      "url": "https://www.naukri.com/job-listings-non-it-recruiter-opusing-information-services-noida-1-to-4-years-090626029049",
-      "source": "naukri",
-      "adzuna_attribution": false,
-      "employer_watch": "",
-      "employment_type": "",
-      "evidence": {
-        "location": {
-          "kind": "Listing field",
-          "text": "Noida(Sector 62), India",
-          "url": "https://www.naukri.com/job-listings-non-it-recruiter-opusing-information-services-noida-1-to-4-years-090626029049"
-        },
-        "posted_at": {
-          "kind": "Listing field",
-          "text": "2026-12-28",
-          "url": "https://www.naukri.com/job-listings-non-it-recruiter-opusing-information-services-noida-1-to-4-years-090626029049"
-        },
-        "experience": {
-          "kind": "Listing field",
-          "text": "1-4 Yrs",
-          "url": "https://www.naukri.com/job-listings-non-it-recruiter-opusing-information-services-noida-1-to-4-years-090626029049"
-        }
-      },
-      "posted_at": "2026-12-28",
-      "posted_at_estimated": false,
-      "pay": null,
-      "pay_text": "",
-      "pay_confirmed": false,
-      "working_days": null,
-      "schedule": "",
-      "experience": 1.0,
-      "experience_max": 4.0,
-      "experience_open": false,
-      "experience_band": "one",
       "expectations": [],
       "score": 34,
       "score_breakdown": {
@@ -4011,6 +3795,108 @@
         "location": 6
       },
       "last_seen": "2026-12-28"
+    },
+    {
+      "title": "Canada It Recruiter",
+      "company": "Opusing Information Services",
+      "role": "Recruiter",
+      "role_family": "Recruiting & Talent Acquisition",
+      "title_match": "Target title",
+      "region": "Noida",
+      "location": "Noida(Sector 62), India",
+      "url": "https://www.naukri.com/job-listings-canada-it-recruiter-opusing-information-services-noida-1-to-4-years-150626020305",
+      "source": "naukri",
+      "adzuna_attribution": false,
+      "employer_watch": "",
+      "employment_type": "",
+      "evidence": {
+        "location": {
+          "kind": "Listing field",
+          "text": "Noida(Sector 62), India",
+          "url": "https://www.naukri.com/job-listings-canada-it-recruiter-opusing-information-services-noida-1-to-4-years-150626020305"
+        },
+        "posted_at": {
+          "kind": "Listing field",
+          "text": "2026-12-28",
+          "url": "https://www.naukri.com/job-listings-canada-it-recruiter-opusing-information-services-noida-1-to-4-years-150626020305"
+        },
+        "experience": {
+          "kind": "Listing field",
+          "text": "1-4 Yrs",
+          "url": "https://www.naukri.com/job-listings-canada-it-recruiter-opusing-information-services-noida-1-to-4-years-150626020305"
+        }
+      },
+      "posted_at": "2026-12-28",
+      "posted_at_estimated": false,
+      "pay": null,
+      "pay_text": "",
+      "pay_confirmed": false,
+      "working_days": null,
+      "schedule": "",
+      "experience": 1.0,
+      "experience_max": 4.0,
+      "experience_open": false,
+      "experience_band": "one",
+      "expectations": [],
+      "score": 34,
+      "score_breakdown": {
+        "pay": 0,
+        "workweek": 8,
+        "experience": 20,
+        "location": 6
+      },
+      "last_seen": "2026-12-29"
+    },
+    {
+      "title": "Non It Recruiter",
+      "company": "Opusing Information Services",
+      "role": "Recruiter",
+      "role_family": "Recruiting & Talent Acquisition",
+      "title_match": "Target title",
+      "region": "Noida",
+      "location": "Noida(Sector 62), India",
+      "url": "https://www.naukri.com/job-listings-non-it-recruiter-opusing-information-services-noida-1-to-4-years-090626029049",
+      "source": "naukri",
+      "adzuna_attribution": false,
+      "employer_watch": "",
+      "employment_type": "",
+      "evidence": {
+        "location": {
+          "kind": "Listing field",
+          "text": "Noida(Sector 62), India",
+          "url": "https://www.naukri.com/job-listings-non-it-recruiter-opusing-information-services-noida-1-to-4-years-090626029049"
+        },
+        "posted_at": {
+          "kind": "Listing field",
+          "text": "2026-12-28",
+          "url": "https://www.naukri.com/job-listings-non-it-recruiter-opusing-information-services-noida-1-to-4-years-090626029049"
+        },
+        "experience": {
+          "kind": "Listing field",
+          "text": "1-4 Yrs",
+          "url": "https://www.naukri.com/job-listings-non-it-recruiter-opusing-information-services-noida-1-to-4-years-090626029049"
+        }
+      },
+      "posted_at": "2026-12-28",
+      "posted_at_estimated": false,
+      "pay": null,
+      "pay_text": "",
+      "pay_confirmed": false,
+      "working_days": null,
+      "schedule": "",
+      "experience": 1.0,
+      "experience_max": 4.0,
+      "experience_open": false,
+      "experience_band": "one",
+      "expectations": [],
+      "score": 34,
+      "score_breakdown": {
+        "pay": 0,
+        "workweek": 8,
+        "experience": 20,
+        "location": 6
+      },
+      "last_seen": "2026-12-29"
     },
     {
       "title": "Urgently Hiring || HR Executive / HR Cum Recruiter || Noida",
@@ -4370,166 +4256,6 @@
       "last_seen": "2026-12-22"
     },
     {
-      "title": "Recruiter",
-      "company": "Sarvodaya Hospital",
-      "role": "Recruiter",
-      "role_family": "Recruiting & Talent Acquisition",
-      "title_match": "Target title",
-      "region": "Noida",
-      "location": "Greater Noida(Greater Noida West), India",
-      "url": "https://www.naukri.com/job-listings-recruiter-sarvodaya-hospital-greater-noida-1-to-3-years-211226021055",
-      "source": "naukri",
-      "adzuna_attribution": false,
-      "employer_watch": "",
-      "employment_type": "",
-      "evidence": {
-        "location": {
-          "kind": "Listing field",
-          "text": "Greater Noida(Greater Noida West), India",
-          "url": "https://www.naukri.com/job-listings-recruiter-sarvodaya-hospital-greater-noida-1-to-3-years-211226021055"
-        },
-        "posted_at": {
-          "kind": "Listing field",
-          "text": "2026-12-21",
-          "url": "https://www.naukri.com/job-listings-recruiter-sarvodaya-hospital-greater-noida-1-to-3-years-211226021055"
-        },
-        "experience": {
-          "kind": "Listing field",
-          "text": "1-3 Yrs",
-          "url": "https://www.naukri.com/job-listings-recruiter-sarvodaya-hospital-greater-noida-1-to-3-years-211226021055"
-        }
-      },
-      "posted_at": "2026-12-21",
-      "posted_at_estimated": false,
-      "pay": null,
-      "pay_text": "",
-      "pay_confirmed": false,
-      "working_days": null,
-      "schedule": "",
-      "experience": 1.0,
-      "experience_max": 3.0,
-      "experience_open": false,
-      "experience_band": "one",
-      "expectations": [],
-      "score": 34,
-      "score_breakdown": {
-        "pay": 0,
-        "workweek": 8,
-        "experience": 20,
-        "location": 6
-      },
-      "last_seen": "2026-12-22"
-    },
-    {
-      "title": "HR Executive - Female ONLY NOIDA",
-      "company": "Netedge Computing Solutions",
-      "role": "HR Executive",
-      "role_family": "HR & People Operations",
-      "title_match": "Target title",
-      "region": "Noida",
-      "location": "Noida(C Block  Sector 62 +1), India",
-      "url": "https://www.naukri.com/job-listings-hr-executive-female-only-noida-netedge-computing-solutions-noida-1-to-3-years-251126033055",
-      "source": "naukri",
-      "adzuna_attribution": false,
-      "employer_watch": "",
-      "employment_type": "",
-      "evidence": {
-        "location": {
-          "kind": "Listing field",
-          "text": "Noida(C Block Sector 62 +1), India",
-          "url": "https://www.naukri.com/job-listings-hr-executive-female-only-noida-netedge-computing-solutions-noida-1-to-3-years-251126033055"
-        },
-        "posted_at": {
-          "kind": "Listing field",
-          "text": "2026-12-21",
-          "url": "https://www.naukri.com/job-listings-hr-executive-female-only-noida-netedge-computing-solutions-noida-1-to-3-years-251126033055"
-        },
-        "experience": {
-          "kind": "Listing field",
-          "text": "1-3 Yrs",
-          "url": "https://www.naukri.com/job-listings-hr-executive-female-only-noida-netedge-computing-solutions-noida-1-to-3-years-251126033055"
-        }
-      },
-      "posted_at": "2026-12-21",
-      "posted_at_estimated": false,
-      "pay": null,
-      "pay_text": "",
-      "pay_confirmed": false,
-      "working_days": null,
-      "schedule": "",
-      "experience": 1.0,
-      "experience_max": 3.0,
-      "experience_open": false,
-      "experience_band": "one",
-      "expectations": [],
-      "score": 34,
-      "score_breakdown": {
-        "pay": 0,
-        "workweek": 8,
-        "experience": 20,
-        "location": 6
-      },
-      "last_seen": "2026-12-22"
-    },
-    {
-      "title": "HR Executive",
-      "company": "HEAMONS",
-      "role": "HR Executive",
-      "role_family": "HR & People Operations",
-      "title_match": "Target title",
-      "region": "Delhi",
-      "location": "Delhi, India",
-      "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010359164532",
-      "source": "glassdoor",
-      "adzuna_attribution": false,
-      "employer_watch": "",
-      "employment_type": "",
-      "evidence": {
-        "location": {
-          "kind": "Listing field",
-          "text": "Delhi, India",
-          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010359164532"
-        },
-        "pay": {
-          "kind": "Posting text",
-          "text": "Pay: Up to ₹50,000.00 per month",
-          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010359164532"
-        },
-        "posted_at": {
-          "kind": "Source listing date estimate",
-          "text": "2026-12-21",
-          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010359164532"
-        }
-      },
-      "posted_at": "2026-12-21",
-      "posted_at_estimated": true,
-      "pay": {
-        "basis": "advertised",
-        "min": null,
-        "max": 50000.0
-      },
-      "pay_text": "Pay: Up to ₹50,000.00 per month",
-      "pay_confirmed": false,
-      "working_days": null,
-      "schedule": "",
-      "experience": null,
-      "experience_max": null,
-      "experience_open": false,
-      "experience_band": "unknown",
-      "expectations": [
-        "We are looking for an HR Executive to manage our company’s recruiting, learning and development and employee performance programs.",
-        "***Job Responsibilities***"
-      ],
-      "score": 34,
-      "score_breakdown": {
-        "pay": 10,
-        "workweek": 8,
-        "experience": 4,
-        "location": 12
-      },
-      "last_seen": "2026-12-27"
-    },
-    {
       "title": "Recruitment Partner | Freelancer Recruiter | HR Partner",
       "company": "Anjraj Talent Network",
       "role": "Talent Acquisition Partner",
@@ -4633,22 +4359,22 @@
     },
     {
       "title": "HR Coordinator",
-      "company": "DBSync Inc",
+      "company": "DBSync",
       "role": "HR Coordinator",
       "role_family": "HR & People Operations",
       "title_match": "Target title",
       "region": "Remote",
-      "location": "Bengaluru, India",
-      "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010364917302",
-      "source": "glassdoor",
+      "location": "KA, India",
+      "url": "https://in.indeed.com/viewjob?jk=7c24e66a357c9012",
+      "source": "indeed",
       "adzuna_attribution": false,
       "employer_watch": "",
       "employment_type": "",
       "evidence": {
         "location": {
           "kind": "Listing field",
-          "text": "Bengaluru, India",
-          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010364917302"
+          "text": "KA, India",
+          "url": "https://in.indeed.com/viewjob?jk=7c24e66a357c9012"
         },
         "posted_at": {
           "kind": "Listing field",
@@ -4658,12 +4384,12 @@
         "work_mode": {
           "kind": "Listing field",
           "text": "Remote",
-          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010364917302"
+          "url": "https://in.indeed.com/viewjob?jk=7c24e66a357c9012"
         },
         "experience": {
           "kind": "Posting text",
           "text": "* 2+ years of HR experience, preferably in HR coordination, operations, or recruitment.",
-          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010364917302"
+          "url": "https://in.indeed.com/viewjob?jk=7c24e66a357c9012"
         }
       },
       "posted_at": "2026-12-28",
@@ -5147,17 +4873,17 @@
       "role_family": "Recruiting & Talent Acquisition",
       "title_match": "Target title",
       "region": "Remote",
-      "location": "New Delhi",
-      "url": "https://jobviewtrack.com/v2/SPkMmG9Lm0gUqveMJTuPxtjGQuKSbvL2BX6KwM3JdIP3ijkUtWuG-ckLK3qbfDfDO2SjXDo8oLZVddaMB4_uzSg4E4csVRFVtFDQV4agbpOt32HSZ-fx1USG_liGApHBNPl-S4a6bfq0H5tdcN9_UglpXnWwnTJKj_Y304LK93NQXwyjLTdBzuj7_F9yffjymeMxYiq9-Jve2O0x0MOlow",
-      "source": "careerjet",
-      "adzuna_attribution": false,
+      "location": "Sansad Marg, New Delhi",
+      "url": "https://www.adzuna.in/details/6023546433?utm_medium=api&utm_source=0f2b6a62",
+      "source": "adzuna",
+      "adzuna_attribution": true,
       "employer_watch": "",
       "employment_type": "",
       "evidence": {
         "location": {
           "kind": "Listing field",
-          "text": "New Delhi",
-          "url": "https://jobviewtrack.com/v2/SPkMmG9Lm0gUqveMJTuPxtjGQuKSbvL2BX6KwM3JdIP3ijkUtWuG-ckLK3qbfDfDO2SjXDo8oLZVddaMB4_uzSg4E4csVRFVtFDQV4agbpOt32HSZ-fx1USG_liGApHBNPl-S4a6bfq0H5tdcN9_UglpXnWwnTJKj_Y304LK93NQXwyjLTdBzuj7_F9yffjymeMxYiq9-Jve2O0x0MOlow"
+          "text": "Sansad Marg, New Delhi",
+          "url": "https://www.adzuna.in/details/6023546433?utm_medium=api&utm_source=0f2b6a62"
         },
         "posted_at": {
           "kind": "Listing field",
@@ -5177,8 +4903,8 @@
       "experience_open": false,
       "experience_band": "unknown",
       "expectations": [
-        "and we are looking for a full-scale recruiter to help continue with this growth.",
-        "The People Operations Team is looking for a Technical Recruiter ... on developing a strong candidate experience Developing sourcing strategies along with the HR Manager Updating and managing..."
+        "At Sequoia Connect, we provide IT Services & Technical recruiting services to global companies and we are looking for a full-scale recruiter to help continue with this growth.",
+        "The People Operations Team is looking for a Technical Recruiter to help support the growth of our client's Engineering and Admin teams."
       ],
       "score": 27,
       "score_breakdown": {
@@ -5489,60 +5215,6 @@
       "last_seen": "2026-12-22"
     },
     {
-      "title": "HR Executive (Remote)",
-      "company": "BrezQ",
-      "role": "HR Executive",
-      "role_family": "HR & People Operations",
-      "title_match": "Target title",
-      "region": "Remote",
-      "location": "India",
-      "url": "https://www.linkedin.com/jobs/view/4504063176",
-      "source": "linkedin",
-      "adzuna_attribution": false,
-      "employer_watch": "",
-      "employment_type": "",
-      "evidence": {
-        "location": {
-          "kind": "Listing field",
-          "text": "India",
-          "url": "https://www.linkedin.com/jobs/view/4504063176"
-        },
-        "posted_at": {
-          "kind": "Listing field",
-          "text": "2026-12-21",
-          "url": "https://www.linkedin.com/jobs/view/4504063176"
-        },
-        "work_mode": {
-          "kind": "Listing field",
-          "text": "Remote",
-          "url": "https://www.linkedin.com/jobs/view/4504063176"
-        }
-      },
-      "posted_at": "2026-12-21",
-      "posted_at_estimated": false,
-      "pay": null,
-      "pay_text": "",
-      "pay_confirmed": false,
-      "working_days": null,
-      "schedule": "",
-      "experience": null,
-      "experience_max": null,
-      "experience_open": false,
-      "experience_band": "unknown",
-      "expectations": [
-        "to manage day-to-day HR operations, end-to-end recruitment, and employee engagement across our remote team.",
-        "You will be the go-to point of contact for candidates and employees, helping us hire great talent and maintain a positive, high-performing workplace culture."
-      ],
-      "score": 27,
-      "score_breakdown": {
-        "pay": 0,
-        "workweek": 8,
-        "experience": 4,
-        "location": 15
-      },
-      "last_seen": "2026-12-22"
-    },
-    {
       "title": "HR and Recruitment intern",
       "company": "Nayeema",
       "role": "HR Intern",
@@ -5594,7 +5266,7 @@
         "experience": 4,
         "location": 15
       },
-      "last_seen": "2026-12-28"
+      "last_seen": "2026-12-29"
     },
     {
       "title": "HR Recruiter (upto 8-10k/Target based/from Consultancy/Tech)",
@@ -5787,101 +5459,6 @@
       "last_seen": "2026-12-23"
     },
     {
-      "title": "International Recruiter",
-      "company": "2COMS",
-      "role": "Recruiter",
-      "role_family": "Recruiting & Talent Acquisition",
-      "title_match": "Target title",
-      "region": "Delhi",
-      "location": "Delhi - West Bengal",
-      "url": "https://jobviewtrack.com/v2/0S8WaHiqEwIJBA0-P75NLxS323Wllgc9FQ2suIXcZhxRxdBJOJjFbgQgyP9FgtSFqwUGdZzRI3Vz_BiRN05yfWqTGJ1hZ4bpW_oC3CRAHaRFhCfrgURTUy1VmPanVJ5LlAtaKiRGwKUr8kO5PPObDL3-t5dcIiVRaT7bvMIXqT0OHhbZj9EAZl5DpylGPd2MZmWnYcA3K54HaHJEz1xZcA",
-      "source": "careerjet",
-      "adzuna_attribution": false,
-      "employer_watch": "",
-      "employment_type": "",
-      "evidence": {
-        "location": {
-          "kind": "Listing field",
-          "text": "Delhi - West Bengal",
-          "url": "https://jobviewtrack.com/v2/0S8WaHiqEwIJBA0-P75NLxS323Wllgc9FQ2suIXcZhxRxdBJOJjFbgQgyP9FgtSFqwUGdZzRI3Vz_BiRN05yfWqTGJ1hZ4bpW_oC3CRAHaRFhCfrgURTUy1VmPanVJ5LlAtaKiRGwKUr8kO5PPObDL3-t5dcIiVRaT7bvMIXqT0OHhbZj9EAZl5DpylGPd2MZmWnYcA3K54HaHJEz1xZcA"
-        },
-        "posted_at": {
-          "kind": "Listing field",
-          "text": "2026-12-21T14:18:32.000+05:30",
-          "url": "https://jobviewtrack.com/v2/0S8WaHiqEwIJBA0-P75NLxS323Wllgc9FQ2suIXcZhxRxdBJOJjFbgQgyP9FgtSFqwUGdZzRI3Vz_BiRN05yfWqTGJ1hZ4bpW_oC3CRAHaRFhCfrgURTUy1VmPanVJ5LlAtaKiRGwKUr8kO5PPObDL3-t5dcIiVRaT7bvMIXqT0OHhbZj9EAZl5DpylGPd2MZmWnYcA3K54HaHJEz1xZcA"
-        }
-      },
-      "posted_at": "2026-12-21T14:18:32.000+05:30",
-      "posted_at_estimated": false,
-      "pay": null,
-      "pay_text": "",
-      "pay_confirmed": false,
-      "working_days": null,
-      "schedule": "",
-      "experience": null,
-      "experience_max": null,
-      "experience_open": false,
-      "experience_band": "unknown",
-      "expectations": [
-        "Saidulajab Extension, Westend Marg, New Delhi Job Responsibilities : Manage end-to-end international recruitment ... job opportunities, recruitment processes and migration pathways.",
-        "Coordinate interviews, documentation and candidate follow-ups..."
-      ],
-      "score": 24,
-      "score_breakdown": {
-        "pay": 0,
-        "workweek": 8,
-        "experience": 4,
-        "location": 12
-      },
-      "last_seen": "2026-12-28"
-    },
-    {
-      "title": "HR Recruiter (Target based)",
-      "company": "CAREERBLOC ~",
-      "role": "HR Recruiter",
-      "role_family": "Recruiting & Talent Acquisition",
-      "title_match": "Target title",
-      "region": "Delhi",
-      "location": "Delhi, Delhi, India",
-      "url": "https://www.linkedin.com/jobs/view/4503109880",
-      "source": "linkedin",
-      "adzuna_attribution": false,
-      "employer_watch": "",
-      "employment_type": "",
-      "evidence": {
-        "location": {
-          "kind": "Listing field",
-          "text": "Delhi, Delhi, India",
-          "url": "https://www.linkedin.com/jobs/view/4503109880"
-        },
-        "posted_at": {
-          "kind": "Listing field",
-          "text": "2026-12-21",
-          "url": "https://www.linkedin.com/jobs/view/4503109880"
-        }
-      },
-      "posted_at": "2026-12-21",
-      "posted_at_estimated": false,
-      "pay": null,
-      "pay_text": "",
-      "pay_confirmed": false,
-      "working_days": null,
-      "schedule": "",
-      "experience": null,
-      "experience_max": null,
-      "experience_open": false,
-      "experience_band": "unknown",
-      "expectations": [],
-      "score": 24,
-      "score_breakdown": {
-        "pay": 0,
-        "workweek": 8,
-        "experience": 4,
-        "location": 12
-      },
-      "last_seen": "2026-12-22"
-    },
-    {
       "title": "Learning & Development Associate",
       "company": "Marriott",
       "role": "Learning & Development Executive",
@@ -5919,6 +5496,102 @@
       "experience_band": "unknown",
       "expectations": [
         "N Position Type Non-Management Human Resources Coordinator Create and maintain filing systems."
+      ],
+      "score": 24,
+      "score_breakdown": {
+        "pay": 0,
+        "workweek": 8,
+        "experience": 4,
+        "location": 12
+      },
+      "last_seen": "2026-12-29"
+    },
+    {
+      "title": "Learning & Development Associate",
+      "company": "",
+      "role": "Learning & Development Executive",
+      "role_family": "Learning & Employee Engagement",
+      "title_match": "Related title",
+      "region": "Delhi",
+      "location": "New Delhi",
+      "url": "https://jobviewtrack.com/v2/YiDo5RVu6xCDX3OxElqJ5Suo6jde0VmKeQa5fDvlDHPG-5fQxw9n9j2xSEfO_AY4XT0fopNr-iVIbasSi9G4clnjVf3WSspRwNT60mvpVN6VR706NPY3IQXQcTHRejXJhTa_zDYHYgo6F_lfP3rRXQiKmm40iWHs59UUwpWWJttHmS_IwL8bTM8zW0_8mU1I2rd0yLuZot9CJQU1RjPaEA",
+      "source": "careerjet",
+      "adzuna_attribution": false,
+      "employer_watch": "",
+      "employment_type": "",
+      "evidence": {
+        "location": {
+          "kind": "Listing field",
+          "text": "New Delhi",
+          "url": "https://jobviewtrack.com/v2/YiDo5RVu6xCDX3OxElqJ5Suo6jde0VmKeQa5fDvlDHPG-5fQxw9n9j2xSEfO_AY4XT0fopNr-iVIbasSi9G4clnjVf3WSspRwNT60mvpVN6VR706NPY3IQXQcTHRejXJhTa_zDYHYgo6F_lfP3rRXQiKmm40iWHs59UUwpWWJttHmS_IwL8bTM8zW0_8mU1I2rd0yLuZot9CJQU1RjPaEA"
+        },
+        "posted_at": {
+          "kind": "Listing field",
+          "text": "2026-12-24T14:28:12.000+05:30",
+          "url": "https://jobviewtrack.com/v2/YiDo5RVu6xCDX3OxElqJ5Suo6jde0VmKeQa5fDvlDHPG-5fQxw9n9j2xSEfO_AY4XT0fopNr-iVIbasSi9G4clnjVf3WSspRwNT60mvpVN6VR706NPY3IQXQcTHRejXJhTa_zDYHYgo6F_lfP3rRXQiKmm40iWHs59UUwpWWJttHmS_IwL8bTM8zW0_8mU1I2rd0yLuZot9CJQU1RjPaEA"
+        }
+      },
+      "posted_at": "2026-12-24T14:28:12.000+05:30",
+      "posted_at_estimated": false,
+      "pay": null,
+      "pay_text": "",
+      "pay_confirmed": false,
+      "working_days": null,
+      "schedule": "",
+      "experience": null,
+      "experience_max": null,
+      "experience_open": false,
+      "experience_band": "unknown",
+      "expectations": [
+        "Job Category: Human Resources Job Description: Human Resources Coordinator Create and maintain filing systems...."
+      ],
+      "score": 24,
+      "score_breakdown": {
+        "pay": 0,
+        "workweek": 8,
+        "experience": 4,
+        "location": 12
+      },
+      "last_seen": "2026-12-29"
+    },
+    {
+      "title": "Learning & Development Associate",
+      "company": "",
+      "role": "Learning & Development Executive",
+      "role_family": "Learning & Employee Engagement",
+      "title_match": "Related title",
+      "region": "Delhi",
+      "location": "New Delhi",
+      "url": "https://jobviewtrack.com/v2/Se7d3q7asx88x6OoLtKNCOhcJT8cTtKtz88s4ANhR6_ca0Rs_SKNxTt6tzFObAu4eWTQSCSiICLsmIgEpW9RUlX_qWVormU_CtOCsz6o0jE8b54w_fgZR-RF5XNsPtWH3vQiRUBLmnCd3J_ETs5nA-LK-IlVT7mgMgISMVHYlfGLyMR0Xz7b0YbCDU3b4jN-jAJLnulMt7OiORKi_RxRXQ",
+      "source": "careerjet",
+      "adzuna_attribution": false,
+      "employer_watch": "",
+      "employment_type": "",
+      "evidence": {
+        "location": {
+          "kind": "Listing field",
+          "text": "New Delhi",
+          "url": "https://jobviewtrack.com/v2/Se7d3q7asx88x6OoLtKNCOhcJT8cTtKtz88s4ANhR6_ca0Rs_SKNxTt6tzFObAu4eWTQSCSiICLsmIgEpW9RUlX_qWVormU_CtOCsz6o0jE8b54w_fgZR-RF5XNsPtWH3vQiRUBLmnCd3J_ETs5nA-LK-IlVT7mgMgISMVHYlfGLyMR0Xz7b0YbCDU3b4jN-jAJLnulMt7OiORKi_RxRXQ"
+        },
+        "posted_at": {
+          "kind": "Listing field",
+          "text": "2026-12-24T14:28:12.000+05:30",
+          "url": "https://jobviewtrack.com/v2/Se7d3q7asx88x6OoLtKNCOhcJT8cTtKtz88s4ANhR6_ca0Rs_SKNxTt6tzFObAu4eWTQSCSiICLsmIgEpW9RUlX_qWVormU_CtOCsz6o0jE8b54w_fgZR-RF5XNsPtWH3vQiRUBLmnCd3J_ETs5nA-LK-IlVT7mgMgISMVHYlfGLyMR0Xz7b0YbCDU3b4jN-jAJLnulMt7OiORKi_RxRXQ"
+        }
+      },
+      "posted_at": "2026-12-24T14:28:12.000+05:30",
+      "posted_at_estimated": false,
+      "pay": null,
+      "pay_text": "",
+      "pay_confirmed": false,
+      "working_days": null,
+      "schedule": "",
+      "experience": null,
+      "experience_max": null,
+      "experience_open": false,
+      "experience_band": "unknown",
+      "expectations": [
+        "Job Category: Human Resources Job Description: Human Resources Coordinator Create and maintain filing systems."
       ],
       "score": 24,
       "score_breakdown": {
@@ -8980,11 +8653,11 @@
         },
         "posted_at": {
           "kind": "Source listing date estimate",
-          "text": "2026-12-29",
+          "text": "2026-12-28",
           "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010364528965"
         }
       },
-      "posted_at": "2026-12-29",
+      "posted_at": "2026-12-28",
       "posted_at_estimated": true,
       "pay": {
         "basis": "advertised",
@@ -9069,7 +8742,7 @@
       "title_match": "Target title",
       "region": "Gurgaon",
       "location": "Gurgaon, Haryana",
-      "url": "https://jobviewtrack.com/v2/h8cpDKKsgyNKZxP_92OukIpwHLwYeKiu4YvnW6qnflC7pWpfZqXCo28C_0PSZ-wUj4KpCdqyQA8t-uKZNV9lP7e_x-_l8RpBvmJ2AQNS3U2bMG7kmt59TEjaiEggT4bulX4x8qH2Dv1SSxQ-3obHqrWPxkCKxz1eyfgV5bihGV76a7uOP8Re0ajLbDNBXpKfbuCwsrREI_aJvCZLULOkRg",
+      "url": "https://jobviewtrack.com/v2/rl0kwOio81I801tBLK82lkFc26Ay0kNpcQRF5j1mWsgZ3AK9gPxQuPYHzByjGZI6nrlqELlAe404O22-G5FfklJyCrRh6S1Ynzi7io70IpyZSWQYLQu8IP0PtNzqGJeX9So-ruVjxVDbQ_gHhS43eXonUVaAcO60SbBXhFxkXHuoiMnoDk558G-D8jUfgWkER01MfvKZRbVxGBga6mEpNw",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -9078,15 +8751,15 @@
         "location": {
           "kind": "Listing field",
           "text": "Gurgaon, Haryana",
-          "url": "https://jobviewtrack.com/v2/h8cpDKKsgyNKZxP_92OukIpwHLwYeKiu4YvnW6qnflC7pWpfZqXCo28C_0PSZ-wUj4KpCdqyQA8t-uKZNV9lP7e_x-_l8RpBvmJ2AQNS3U2bMG7kmt59TEjaiEggT4bulX4x8qH2Dv1SSxQ-3obHqrWPxkCKxz1eyfgV5bihGV76a7uOP8Re0ajLbDNBXpKfbuCwsrREI_aJvCZLULOkRg"
+          "url": "https://jobviewtrack.com/v2/rl0kwOio81I801tBLK82lkFc26Ay0kNpcQRF5j1mWsgZ3AK9gPxQuPYHzByjGZI6nrlqELlAe404O22-G5FfklJyCrRh6S1Ynzi7io70IpyZSWQYLQu8IP0PtNzqGJeX9So-ruVjxVDbQ_gHhS43eXonUVaAcO60SbBXhFxkXHuoiMnoDk558G-D8jUfgWkER01MfvKZRbVxGBga6mEpNw"
         },
         "posted_at": {
           "kind": "Listing field",
-          "text": "2026-12-25T05:20:28.000+05:30",
-          "url": "https://jobviewtrack.com/v2/h8cpDKKsgyNKZxP_92OukIpwHLwYeKiu4YvnW6qnflC7pWpfZqXCo28C_0PSZ-wUj4KpCdqyQA8t-uKZNV9lP7e_x-_l8RpBvmJ2AQNS3U2bMG7kmt59TEjaiEggT4bulX4x8qH2Dv1SSxQ-3obHqrWPxkCKxz1eyfgV5bihGV76a7uOP8Re0ajLbDNBXpKfbuCwsrREI_aJvCZLULOkRg"
+          "text": "2026-12-25T05:25:08.000+05:30",
+          "url": "https://jobviewtrack.com/v2/rl0kwOio81I801tBLK82lkFc26Ay0kNpcQRF5j1mWsgZ3AK9gPxQuPYHzByjGZI6nrlqELlAe404O22-G5FfklJyCrRh6S1Ynzi7io70IpyZSWQYLQu8IP0PtNzqGJeX9So-ruVjxVDbQ_gHhS43eXonUVaAcO60SbBXhFxkXHuoiMnoDk558G-D8jUfgWkER01MfvKZRbVxGBga6mEpNw"
         }
       },
-      "posted_at": "2026-12-25T05:20:28.000+05:30",
+      "posted_at": "2026-12-25T05:25:08.000+05:30",
       "posted_at_estimated": false,
       "pay": null,
       "pay_text": "",
@@ -9216,7 +8889,7 @@
       "title_match": "Related title",
       "region": "Gurgaon",
       "location": "Gurgaon, Haryana",
-      "url": "https://jobviewtrack.com/v2/oq4RLJDQjD1r3IsEONo-WFaN2jTtbz3GeznALHeRHPJ7f_XyVArknyuVcPpb67MhwHKHKopdUtMRSfTa4jztC4pG3w2855bnPxg6JK22JX8iRr4PoK75ndd9XV7wY8DFUnds0RNKumhwH4HqRguw7Pjj1pyIbxoAnArzbQ_R8uuXuAaNhfxVKh-x9urHP9qQ_VlIA7tKiYOops5yN-_uPQ",
+      "url": "https://jobviewtrack.com/v2/6LMxeJ-kLz8eY6C1Cz1oaGcXvio3aVd1SD8QYi-zCFf6BXsRadY8Syp4QocPVkc8_6kCJE0Nc1BlVgAflrF5Up2zyOk_GXypAutJ0X0UcXkNq3bkpKap7dgqSgHMU1Nw4J5jDQNEia51gO69ua24wOtTPUpmu3eOFvLMcIvu-Glj1e6Jg2kNXWQ9tjqU82tYliBbH3I_BxRyYaOuBwfU-Q",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -9225,15 +8898,15 @@
         "location": {
           "kind": "Listing field",
           "text": "Gurgaon, Haryana",
-          "url": "https://jobviewtrack.com/v2/oq4RLJDQjD1r3IsEONo-WFaN2jTtbz3GeznALHeRHPJ7f_XyVArknyuVcPpb67MhwHKHKopdUtMRSfTa4jztC4pG3w2855bnPxg6JK22JX8iRr4PoK75ndd9XV7wY8DFUnds0RNKumhwH4HqRguw7Pjj1pyIbxoAnArzbQ_R8uuXuAaNhfxVKh-x9urHP9qQ_VlIA7tKiYOops5yN-_uPQ"
+          "url": "https://jobviewtrack.com/v2/6LMxeJ-kLz8eY6C1Cz1oaGcXvio3aVd1SD8QYi-zCFf6BXsRadY8Syp4QocPVkc8_6kCJE0Nc1BlVgAflrF5Up2zyOk_GXypAutJ0X0UcXkNq3bkpKap7dgqSgHMU1Nw4J5jDQNEia51gO69ua24wOtTPUpmu3eOFvLMcIvu-Glj1e6Jg2kNXWQ9tjqU82tYliBbH3I_BxRyYaOuBwfU-Q"
         },
         "posted_at": {
           "kind": "Listing field",
-          "text": "2026-12-26T08:07:30.000+05:30",
-          "url": "https://jobviewtrack.com/v2/oq4RLJDQjD1r3IsEONo-WFaN2jTtbz3GeznALHeRHPJ7f_XyVArknyuVcPpb67MhwHKHKopdUtMRSfTa4jztC4pG3w2855bnPxg6JK22JX8iRr4PoK75ndd9XV7wY8DFUnds0RNKumhwH4HqRguw7Pjj1pyIbxoAnArzbQ_R8uuXuAaNhfxVKh-x9urHP9qQ_VlIA7tKiYOops5yN-_uPQ"
+          "text": "2026-12-26T09:42:56.000+05:30",
+          "url": "https://jobviewtrack.com/v2/6LMxeJ-kLz8eY6C1Cz1oaGcXvio3aVd1SD8QYi-zCFf6BXsRadY8Syp4QocPVkc8_6kCJE0Nc1BlVgAflrF5Up2zyOk_GXypAutJ0X0UcXkNq3bkpKap7dgqSgHMU1Nw4J5jDQNEia51gO69ua24wOtTPUpmu3eOFvLMcIvu-Glj1e6Jg2kNXWQ9tjqU82tYliBbH3I_BxRyYaOuBwfU-Q"
         }
       },
-      "posted_at": "2026-12-26T08:07:30.000+05:30",
+      "posted_at": "2026-12-26T09:42:56.000+05:30",
       "posted_at_estimated": false,
       "pay": null,
       "pay_text": "",
@@ -9265,7 +8938,7 @@
       "title_match": "Related title",
       "region": "Gurgaon",
       "location": "Gurgaon, Haryana",
-      "url": "https://jobviewtrack.com/v2/qPx4fzjL9bw3tNZw0le7Ne5vOMRwXgst8adqa_U70Ex1YrTCSKBvXv1tUqPv1wVVrzJadXsbJbxMOnltrcjb1rPaNdS99xnCaswEtVSuCfbloC-BZRxKcqon3GW6DLA6eZRZ_uNSK5DJs5q9VujFg4xLP7OfEjTqFX1h84TxoEd3bdrF24EeHzxUO1k-u69MQGHWRdX4kwxcSc5njkK2tg",
+      "url": "https://jobviewtrack.com/v2/f26t5m33v-eTWwpHX-LVpjI96_82mpmt-epno5eMWWfg8BjQLUg5JPyLQk0uKk8IAqWwr-6QC-jYQnyROJjaPk85t-AHMhf2UDvMlV7dFCtoJExlQJrGaG6H1yQtgazMjCP1gOcfMPihe8kZpcZ9rx99ECPrIu6YTAmx5ufB-SnVrlLWEmNBD-1Lv20qiUfIB5wgoaZCcntN1jTJW7J_ww",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -9274,15 +8947,15 @@
         "location": {
           "kind": "Listing field",
           "text": "Gurgaon, Haryana",
-          "url": "https://jobviewtrack.com/v2/qPx4fzjL9bw3tNZw0le7Ne5vOMRwXgst8adqa_U70Ex1YrTCSKBvXv1tUqPv1wVVrzJadXsbJbxMOnltrcjb1rPaNdS99xnCaswEtVSuCfbloC-BZRxKcqon3GW6DLA6eZRZ_uNSK5DJs5q9VujFg4xLP7OfEjTqFX1h84TxoEd3bdrF24EeHzxUO1k-u69MQGHWRdX4kwxcSc5njkK2tg"
+          "url": "https://jobviewtrack.com/v2/f26t5m33v-eTWwpHX-LVpjI96_82mpmt-epno5eMWWfg8BjQLUg5JPyLQk0uKk8IAqWwr-6QC-jYQnyROJjaPk85t-AHMhf2UDvMlV7dFCtoJExlQJrGaG6H1yQtgazMjCP1gOcfMPihe8kZpcZ9rx99ECPrIu6YTAmx5ufB-SnVrlLWEmNBD-1Lv20qiUfIB5wgoaZCcntN1jTJW7J_ww"
         },
         "posted_at": {
           "kind": "Listing field",
-          "text": "2026-12-25T07:27:28.000+05:30",
-          "url": "https://jobviewtrack.com/v2/qPx4fzjL9bw3tNZw0le7Ne5vOMRwXgst8adqa_U70Ex1YrTCSKBvXv1tUqPv1wVVrzJadXsbJbxMOnltrcjb1rPaNdS99xnCaswEtVSuCfbloC-BZRxKcqon3GW6DLA6eZRZ_uNSK5DJs5q9VujFg4xLP7OfEjTqFX1h84TxoEd3bdrF24EeHzxUO1k-u69MQGHWRdX4kwxcSc5njkK2tg"
+          "text": "2026-12-25T07:38:34.000+05:30",
+          "url": "https://jobviewtrack.com/v2/f26t5m33v-eTWwpHX-LVpjI96_82mpmt-epno5eMWWfg8BjQLUg5JPyLQk0uKk8IAqWwr-6QC-jYQnyROJjaPk85t-AHMhf2UDvMlV7dFCtoJExlQJrGaG6H1yQtgazMjCP1gOcfMPihe8kZpcZ9rx99ECPrIu6YTAmx5ufB-SnVrlLWEmNBD-1Lv20qiUfIB5wgoaZCcntN1jTJW7J_ww"
         }
       },
-      "posted_at": "2026-12-25T07:27:28.000+05:30",
+      "posted_at": "2026-12-25T07:38:34.000+05:30",
       "posted_at_estimated": false,
       "pay": null,
       "pay_text": "",
@@ -9331,11 +9004,11 @@
         },
         "posted_at": {
           "kind": "Source listing date estimate",
-          "text": "2026-12-29",
+          "text": "2026-12-28",
           "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010364593299"
         }
       },
-      "posted_at": "2026-12-29",
+      "posted_at": "2026-12-28",
       "posted_at_estimated": true,
       "pay": null,
       "pay_text": "",
@@ -9416,7 +9089,7 @@
       "title_match": "Target title",
       "region": "Noida",
       "location": "Noida, Uttar Pradesh",
-      "url": "https://jobviewtrack.com/v2/UK2McUf5X0GucbkPMqdzakVJuxZtHBXieiKgA3au6Sc6IWSMCTfBC3Jv8nm6i6XVWu-IHrGe9qOgLkNvwehtcLNyO2A_EQTK2aLXCSyTBDKLVnYXZ7CP0eF9QAicUDA4bajEL_NMgRDJCXYhOsc1kSTsXysc4ctYVBJFQPNFdspBcyYHg-nVKBl2ziTeK9uWqvOiv-nCLxVwKIVz1q5eKQ",
+      "url": "https://jobviewtrack.com/v2/ObNGzUGJr2L3m-KY_hvjnTY8Ej2Nm1KTcq2mfIpSeFRbECGol3YWlh2j9Btunlut0dax403Pq4sR01EA8_lBFlELBqDNZrWILDU62QQ96ydJSmTq7fL08qXb_KK6tBUOwuQW2eeaidRwuUSmeHL9TIO1ShpXVqOqvYosYSDqencawz4dAfVVPWqOmLhpa0wXvcWGu1-vf0GitrNNHIAwUw",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -9425,15 +9098,15 @@
         "location": {
           "kind": "Listing field",
           "text": "Noida, Uttar Pradesh",
-          "url": "https://jobviewtrack.com/v2/UK2McUf5X0GucbkPMqdzakVJuxZtHBXieiKgA3au6Sc6IWSMCTfBC3Jv8nm6i6XVWu-IHrGe9qOgLkNvwehtcLNyO2A_EQTK2aLXCSyTBDKLVnYXZ7CP0eF9QAicUDA4bajEL_NMgRDJCXYhOsc1kSTsXysc4ctYVBJFQPNFdspBcyYHg-nVKBl2ziTeK9uWqvOiv-nCLxVwKIVz1q5eKQ"
+          "url": "https://jobviewtrack.com/v2/ObNGzUGJr2L3m-KY_hvjnTY8Ej2Nm1KTcq2mfIpSeFRbECGol3YWlh2j9Btunlut0dax403Pq4sR01EA8_lBFlELBqDNZrWILDU62QQ96ydJSmTq7fL08qXb_KK6tBUOwuQW2eeaidRwuUSmeHL9TIO1ShpXVqOqvYosYSDqencawz4dAfVVPWqOmLhpa0wXvcWGu1-vf0GitrNNHIAwUw"
         },
         "posted_at": {
           "kind": "Listing field",
-          "text": "2026-12-23T09:56:15.000+05:30",
-          "url": "https://jobviewtrack.com/v2/UK2McUf5X0GucbkPMqdzakVJuxZtHBXieiKgA3au6Sc6IWSMCTfBC3Jv8nm6i6XVWu-IHrGe9qOgLkNvwehtcLNyO2A_EQTK2aLXCSyTBDKLVnYXZ7CP0eF9QAicUDA4bajEL_NMgRDJCXYhOsc1kSTsXysc4ctYVBJFQPNFdspBcyYHg-nVKBl2ziTeK9uWqvOiv-nCLxVwKIVz1q5eKQ"
+          "text": "2026-12-23T13:06:33.000+05:30",
+          "url": "https://jobviewtrack.com/v2/ObNGzUGJr2L3m-KY_hvjnTY8Ej2Nm1KTcq2mfIpSeFRbECGol3YWlh2j9Btunlut0dax403Pq4sR01EA8_lBFlELBqDNZrWILDU62QQ96ydJSmTq7fL08qXb_KK6tBUOwuQW2eeaidRwuUSmeHL9TIO1ShpXVqOqvYosYSDqencawz4dAfVVPWqOmLhpa0wXvcWGu1-vf0GitrNNHIAwUw"
         }
       },
-      "posted_at": "2026-12-23T09:56:15.000+05:30",
+      "posted_at": "2026-12-23T13:06:33.000+05:30",
       "posted_at_estimated": false,
       "pay": null,
       "pay_text": "",
