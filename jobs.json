@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-31T14:31:54+00:00",
+  "updated_at": "2026-12-31T17:27:55+00:00",
   "minimum_take_home": 35000,
   "six_day_minimum_take_home": 50000,
   "sources": {
-    "adzuna": 927,
-    "careerjet": 1287,
-    "glassdoor": 241,
-    "indeed": 252,
+    "adzuna": 924,
+    "careerjet": 1270,
+    "glassdoor": 108,
+    "indeed": 248,
     "lever:lyrahealth": 1,
     "lever:paytm": 9,
     "lever:paytmpayments": 6,
-    "naukri": 43,
+    "naukri": 129,
     "workable:intellecthq": 1
   },
   "employer_watchlist": [
@@ -20,7 +20,7 @@
       "category": "EAP & wellbeing",
       "provider": "lever",
       "status": "checked",
-      "checked_at": "2026-12-31T14:31:18+00:00",
+      "checked_at": "2026-12-31T17:27:49+00:00",
       "listings": 445,
       "matches": 0
     },
@@ -30,7 +30,7 @@
       "category": "EAP & wellbeing",
       "provider": "workable",
       "status": "checked",
-      "checked_at": "2026-12-31T14:31:18+00:00",
+      "checked_at": "2026-12-31T17:27:49+00:00",
       "listings": 398,
       "matches": 0
     },
@@ -110,7 +110,7 @@
       "category": "Staffing",
       "provider": "smartrecruiters",
       "status": "checked",
-      "checked_at": "2026-12-31T14:31:18+00:00",
+      "checked_at": "2026-12-31T17:27:49+00:00",
       "listings": 4,
       "matches": 0
     },
@@ -120,7 +120,7 @@
       "category": "Staffing",
       "provider": "smartrecruiters",
       "status": "checked",
-      "checked_at": "2026-12-31T14:31:18+00:00",
+      "checked_at": "2026-12-31T17:27:49+00:00",
       "listings": 21,
       "matches": 0
     },
@@ -170,7 +170,7 @@
       "category": "NCR employers",
       "provider": "lever",
       "status": "checked",
-      "checked_at": "2026-12-31T14:31:18+00:00",
+      "checked_at": "2026-12-31T17:27:49+00:00",
       "listings": 189,
       "matches": 0
     },
@@ -180,7 +180,7 @@
       "category": "NCR employers",
       "provider": "lever",
       "status": "checked",
-      "checked_at": "2026-12-31T14:31:18+00:00",
+      "checked_at": "2026-12-31T17:27:49+00:00",
       "listings": 1168,
       "matches": 0
     },
@@ -1513,6 +1513,66 @@
       "score": 46,
       "score_breakdown": {
         "pay": 9,
+        "workweek": 8,
+        "experience": 20,
+        "location": 9
+      },
+      "last_seen": "2026-12-31"
+    },
+    {
+      "title": "Renewable Energy & EPC Recruiter",
+      "company": "Right Advisors",
+      "role": "Recruiter",
+      "role_family": "Recruiting & Talent Acquisition",
+      "title_match": "Target title",
+      "region": "Gurgaon",
+      "location": "New Delhi, Faridabad, Gurugram, India",
+      "url": "https://www.naukri.com/job-listings-renewable-energy-epc-recruiter-right-advisors-new-delhi-faridabad-gurugram-1-to-15-years-311226022970",
+      "source": "naukri",
+      "adzuna_attribution": false,
+      "employer_watch": "",
+      "employment_type": "",
+      "evidence": {
+        "location": {
+          "kind": "Listing field",
+          "text": "New Delhi, Faridabad, Gurugram, India",
+          "url": "https://www.naukri.com/job-listings-renewable-energy-epc-recruiter-right-advisors-new-delhi-faridabad-gurugram-1-to-15-years-311226022970"
+        },
+        "pay": {
+          "kind": "Listing field",
+          "text": "INR 200,000.00 - 1,200,000.00 yearly",
+          "url": "https://www.naukri.com/job-listings-renewable-energy-epc-recruiter-right-advisors-new-delhi-faridabad-gurugram-1-to-15-years-311226022970"
+        },
+        "posted_at": {
+          "kind": "Listing field",
+          "text": "2026-12-31",
+          "url": "https://www.naukri.com/job-listings-renewable-energy-epc-recruiter-right-advisors-new-delhi-faridabad-gurugram-1-to-15-years-311226022970"
+        },
+        "experience": {
+          "kind": "Listing field",
+          "text": "1-15 Yrs",
+          "url": "https://www.naukri.com/job-listings-renewable-energy-epc-recruiter-right-advisors-new-delhi-faridabad-gurugram-1-to-15-years-311226022970"
+        }
+      },
+      "posted_at": "2026-12-31",
+      "posted_at_estimated": false,
+      "pay": {
+        "basis": "advertised",
+        "min": 16666.67,
+        "max": 100000.0
+      },
+      "pay_text": "INR 200,000.00 - 1,200,000.00 yearly",
+      "pay_confirmed": false,
+      "working_days": null,
+      "schedule": "",
+      "experience": 1.0,
+      "experience_max": 15.0,
+      "experience_open": false,
+      "experience_band": "one",
+      "expectations": [],
+      "score": 45,
+      "score_breakdown": {
+        "pay": 8,
         "workweek": 8,
         "experience": 20,
         "location": 9
@@ -3376,6 +3436,57 @@
       "last_seen": "2026-12-26"
     },
     {
+      "title": "Associate Recruiter (US Staffing)",
+      "company": "NLB Services",
+      "role": "Recruiter",
+      "role_family": "Recruiting & Talent Acquisition",
+      "title_match": "Target title",
+      "region": "Noida",
+      "location": "Noida, India",
+      "url": "https://www.naukri.com/job-listings-associate-recruiter-us-staffing-nlb-services-noida-0-to-0-years-181126022442",
+      "source": "naukri",
+      "adzuna_attribution": false,
+      "employer_watch": "",
+      "employment_type": "",
+      "evidence": {
+        "location": {
+          "kind": "Listing field",
+          "text": "Noida, India",
+          "url": "https://www.naukri.com/job-listings-associate-recruiter-us-staffing-nlb-services-noida-0-to-0-years-181126022442"
+        },
+        "posted_at": {
+          "kind": "Listing field",
+          "text": "2026-12-31",
+          "url": "https://www.naukri.com/job-listings-associate-recruiter-us-staffing-nlb-services-noida-0-to-0-years-181126022442"
+        },
+        "experience": {
+          "kind": "Listing field",
+          "text": "0 Yrs",
+          "url": "https://www.naukri.com/job-listings-associate-recruiter-us-staffing-nlb-services-noida-0-to-0-years-181126022442"
+        }
+      },
+      "posted_at": "2026-12-31",
+      "posted_at_estimated": false,
+      "pay": null,
+      "pay_text": "",
+      "pay_confirmed": false,
+      "working_days": null,
+      "schedule": "",
+      "experience": 0.0,
+      "experience_max": null,
+      "experience_open": false,
+      "experience_band": "under-one",
+      "expectations": [],
+      "score": 34,
+      "score_breakdown": {
+        "pay": 0,
+        "workweek": 8,
+        "experience": 20,
+        "location": 6
+      },
+      "last_seen": "2026-12-31"
+    },
+    {
       "title": "Engineering Recruiter (US Staffing)",
       "company": "Hireorbits Solution",
       "role": "Recruiter",
@@ -3875,57 +3986,6 @@
       "experience_max": 3.0,
       "experience_open": false,
       "experience_band": "one",
-      "expectations": [],
-      "score": 34,
-      "score_breakdown": {
-        "pay": 0,
-        "workweek": 8,
-        "experience": 20,
-        "location": 6
-      },
-      "last_seen": "2026-12-24"
-    },
-    {
-      "title": "Associate Recruiter (US Staffing)",
-      "company": "NLB Services",
-      "role": "Recruiter",
-      "role_family": "Recruiting & Talent Acquisition",
-      "title_match": "Target title",
-      "region": "Noida",
-      "location": "Noida, India",
-      "url": "https://www.naukri.com/job-listings-associate-recruiter-us-staffing-nlb-services-noida-0-to-0-years-181126022442",
-      "source": "naukri",
-      "adzuna_attribution": false,
-      "employer_watch": "",
-      "employment_type": "",
-      "evidence": {
-        "location": {
-          "kind": "Listing field",
-          "text": "Noida, India",
-          "url": "https://www.naukri.com/job-listings-associate-recruiter-us-staffing-nlb-services-noida-0-to-0-years-181126022442"
-        },
-        "posted_at": {
-          "kind": "Listing field",
-          "text": "2026-12-24",
-          "url": "https://www.naukri.com/job-listings-associate-recruiter-us-staffing-nlb-services-noida-0-to-0-years-181126022442"
-        },
-        "experience": {
-          "kind": "Listing field",
-          "text": "0 Yrs",
-          "url": "https://www.naukri.com/job-listings-associate-recruiter-us-staffing-nlb-services-noida-0-to-0-years-181126022442"
-        }
-      },
-      "posted_at": "2026-12-24",
-      "posted_at_estimated": false,
-      "pay": null,
-      "pay_text": "",
-      "pay_confirmed": false,
-      "working_days": null,
-      "schedule": "",
-      "experience": 0.0,
-      "experience_max": null,
-      "experience_open": false,
-      "experience_band": "under-one",
       "expectations": [],
       "score": 34,
       "score_breakdown": {
@@ -4793,55 +4853,6 @@
       "last_seen": "2026-12-30"
     },
     {
-      "title": "Talent Acquisition (Intern)",
-      "company": "Nablasol",
-      "role": "HR Intern",
-      "role_family": "HR & People Operations",
-      "title_match": "Related title",
-      "region": "Remote",
-      "location": "",
-      "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010366168846",
-      "source": "glassdoor",
-      "adzuna_attribution": false,
-      "employer_watch": "",
-      "employment_type": "",
-      "evidence": {
-        "posted_at": {
-          "kind": "Source listing date estimate",
-          "text": "2026-12-30",
-          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010366168846"
-        },
-        "work_mode": {
-          "kind": "Listing field",
-          "text": "Remote",
-          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010366168846"
-        }
-      },
-      "posted_at": "2026-12-30",
-      "posted_at_estimated": true,
-      "pay": null,
-      "pay_text": "",
-      "pay_confirmed": false,
-      "working_days": null,
-      "schedule": "",
-      "experience": null,
-      "experience_max": null,
-      "experience_open": false,
-      "experience_band": "unknown",
-      "expectations": [
-        "Nablasol is looking for a Talent Acquisition Intern to support our recruitment team in managing the end-to-end hiring process.",
-        "The ideal candidate should have strong communication skills, a keen interest in recruitment, and the ability to work in a fast-paced, business-facing environment."
-      ],
-      "score": 27,
-      "score_breakdown": {
-        "pay": 0,
-        "workweek": 8,
-        "experience": 4,
-        "location": 15
-      },
-      "last_seen": "2026-12-31"
-    },
-    {
       "title": "Human Resources Officer",
       "company": "Oxford Software Institute",
       "role": "Human Resources Executive",
@@ -4901,24 +4912,68 @@
       "last_seen": "2026-12-31"
     },
     {
+      "title": "Talent Acquisition (Intern)",
+      "company": "Nablasol",
+      "role": "HR Intern",
+      "role_family": "HR & People Operations",
+      "title_match": "Related title",
+      "region": "Remote",
+      "location": "",
+      "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010366168846",
+      "source": "glassdoor",
+      "adzuna_attribution": false,
+      "employer_watch": "",
+      "employment_type": "",
+      "evidence": {
+        "posted_at": {
+          "kind": "Source listing date estimate",
+          "text": "2026-12-30",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010366168846"
+        },
+        "work_mode": {
+          "kind": "Listing field",
+          "text": "Remote",
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010366168846"
+        }
+      },
+      "posted_at": "2026-12-30",
+      "posted_at_estimated": true,
+      "pay": null,
+      "pay_text": "",
+      "pay_confirmed": false,
+      "working_days": null,
+      "schedule": "",
+      "experience": null,
+      "experience_max": null,
+      "experience_open": false,
+      "experience_band": "unknown",
+      "expectations": [
+        "Nablasol is looking for a Talent Acquisition Intern to support our recruitment team in managing the end-to-end hiring process.",
+        "The ideal candidate should have strong communication skills, a keen interest in recruitment, and the ability to work in a fast-paced, business-facing environment."
+      ],
+      "score": 27,
+      "score_breakdown": {
+        "pay": 0,
+        "workweek": 8,
+        "experience": 4,
+        "location": 15
+      },
+      "last_seen": "2026-12-31"
+    },
+    {
       "title": "People Operations Specialist",
       "company": "InvenTel",
       "role": "People Operations Associate",
       "role_family": "HR & People Operations",
       "title_match": "Related title",
       "region": "Remote",
-      "location": "Remote, India",
-      "url": "https://in.indeed.com/viewjob?jk=33ecde3ba5d4e968",
-      "source": "indeed",
+      "location": "",
+      "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010365856914",
+      "source": "glassdoor",
       "adzuna_attribution": false,
       "employer_watch": "",
       "employment_type": "",
       "evidence": {
-        "location": {
-          "kind": "Listing field",
-          "text": "Remote, India",
-          "url": "https://in.indeed.com/viewjob?jk=33ecde3ba5d4e968"
-        },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-29",
@@ -4927,7 +4982,7 @@
         "work_mode": {
           "kind": "Listing field",
           "text": "Remote",
-          "url": "https://in.indeed.com/viewjob?jk=33ecde3ba5d4e968"
+          "url": "https://www.glassdoor.co.in/job-listing/j?jl=1010365856914"
         }
       },
       "posted_at": "2026-12-29",
@@ -5016,7 +5071,7 @@
       "title_match": "Target title",
       "region": "Delhi",
       "location": "Delhi",
-      "url": "https://jobviewtrack.com/v2/GwLXshH228VYrBEh9qugwLUe6B-cvPUmzBn7h2Q0AhhArwMqdUVC9hsJc-FauD_0aJvOEoLeR2JchnZ0sXZSEavRPdGETfSsGksRFG91p_tt7JCmrmToPVAwPnOfbkQetMKge0vFigVGWfob9WsMIX-UbSzf94lUAAW4r-TuFRvjpk8IcF3NfwtA3p_FqX-rqCUCExaGGuGfml1Ilg7ThA",
+      "url": "https://jobviewtrack.com/v2/HvbWVZd2veWL8h3TLm-xez4dRqxmPHuYmHwk6nsZRi_1R_SHiD82I7C0Yx6fs4PleMuHqSz5FV0ZSIk_wrmUHyZvbru1SfyZbnkj_sdcd-9CWXqH6LlIHxagKLhkPkOLVAR5_XnGQc4Og75-B_-BAk8xOF8giVASimghJ_XgmcRX4AVANUug3fwcoqkI__EVbBsnGDFlqS3nNwSJi3SAEw",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -5025,12 +5080,12 @@
         "location": {
           "kind": "Listing field",
           "text": "Delhi",
-          "url": "https://jobviewtrack.com/v2/GwLXshH228VYrBEh9qugwLUe6B-cvPUmzBn7h2Q0AhhArwMqdUVC9hsJc-FauD_0aJvOEoLeR2JchnZ0sXZSEavRPdGETfSsGksRFG91p_tt7JCmrmToPVAwPnOfbkQetMKge0vFigVGWfob9WsMIX-UbSzf94lUAAW4r-TuFRvjpk8IcF3NfwtA3p_FqX-rqCUCExaGGuGfml1Ilg7ThA"
+          "url": "https://jobviewtrack.com/v2/HvbWVZd2veWL8h3TLm-xez4dRqxmPHuYmHwk6nsZRi_1R_SHiD82I7C0Yx6fs4PleMuHqSz5FV0ZSIk_wrmUHyZvbru1SfyZbnkj_sdcd-9CWXqH6LlIHxagKLhkPkOLVAR5_XnGQc4Og75-B_-BAk8xOF8giVASimghJ_XgmcRX4AVANUug3fwcoqkI__EVbBsnGDFlqS3nNwSJi3SAEw"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-31T04:42:18.000+05:30",
-          "url": "https://jobviewtrack.com/v2/GwLXshH228VYrBEh9qugwLUe6B-cvPUmzBn7h2Q0AhhArwMqdUVC9hsJc-FauD_0aJvOEoLeR2JchnZ0sXZSEavRPdGETfSsGksRFG91p_tt7JCmrmToPVAwPnOfbkQetMKge0vFigVGWfob9WsMIX-UbSzf94lUAAW4r-TuFRvjpk8IcF3NfwtA3p_FqX-rqCUCExaGGuGfml1Ilg7ThA"
+          "url": "https://jobviewtrack.com/v2/HvbWVZd2veWL8h3TLm-xez4dRqxmPHuYmHwk6nsZRi_1R_SHiD82I7C0Yx6fs4PleMuHqSz5FV0ZSIk_wrmUHyZvbru1SfyZbnkj_sdcd-9CWXqH6LlIHxagKLhkPkOLVAR5_XnGQc4Og75-B_-BAk8xOF8giVASimghJ_XgmcRX4AVANUug3fwcoqkI__EVbBsnGDFlqS3nNwSJi3SAEw"
         }
       },
       "posted_at": "2026-12-31T04:42:18.000+05:30",
@@ -9730,7 +9785,7 @@
       "title_match": "Target title",
       "region": "Gurgaon",
       "location": "Gurgaon, Haryana",
-      "url": "https://jobviewtrack.com/v2/SVrRAFwnRvl9ZCJtCSs316zMMGabmMF78z5izJlDBNsTqzGhPDRnbQ3cbda5rAcgKmhWxcoEr2DYAyu9_0C8pzN5wxufRNb7B1S18GsHJFzXE9Tpi5tXV259Lb2bdPQ8d5P9XOfaeyemCaSeRvx9evT_Y46NuDj3FNwYYKdeOEgprQNvp07xD5vXA4l4cl33jduEuOJL8HSEqSwqZHdg2w",
+      "url": "https://jobviewtrack.com/v2/V4onJ3iNKk9TtVXog9sWrdbks5s9jf0s-8q829ZVxt6jyFT4ZcGtPDM-0tmqBBtTZpOOA1BVBxVuOfM__YQBuJZ18jCO-gRmvs3V_Qlf_rDLSoxoRITGPjSu02dpIt1Gvay2nUqazIp-f__d2j0r6gF_ddMbgAySd-NxZwjyY8H8T0l0iaT4rUwkgtMaFRXOJI3ls7Lw8XJP2KlY-31S9A",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -9739,12 +9794,12 @@
         "location": {
           "kind": "Listing field",
           "text": "Gurgaon, Haryana",
-          "url": "https://jobviewtrack.com/v2/SVrRAFwnRvl9ZCJtCSs316zMMGabmMF78z5izJlDBNsTqzGhPDRnbQ3cbda5rAcgKmhWxcoEr2DYAyu9_0C8pzN5wxufRNb7B1S18GsHJFzXE9Tpi5tXV259Lb2bdPQ8d5P9XOfaeyemCaSeRvx9evT_Y46NuDj3FNwYYKdeOEgprQNvp07xD5vXA4l4cl33jduEuOJL8HSEqSwqZHdg2w"
+          "url": "https://jobviewtrack.com/v2/V4onJ3iNKk9TtVXog9sWrdbks5s9jf0s-8q829ZVxt6jyFT4ZcGtPDM-0tmqBBtTZpOOA1BVBxVuOfM__YQBuJZ18jCO-gRmvs3V_Qlf_rDLSoxoRITGPjSu02dpIt1Gvay2nUqazIp-f__d2j0r6gF_ddMbgAySd-NxZwjyY8H8T0l0iaT4rUwkgtMaFRXOJI3ls7Lw8XJP2KlY-31S9A"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-26T05:17:25.000+05:30",
-          "url": "https://jobviewtrack.com/v2/SVrRAFwnRvl9ZCJtCSs316zMMGabmMF78z5izJlDBNsTqzGhPDRnbQ3cbda5rAcgKmhWxcoEr2DYAyu9_0C8pzN5wxufRNb7B1S18GsHJFzXE9Tpi5tXV259Lb2bdPQ8d5P9XOfaeyemCaSeRvx9evT_Y46NuDj3FNwYYKdeOEgprQNvp07xD5vXA4l4cl33jduEuOJL8HSEqSwqZHdg2w"
+          "url": "https://jobviewtrack.com/v2/V4onJ3iNKk9TtVXog9sWrdbks5s9jf0s-8q829ZVxt6jyFT4ZcGtPDM-0tmqBBtTZpOOA1BVBxVuOfM__YQBuJZ18jCO-gRmvs3V_Qlf_rDLSoxoRITGPjSu02dpIt1Gvay2nUqazIp-f__d2j0r6gF_ddMbgAySd-NxZwjyY8H8T0l0iaT4rUwkgtMaFRXOJI3ls7Lw8XJP2KlY-31S9A"
         }
       },
       "posted_at": "2026-12-26T05:17:25.000+05:30",
@@ -9779,7 +9834,7 @@
       "title_match": "Target title",
       "region": "Gurgaon",
       "location": "Gurgaon, Haryana",
-      "url": "https://jobviewtrack.com/v2/fzt2Ei3WDoWdF9-c03trqWfGd-nREYeo3HyWQaGlkZbAZLXTo7NlLgf3oFfHLGu-vN7njYw_7_iWWsJ2lSvMWHWPjHrBK5aso-SlwV0qJHnrGzjiO2qGx83Y58iolmfdlSpv77-C3PfVklnwtLshW7Ag1_NjN25a-0ZSeo_Xjdzs-NYT-BBTruClwggb2X0VoAgwa-7y8X681HNzlkAUBA",
+      "url": "https://jobviewtrack.com/v2/bf_WoZSvRSDEa3E6VnWii0yfNTqeU2BZ6j-NgQPqi-aqsxPspf6x2AGqX5H6_Go1lQ15-YC62gn61dbmeLeZ8ZqzbxHG5SPQEBAEMMWVFcmZq0_hmVPa6WwzlMmrp_FrioUgAKtOctrYzo-ObBp5yiBVJhklAk6mvQvOoFtxQA4Dvu6r6sVI9FDqBHUUDJpTTYNqYhlTAgBwZpNskXLXVA",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -9788,12 +9843,12 @@
         "location": {
           "kind": "Listing field",
           "text": "Gurgaon, Haryana",
-          "url": "https://jobviewtrack.com/v2/fzt2Ei3WDoWdF9-c03trqWfGd-nREYeo3HyWQaGlkZbAZLXTo7NlLgf3oFfHLGu-vN7njYw_7_iWWsJ2lSvMWHWPjHrBK5aso-SlwV0qJHnrGzjiO2qGx83Y58iolmfdlSpv77-C3PfVklnwtLshW7Ag1_NjN25a-0ZSeo_Xjdzs-NYT-BBTruClwggb2X0VoAgwa-7y8X681HNzlkAUBA"
+          "url": "https://jobviewtrack.com/v2/bf_WoZSvRSDEa3E6VnWii0yfNTqeU2BZ6j-NgQPqi-aqsxPspf6x2AGqX5H6_Go1lQ15-YC62gn61dbmeLeZ8ZqzbxHG5SPQEBAEMMWVFcmZq0_hmVPa6WwzlMmrp_FrioUgAKtOctrYzo-ObBp5yiBVJhklAk6mvQvOoFtxQA4Dvu6r6sVI9FDqBHUUDJpTTYNqYhlTAgBwZpNskXLXVA"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-25T04:30:50.000+05:30",
-          "url": "https://jobviewtrack.com/v2/fzt2Ei3WDoWdF9-c03trqWfGd-nREYeo3HyWQaGlkZbAZLXTo7NlLgf3oFfHLGu-vN7njYw_7_iWWsJ2lSvMWHWPjHrBK5aso-SlwV0qJHnrGzjiO2qGx83Y58iolmfdlSpv77-C3PfVklnwtLshW7Ag1_NjN25a-0ZSeo_Xjdzs-NYT-BBTruClwggb2X0VoAgwa-7y8X681HNzlkAUBA"
+          "url": "https://jobviewtrack.com/v2/bf_WoZSvRSDEa3E6VnWii0yfNTqeU2BZ6j-NgQPqi-aqsxPspf6x2AGqX5H6_Go1lQ15-YC62gn61dbmeLeZ8ZqzbxHG5SPQEBAEMMWVFcmZq0_hmVPa6WwzlMmrp_FrioUgAKtOctrYzo-ObBp5yiBVJhklAk6mvQvOoFtxQA4Dvu6r6sVI9FDqBHUUDJpTTYNqYhlTAgBwZpNskXLXVA"
         }
       },
       "posted_at": "2026-12-25T04:30:50.000+05:30",
@@ -9925,7 +9980,7 @@
       "title_match": "Target title",
       "region": "Noida",
       "location": "Noida, Uttar Pradesh",
-      "url": "https://jobviewtrack.com/v2/x5SZ0sFMHkgiIZIoGrvVrK6O8F-Hj4UGGmh5uc3aZexCc7nmVtoJdQziKLMCBeW-1LdHaBE2dFODleAxXim5veoeGnFjBWGjEkqty3CDRxraP6LEJG9xnZzntL6snlPkvxbtnYI90Qet1BzmXITVcUcLZNOjV8LMbsV7NIdUhPqSr6n0p_9dPYv5hT5qPpHKnHCDY8ZRhku45LTEaMiW2w",
+      "url": "https://jobviewtrack.com/v2/kJPqpBWhpLqMPuqLfxoy9gHQndBNHhSWNT7FH3U_1OYxWgsGyJ855xSh3xRKojTVmztMGFnZ4rfV91QENljDEQVghro1ggabbHv9jtK1ROa8dfOu4VO-k7NJm7ndrNcngX1x-xS6wl-4fuMIK1X8bn5ke_ajoM9y7gR75EOGusExgJaSeoprohglkY_e2IWVzl-9IEGoRSfBeWKV1LIrFA",
       "source": "careerjet",
       "adzuna_attribution": false,
       "employer_watch": "",
@@ -9934,12 +9989,12 @@
         "location": {
           "kind": "Listing field",
           "text": "Noida, Uttar Pradesh",
-          "url": "https://jobviewtrack.com/v2/x5SZ0sFMHkgiIZIoGrvVrK6O8F-Hj4UGGmh5uc3aZexCc7nmVtoJdQziKLMCBeW-1LdHaBE2dFODleAxXim5veoeGnFjBWGjEkqty3CDRxraP6LEJG9xnZzntL6snlPkvxbtnYI90Qet1BzmXITVcUcLZNOjV8LMbsV7NIdUhPqSr6n0p_9dPYv5hT5qPpHKnHCDY8ZRhku45LTEaMiW2w"
+          "url": "https://jobviewtrack.com/v2/kJPqpBWhpLqMPuqLfxoy9gHQndBNHhSWNT7FH3U_1OYxWgsGyJ855xSh3xRKojTVmztMGFnZ4rfV91QENljDEQVghro1ggabbHv9jtK1ROa8dfOu4VO-k7NJm7ndrNcngX1x-xS6wl-4fuMIK1X8bn5ke_ajoM9y7gR75EOGusExgJaSeoprohglkY_e2IWVzl-9IEGoRSfBeWKV1LIrFA"
         },
         "posted_at": {
           "kind": "Listing field",
           "text": "2026-12-30T06:10:58.000+05:30",
-          "url": "https://jobviewtrack.com/v2/x5SZ0sFMHkgiIZIoGrvVrK6O8F-Hj4UGGmh5uc3aZexCc7nmVtoJdQziKLMCBeW-1LdHaBE2dFODleAxXim5veoeGnFjBWGjEkqty3CDRxraP6LEJG9xnZzntL6snlPkvxbtnYI90Qet1BzmXITVcUcLZNOjV8LMbsV7NIdUhPqSr6n0p_9dPYv5hT5qPpHKnHCDY8ZRhku45LTEaMiW2w"
+          "url": "https://jobviewtrack.com/v2/kJPqpBWhpLqMPuqLfxoy9gHQndBNHhSWNT7FH3U_1OYxWgsGyJ855xSh3xRKojTVmztMGFnZ4rfV91QENljDEQVghro1ggabbHv9jtK1ROa8dfOu4VO-k7NJm7ndrNcngX1x-xS6wl-4fuMIK1X8bn5ke_ajoM9y7gR75EOGusExgJaSeoprohglkY_e2IWVzl-9IEGoRSfBeWKV1LIrFA"
         }
       },
       "posted_at": "2026-12-30T06:10:58.000+05:30",
